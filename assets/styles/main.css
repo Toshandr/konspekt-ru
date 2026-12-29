@@ -221,15 +221,6 @@ a { color: var(--accent); }
   font-size: .92rem;
 }
 
-.soon {
-  margin-inline-start: .4rem;
-  padding-inline: .4rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: .8rem;
-}
-
 /* Лекции */
 .lecture-layout {
   display: grid;
@@ -467,16 +458,6 @@ a { color: var(--accent); }
 
 .pager a[rel="next"] { margin-inline-start: auto; }
 .pager a:hover { border-color: var(--accent); }
-
-.lecture .stub-tag {
-  display: inline-block;
-  margin: 0 0 1rem;
-  padding: .2rem .7rem;
-  background: var(--accent);
-  border-radius: 6px;
-  color: var(--on-accent);
-  font: 600 .9rem/1.6 system-ui, sans-serif;
-}
 
 @media (max-width: 860px) {
   .lecture-layout { grid-template-columns: minmax(0, 1fr); }
