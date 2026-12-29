@@ -132,23 +132,36 @@ for (const code of document.querySelectorAll('.lecture pre > code')) {
 }
 
 const sectionLinks = document.querySelectorAll('[data-section-link]');
+const sectionHeadings = [...document.querySelectorAll('.lecture h2[id]')].reverse();
 
-if (sectionLinks.length && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
+if (sectionLinks.length && sectionHeadings.length) {
+  const root = document.documentElement;
+  const firstHeading = sectionHeadings[sectionHeadings.length - 1];
+  let activeSection;
 
-      for (const link of sectionLinks) {
-        if (link.hash === `#${entry.target.id}`) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
+  function updateActiveSection() {
+    const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const atBottom = window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+    // У последнего раздела может не хватить места, чтобы подняться к шапке.
+    const readingLine = atBottom ? window.innerHeight : scrollPadding + 2;
+    const heading = sectionHeadings.find((item) =>
+      item.getBoundingClientRect().top <= readingLine
+    ) ?? firstHeading;
+
+    if (activeSection === heading.id) return;
+    activeSection = heading.id;
+
+    for (const link of sectionLinks) {
+      if (link.hash === `#${activeSection}`) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
       }
     }
-  }, { rootMargin: '-15% 0px -75% 0px' });
-
-  for (const heading of document.querySelectorAll('.lecture h2[id]')) {
-    observer.observe(heading);
   }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  updateActiveSection();
 }
