@@ -87,42 +87,39 @@
           <p>Указатель на объект объявляется точно так же, как и указатель на переменную любого типа.</p>
           <p>Для получения адреса существующего объекта перед ним необходим оператор «&amp;». Для выделения памяти под новый объект используется оператор new.</p>
 
-          <pre><code>void main()
- {
- Vector3D A(2,3,4);
- Vector3D* pA;
- pA = &amp;A;
- Vector3D* pB = new Vector3D(5,6,7);
- double dM = pA-&gt;mod();
- double dP = pA-&gt;projection(*pB);
- }</code></pre>
+          <pre><code>void main() {
+    Vector3D A(2, 3, 4);
+    Vector3D* pA;
+    pA = &amp;A;
+    Vector3D* pB = new Vector3D(5, 6, 7);
+    double dM = pA-&gt;mod();
+    double dP = pA-&gt;projection(*pB);
+}</code></pre>
 
           <p>В C++ есть элемент, родственный указателю – это ссылка. Ссылка является скрытым указателем и всегда работает как другое, дополнительное имя переменной.</p>
           <p>Наиболее важный способ использования ссылки – передача ее в качестве параметра. Чтобы разобраться в том, как работает ссылка, рассмотрим для начала программу, использующую в качестве параметра указатель.</p>
 
-          <pre><code>void ToZero(Vector3D* vec)
- {
- vec-&gt;set(0,0,0);
-// используется &quot;-&gt;&quot;
- }
-void main()
- {
- Vector3D A(2,3,4);
- ToZero(&amp;A);
- }</code></pre>
+          <pre><code>void ToZero(Vector3D* vec) {
+    vec-&gt;set(0, 0, 0);
+    // используется &quot;-&gt;&quot;
+}
+
+void main() {
+    Vector3D A(2, 3, 4);
+    ToZero(&amp;A);
+}</code></pre>
 
           <p>В С++ можно сделать то же самое, не используя указатели, с помощью параметра-ссылки.</p>
 
-          <pre><code>void ToZero(Vector3D&amp; vec)
- {
- vec.set(0,0,0);
-// используется &quot;.&quot;
- }
-void main()
- {
- Vector3D A(2,3,4);
- ToZero(A);
- }</code></pre>
+          <pre><code>void ToZero(Vector3D&amp; vec) {
+    vec.set(0, 0, 0);
+    // используется &quot;.&quot;
+}
+
+void main() {
+    Vector3D A(2, 3, 4);
+    ToZero(A);
+}</code></pre>
 
           <p>При применении параметра-ссылки, компилятор передает адрес переменной, используемой в качестве аргумента. При этом не только не нужно, но и неверно использовать оператор «*». Внутри функции компилятор использует переменную, на которую ссылается параметр-ссылка.</p>
           <p>В отличие от передачи в качестве параметра объекта, использование ссылки-параметра предполагает, что функция, в которую передан параметр, будет манипулировать не копией передаваемого объекта, а ссылкой на него, то есть практически (с точки зрения расположения в памяти) самим передаваемым объектом.</p>
@@ -132,42 +129,44 @@ void main()
           <h2 id="sec2">3.2 Указатель this</h2>
           <p>Снова рассмотрим описанный выше класс Vector3D.</p>
 
-          <pre><code>class Vector3D
- {
- double x, y, z;
+          <pre><code>class Vector3D {
+    double x, y, z;
+
 public:
- Vector3D(double initX = 0, double initY = 0,
-  double initZ = 0) :
-  x(initX), y(initY), z(initZ){}
- double mod(){return sqrt(x*x+y*y+z*z);}
- double projection(Vector3D r)
-{return (x*r.x+y*r.y+z*r.z)/mod();}
- };</code></pre>
+    Vector3D(double initX = 0, double initY = 0, double initZ = 0) : x(initX), y(initY), z(initZ) {}
+
+    double mod() {
+        return sqrt(x * x + y * y + z * z);
+    }
+
+    double projection(Vector3D r) {
+        return (x * r.x + y * r.y + z * r.z) / mod();
+    }
+};</code></pre>
 
           <p>Было бы неверно предполагать, что для каждого нового объекта класса создается копия метода, реализующего ту или иную операцию. На самом деле каждый метод класса представлен в оперативной памяти в единственном экземпляре и в момент вызова получает один скрытый параметр – указатель на экземпляр объекта, для которого данный метод вызван. Этот указатель имеет имя this. При этом доступ к самому объекту в этом случае осуществляется с помощью операции разыменования *this.</p>
           <p>Создадим два объекта класса Vector3D и вызовем для одного из них метод projection():</p>
 
-          <pre><code>void main()
- {
- Vector3D a(1, 2, 3);
- Vector3D b(-2, 0, 2);
- ...
- double dPro;
- dPro = b.projection(a);
- }</code></pre>
+          <pre><code>void main() {
+    Vector3D a(1, 2, 3);
+    Vector3D b(-2, 0, 2);
+    ...
+    double dPro;
+    dPro = b.projection(a);
+}</code></pre>
 
           <p>При вызове b.projection(a) компилятор понимает, что в этом случае метод  projection() вызывается для объекта b. Во время компиляции вызов b.projection(a) конвертируется компилятором в следующей вызов: projection(&amp;b, a). Теперь это стандартный вызов функции, в котором объект b (который ранее вызывал данную функцию и был особым объектом, находящимся перед точкой) на самом деле передаётся по ссылке в качестве дополнительного аргумента этой функции.</p>
           <p>Далее, поскольку при вызове метода компилятор видит два входных параметра, то и тело данного метода изменяется им автоматически так, чтобы иметь возможность обработать уже два аргумента. В результате, следующий метод:</p>
 
-          <pre><code>double projection(Vector3D r)
-  {return (x*r.x+y*r.y+z*r.z)/mod();}</code></pre>
+          <pre><code>double projection(Vector3D r) {
+    return (x * r.x + y * r.y + z * r.z) / mod();
+}</code></pre>
 
           <p>конвертируется компилятором в:</p>
 
-          <pre><code>double projection(Vector3D* const this, Vector3D r)</code></pre>
-
-          <pre><code>{return (this-&gt;x*r.x + this-&gt;y*r.y +
-this-&gt;z*r.z) / this-&gt;mod();}</code></pre>
+          <pre><code>double projection(Vector3D* const this, Vector3D r) {
+    return (this-&gt;x * r.x + this-&gt;y * r.y + this-&gt;z * r.z) / this-&gt;mod();
+}</code></pre>
 
           <p>Мы видим, что в процессе компиляции для объекта, вызывающего тот или иной метод, компилятор неявно добавляет к этому методу дополнительный входной параметр – указатель this.</p>
           <p>Внутри метода также автоматически обновляются все члены класса (функции и переменные) таким образом, чтобы они ссылались на объект, который вызывает этот метод. Это делается с помощью добавления префикса this-&gt; к каждому из них. Таким образом, свойства класса x, y, z в теле функции projection()будут конвертированы в this-&gt;x, this-&gt;y,</p>
@@ -182,49 +181,52 @@ this-&gt;z*r.z) / this-&gt;mod();}</code></pre>
           <pre><code>int i1, i2, i3;
 long int l1, l2, l3;
 double f1, f2, f3;
-i1=i2+i3;
-l1=l2+l3;
-f1=f2+f3;</code></pre>
+i1 = i2 + i3;
+l1 = l2 + l3;
+f1 = f2 + f3;</code></pre>
 
           <p>Во всех трех случаях сложения данных используется оператор сложения «+». Но ведь компилятор в каждом конкретном случае сгенерирует различные наборы машинных инструкций в соответствии с типами операндов. Если типы суммируемых данных являются различными, компилятор сначала преобразовывает данные в соответствии с определенными правилами, а затем осуществляет сложение. Тем самым мы видим, что замещение оператора «+» (как и многих других) присуще и языку С.</p>
           <p>Фундаментальное отличие C++ от C, делающее возможным использование объектно-ориентированных технологий, состоит в том, что C++ не только позволяет замещать операторы и функции, но и активно подталкивает программиста к этому.</p>
           <p>Встроенный оператор может замещаться для работы с новыми типами данных. Делается это с помощью объявления формального прототипа оператора (аналогичного прототипу функции) с добавлением ключевого слова operator и описания функции, определяющей новое поведение оператора.</p>
           <p>Рассмотрим данную возможность на примере введенного выше трехмерного вектора:</p>
 
-          <pre><code>class Vector3D
- {
- double x, y, z;
-   public:
- Vector3D ();
- Vector3D (double initX, double initY, double initZ);
- ...
- Vector3D operator+(const Vector3D&amp; b);
- Vector3D&amp; operator++();
- Vector3D operator++(int);
- };</code></pre>
+          <pre><code>class Vector3D {
+    double x, y, z;
 
-          <pre><code>Vector3D Vector3D::operator+(const Vector3D&amp; b)
- {
-  return Vector3D(x + b.x, y + b.y, z + b.z);
- }
-Vector3D&amp; Vector3D::operator++()
-{
-++x; ++y; ++z;
-return *this;
+public:
+    Vector3D();
+    Vector3D(double initX, double initY, double initZ);
+    ...
+    Vector3D operator+(const Vector3D&amp; b);
+    Vector3D&amp; operator++();
+    Vector3D operator++(int);
+};
+
+Vector3D Vector3D::operator+(const Vector3D&amp; b) {
+    return Vector3D(x + b.x, y + b.y, z + b.z);
 }
-Vector3D Vector3D::operator++(int)
-{
-Vector3D b(x,y,z);
-x++; y++; z++;
-return b;
+
+Vector3D&amp; Vector3D::operator++() {
+    ++x;
+    ++y;
+    ++z;
+    return *this;
+}
+
+Vector3D Vector3D::operator++(int) {
+    Vector3D b(x, y, z);
+    x++;
+    y++;
+    z++;
+    return b;
 }</code></pre>
 
           <p>Теперь мы вправе написать следующий фрагмент программы:</p>
 
           <pre><code>Vector3D A(1.0, 1.0, 1.0), B, C;
 B = A;
-C = A+B;  // запись эквивалентна вызову C=A.operator+(B);
-          // operator +(...) - один из методов объекта A
+C = A + B; // запись эквивалентна вызову C=A.operator+(B);
+           // operator +(...) - один из методов объекта A
 ++A;
 А++;</code></pre>
 
@@ -240,102 +242,124 @@ C = A+B;  // запись эквивалентна вызову C=A.operator+(B)
           <h2 id="sec4">3.4 Присваивание объектов</h2>
           <p>Один объект можно присвоить другому, если оба объекта имеют одинаковый тип. По умолчанию, когда объект A присваивается объекту B, то осуществляется побитовое копирование всех элементов-данных A в соответствующие элементы-данные B. Если объекты имеют разные типы, то компилятор выдаст сообщение об ошибке. Важно понимать, одинаковыми должны быть имена типов, а не их физическое содержание. Например, следующие два типа несовместимы.</p>
 
-          <pre><code>class ClassName1
- {
- int a, b;
- public:
- void set(int ia, int ib) {a=ia; b=ib;}
- };
-class ClassName2
- {
- int a, b;
- public:
- void set(int ia, int ib) {a=ia; b=ib;}
- };</code></pre>
+          <pre><code>class ClassName1 {
+    int a, b;
+
+public:
+    void set(int ia, int ib) {
+        a = ia;
+        b = ib;
+    }
+};
+
+class ClassName2 {
+    int a, b;
+
+public:
+    void set(int ia, int ib) {
+        a = ia;
+        b = ib;
+    }
+};</code></pre>
 
           <p>Так что попытка выполнить</p>
 
           <pre><code>ClassName1 c1;
 ClassName2 c2;
-c2=c1;</code></pre>
+c2 = c1;</code></pre>
 
           <p>окажется неудачной.</p>
           <p>Важно понимать, что при присваивании происходит побитовое копирование элементов данных, в том числе и массивов. Особенно внимательным нужно быть при присваивании объектов, в описании типа которых содержатся указатели. Например,</p>
 
-          <pre><code>class Pair
-{
-int a, *b;</code></pre>
+          <pre><code>class Pair {
+    int a, *b;
 
-          <pre><code>public:
-Pair() { a = 0; b = new int; }
-void set(int ia, int ib) { a = ia; *b = ib; }
-int getb() { return *b; }
-int geta() { return a; }
+public:
+    Pair() {
+        a = 0;
+        b = new int;
+    }
+
+    void set(int ia, int ib) {
+        a = ia;
+        *b = ib;
+    }
+
+    int getb() {
+        return *b;
+    }
+
+    int geta() {
+        return a;
+    }
 };
-void main()
-{
-Pair c1, c2;
-c1.set(10, 11);
-c2 = c1;
-c1.set(100, 111);
-cout &lt;&lt; &quot; c2.b = &quot; &lt;&lt; c2.getb() &lt;&lt; endl;
+
+void main() {
+    Pair c1, c2;
+    c1.set(10, 11);
+    c2 = c1;
+    c1.set(100, 111);
+    cout &lt;&lt; &quot; c2.b = &quot; &lt;&lt; c2.getb() &lt;&lt; endl;
 }</code></pre>
 
           <p>После выполнения программы значение переменной *c2.b будет равно 111, а не 11, как ожидалось.</p>
           <p>Чтобы избежать такого рода недоразумений, используют перегруженный оператор присваивания, в которой явным образом описывается (то есть контролируется) процесс присваивания переменных-членов одного объекта соответствующим переменным-членам другого объекта. Конструктор копирования и оператор присваивания выполняют почти идентичную работу: оба копируют значения из одного объекта в значения другого объекта. Однако, конструктор копирования используется при инициализации новых объектов, тогда как оператор присваивания заменяет содержимое уже существующих объектов.</p>
 
-          <pre><code>class Pair
-{
- int a, *b;</code></pre>
+          <pre><code>class Pair {
+    int a, *b;
 
-          <pre><code>public:
- Pair&amp; operator=(const Pair&amp; p)
-  {
-  if (this == &amp;p) return *this;
-  a=p.a;
-  *b=*(p.b);
-  return *this;
-  }
- ...
- };</code></pre>
+public:
+    Pair&amp; operator=(const Pair&amp; p) {
+        if (this == &amp;p)
+            return *this;
+        a = p.a;
+        *b = *(p.b);
+        return *this;
+    }
+
+    ...
+};</code></pre>
 
           <p>Во все разновидности оператора присваивания (=, +=, *= и так далее) часто включается проверочный код в случае самоприсваивания объекта. Однако иногда такая проверка не нужна, поскольку в этом случае в итоге будет получен неверный результат.</p>
           <p>Рассмотрим следующий пример, в котором оператор += используется в выражении вида А+=А, прибавляя переменную А к самой себе:</p>
 
           <pre><code>class Pair {
-int a, *b;
-public:
-Pair(int initA = 0, int initB = 0) {
-a = initA;
-b = new int;
-*b = initB;
-cout &lt;&lt; &quot;Конструктор: &quot;;
-print();
-}
-~Pair() {
-cout &lt;&lt; &quot;Деструктор: &quot;;
-print();</code></pre>
+    int a, *b;
 
-          <pre><code>delete b;
-}
-void print() {
-cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; &quot; *b = &quot;
-&lt;&lt; *b &lt;&lt; endl;
-}
-Pair&amp; operator+= (const Pair&amp; p){
-if (this == &amp;p) return *this;
-a += p.a;     // тот же прием, что и в operator=
-*b += *p.b;   // приводит к неверному результату
-return *this; // в случае самоприсваивания
-}
+public:
+    Pair(int initA = 0, int initB = 0) {
+        a = initA;
+        b = new int;
+        *b = initB;
+        cout &lt;&lt; &quot;Конструктор: &quot;;
+        print();
+    }
+
+    ~Pair() {
+        cout &lt;&lt; &quot;Деструктор: &quot;;
+        print();
+        delete b;
+    }
+
+    void print() {
+        cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; &quot; *b = &quot; &lt;&lt; *b &lt;&lt; endl;
+    }
+
+    Pair&amp; operator+=(const Pair&amp; p) {
+        if (this == &amp;p)
+            return *this;
+        a += p.a;     // тот же прием, что и в operator=
+        *b += *p.b;   // приводит к неверному результату
+        return *this; // в случае самоприсваивания
+    }
 };
-void main()
-{
-Pair A(1, 2);
-A.print();
-A += A;
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
-A.print();
+
+void main() {
+    Pair A(1, 2);
+    A.print();
+    A += A;
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+    A.print();
 }</code></pre>
 
           <p>В результате выполнения A += A мы рассчитываем получить результат (2, 4). Однако из-за проверки в начале выполнения операции += получим иной результат. Программа в данном случае выведет следующее:</p>
@@ -347,46 +371,46 @@ a = 1 b = 00B328E0 *b = 2</code></pre>
 
           <p>Проверка путем самоприсваивания объекта особенно важна для оператора =, поскольку в случае сложных объектов неправильное присваивание может привести к катастрофическим последствиям. Рассмотрим следующий пример:</p>
 
-          <pre><code>class MyString
-{
+          <pre><code>class MyString {
 private:
-char* m_data;
-int m_length;
-public:
-MyString(const char* data = &quot;&quot;, int length = 0) :
-m_length(length)
-{
-if (!length)
-m_data = 0;
-else
-m_data = new char[length];
-for (int i = 0; i &lt; length; ++i)
-m_data[i] = data[i];
-}
-MyString&amp; operator= (const MyString&amp; str);
-void print() {
-cout &lt;&lt; m_data &lt;&lt; endl;
-}
-};
-   // Перегрузка оператора присваивания
-   // (неверный вариант перегрузки)</code></pre>
+    char* m_data;
+    int m_length;
 
-          <pre><code>MyString&amp; MyString::operator= (const MyString&amp; str)
-{
-// Если m_data уже имеет значение, то удаляем это значение
-if (m_data) delete[] m_data;
-m_length = str.m_length;
- // Копируем значение из str в m_data неявного объекта
-m_data = new char[str.m_length];
-for (int i = 0; i &lt; str.m_length; ++i)
-m_data[i] = str.m_data[i];
-return *this;
+public:
+    MyString(const char* data = &quot;&quot;, int length = 0) : m_length(length) {
+        if (!length)
+            m_data = 0;
+        else
+            m_data = new char[length];
+        for (int i = 0; i &lt; length; ++i)
+            m_data[i] = data[i];
+    }
+
+    MyString&amp; operator=(const MyString&amp; str);
+
+    void print() {
+        cout &lt;&lt; m_data &lt;&lt; endl;
+    }
+};
+
+// Перегрузка оператора присваивания
+// (неверный вариант перегрузки)
+MyString&amp; MyString::operator=(const MyString&amp; str) {
+    // Если m_data уже имеет значение, то удаляем это значение
+    if (m_data)
+        delete[] m_data;
+    m_length = str.m_length;
+    // Копируем значение из str в m_data неявного объекта
+    m_data = new char[str.m_length];
+    for (int i = 0; i &lt; str.m_length; ++i)
+        m_data[i] = str.m_data[i];
+    return *this;
 }
-void main()
-{
-MyString A(&quot;Anton&quot;, 7);
-A = A;
-A.print();
+
+void main() {
+    MyString A(&quot;Anton&quot;, 7);
+    A = A;
+    A.print();
 }</code></pre>
 
           <p>При выполнении данной программы либо произойдет ее аварийное завершение, либо переменная-член m_data объекта A будет содержать неверные «мусорные» данные (данные-мусор).</p>
@@ -395,31 +419,31 @@ A.print();
           <p>Все операторы присваивания изменяют левосторонний операнд. Чтобы результат присваивания мог использоваться в цепочках присваивания вида a=b=c, предполагается, что оператор вернет ссылку на тот же левосторонний операнд, который только что был модифицирован. Следовательно, возвращаемое значение для всех операторов присваивания должно быть ссылкой на объект, не являющийся константой.</p>
           <p>А вот как теперь будет выглядеть наш пример с трехмерным вектором:</p>
 
-          <pre><code>class Vector3D
- {
- double x, y, z;
-public:
- Vector3D ();
- Vector3D (double initX, double initY, double initZ);
- …
- Vector3D&amp; operator= (const Vector3D&amp; b);
- Vector3D&amp; operator+= (const Vector3D&amp; b);
- };
-Vector3D&amp; Vector3D::operator= (const Vector3D&amp; b)
-{
-if(this == &amp;b) return *this;
-x = b.x;</code></pre>
+          <pre><code>class Vector3D {
+    double x, y, z;
 
-          <pre><code>y = b.y;
-z = b.z;
-return *this;
+public:
+    Vector3D();
+    Vector3D(double initX, double initY, double initZ);
+    …
+    Vector3D&amp; operator=(const Vector3D&amp; b);
+    Vector3D&amp; operator+=(const Vector3D&amp; b);
+};
+
+Vector3D&amp; Vector3D::operator=(const Vector3D&amp; b) {
+    if (this == &amp;b)
+        return *this;
+    x = b.x;
+    y = b.y;
+    z = b.z;
+    return *this;
 }
-Vector3D&amp; Vector3D::operator+= (const Vector3D&amp; b)
-{
-x += b.x;
-y += b.y;
-z += b.z;
-return *this;
+
+Vector3D&amp; Vector3D::operator+=(const Vector3D&amp; b) {
+    x += b.x;
+    y += b.y;
+    z += b.z;
+    return *this;
 }</code></pre>
 
           <h2 id="sec5">3.5 Передача объектов в функцию и возвращение объекта</h2>
@@ -429,31 +453,33 @@ return *this;
           <p>При передаче объекта в функцию появляется новый объект. Когда работа функции, которой был передан объект, завершается, то копия аргумента удаляется. Рассмотрим следующий простой пример:</p>
 
           <pre><code>class Pair {
-int a, b;
-public:
-Pair(int initA = 0, int initB = 0):a(initA), b(initB)
-{</code></pre>
+    int a, b;
 
-          <pre><code>cout &lt;&lt; &quot;Конструктор: &quot;;
-print();
-}
-~Pair() {
-cout &lt;&lt; &quot;Деструктор: &quot;;
-print();
-}
-void print() {
-cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; endl;
-}
+public:
+    Pair(int initA = 0, int initB = 0) : a(initA), b(initB) {
+        cout &lt;&lt; &quot;Конструктор: &quot;;
+        print();
+    }
+
+    ~Pair() {
+        cout &lt;&lt; &quot;Деструктор: &quot;;
+        print();
+    }
+
+    void print() {
+        cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; endl;
+    }
 };
+
 void f(Pair obj) {
-cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
 }
-void main()
-{
-Pair A(1, 2);
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
-f(A);
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+
+void main() {
+    Pair A(1, 2);
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+    f(A);
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
 }</code></pre>
 
           <p>Эта программа выполнит следующее</p>
@@ -469,36 +495,38 @@ _____________________________
           <p>Напомним, объект внутри функции представляет собой побитовую копию передаваемого объекта, а это значит, что в случае, если объект содержит в себе, например, некоторый указатель на динамически выделенную область памяти, то при копировании создается объект, указывающий на ту же область памяти. И как только вызывается деструктор копии, где, как правило, принято высвобождать память, то высвобождается область памяти, на которую указывал объект-«оригинал», что приводит к разрушению исходного объекта. Продемонстрируем сказанное на следующем примере:</p>
 
           <pre><code>class Pair {
-int a, *b;
-public:
-Pair(int initA = 0, int initB = 0) {
-a = initA;
-b = new int;
-*b = initB;
-cout &lt;&lt; &quot;Конструктор: &quot;;
-print();
-}
-~Pair() {
-cout &lt;&lt; &quot;Деструктор: &quot;;
-print();
-delete b;
-}</code></pre>
+    int a, *b;
 
-          <pre><code>void print() {
-cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; &quot; *b = &quot;
-&lt;&lt; *b &lt;&lt; endl;
-}
+public:
+    Pair(int initA = 0, int initB = 0) {
+        a = initA;
+        b = new int;
+        *b = initB;
+        cout &lt;&lt; &quot;Конструктор: &quot;;
+        print();
+    }
+
+    ~Pair() {
+        cout &lt;&lt; &quot;Деструктор: &quot;;
+        print();
+        delete b;
+    }
+
+    void print() {
+        cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; &quot; *b = &quot; &lt;&lt; *b &lt;&lt; endl;
+    }
 };
+
 void f(Pair obj) {
-cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
 }
-void main()
-{
-Pair A(1, 2);
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
-f(A);
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
-A.print();
+
+void main() {
+    Pair A(1, 2);
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+    f(A);
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+    A.print();
 }</code></pre>
 
           <p>В итоге программа завершается с ошибкой:</p>
@@ -515,33 +543,35 @@ a = 1 b = 008B01F0 *b = -572662307
           <p>Похожая проблема возникает и при использовании объекта в качестве возвращаемого значения. Для того чтобы функция могла возвращать объект, нужно, во-первых, объявить функцию так, чтобы ее возвращаемое значение имело тип класса, и, во-вторых, возвращать объект с помощью обычного оператора return. Однако если возвращаемый объект содержит деструктор, то в этом случае возникают похожие проблемы, связанные с «неожиданным» разрушением объекта.</p>
 
           <pre><code>class Pair {
-int a, b;
-public:
-Pair(int initA = 0, int initB = 0):a(initA), b(initB)
-{
-cout &lt;&lt; &quot;Конструктор: &quot;;
-print();
-}
-~Pair() {
-cout &lt;&lt; &quot;Деструктор: &quot;;
-print();
-}
-void print() {
-cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; endl;
-}
-};</code></pre>
+    int a, b;
 
-          <pre><code>Pair f( ) {
-cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
-Pair obj(1, 2);
-return obj;
+public:
+    Pair(int initA = 0, int initB = 0) : a(initA), b(initB) {
+        cout &lt;&lt; &quot;Конструктор: &quot;;
+        print();
+    }
+
+    ~Pair() {
+        cout &lt;&lt; &quot;Деструктор: &quot;;
+        print();
+    }
+
+    void print() {
+        cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; endl;
+    }
+};
+
+Pair f() {
+    cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
+    Pair obj(1, 2);
+    return obj;
 }
-void main()
-{
-Pair A;
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
-A = f();
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+
+void main() {
+    Pair A;
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+    A = f();
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
 }</code></pre>
 
           <p>Эта программа выведет следующий результат:</p>
@@ -559,53 +589,55 @@ _____________________________
           <p>Одним из способов обойти такого рода проблемы является создание особого типа конструкторов – конструкторов копирования. Конструктор копирования или конструктор копии позволяет точно определить порядок создания копии объекта.</p>
           <p>Любой конструктор копирования имеет следующую форму:</p>
 
-          <pre><code>имя_класса (const имя_класса&amp; obj)
- {
- ...
-// тело конструктора
- }</code></pre>
+          <pre><code>имя_класса(const имя_класса&amp; obj) {
+    ...
+    // тело конструктора
+}</code></pre>
 
           <p>Здесь obj – тот самый объект, чья копия будет создаваться. Конструктор копирования вызывается всякий раз, когда создается копия объекта. Мы уже рассмотрели два таких случая. Во-первых, при передаче объекта в качестве параметра функции. Во-вторых, при создании временного объекта в случае, когда функция в качестве возвращаемого значения использует объект. Есть еще один случай, когда полезен конструктор копирования, – это инициализация одного объекта другим.</p>
 
           <pre><code>class Pair {
-int a, *b;
-public:
-Pair(int initA = 0, int initB = 0) {
-a = initA;
-b = new int;
-*b = initB;
-cout &lt;&lt; &quot;Конструктор: &quot;;
-print();</code></pre>
+    int a, *b;
 
-          <pre><code>}
-Pair(const Pair &amp;obj) {
-a = obj.a;
-b = new int(*obj.b);
-cout &lt;&lt; &quot;Конструктор копирования: &quot;;
-print();
-}
-~Pair() {
-cout &lt;&lt; &quot;Деструктор: &quot;;
-print();
-delete b;
-}
-void print() {
-cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; &quot; *b = &quot;
-&lt;&lt; *b &lt;&lt; endl;
-}
+public:
+    Pair(int initA = 0, int initB = 0) {
+        a = initA;
+        b = new int;
+        *b = initB;
+        cout &lt;&lt; &quot;Конструктор: &quot;;
+        print();
+    }
+
+    Pair(const Pair&amp; obj) {
+        a = obj.a;
+        b = new int(*obj.b);
+        cout &lt;&lt; &quot;Конструктор копирования: &quot;;
+        print();
+    }
+
+    ~Pair() {
+        cout &lt;&lt; &quot;Деструктор: &quot;;
+        print();
+        delete b;
+    }
+
+    void print() {
+        cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; &quot; b = &quot; &lt;&lt; b &lt;&lt; &quot; *b = &quot; &lt;&lt; *b &lt;&lt; endl;
+    }
 };
+
 void f(Pair obj) {
-cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
-obj.print();
+    cout &lt;&lt; &quot;Функция f: &quot; &lt;&lt; endl;
+    obj.print();
 }
-void main()
-{
-Pair A(1,2);
-Pair B = A;
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
-A.print();
-B.print();
-cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+
+void main() {
+    Pair A(1, 2);
+    Pair B = A;
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
+    A.print();
+    B.print();
+    cout &lt;&lt; &quot;_____________________________&quot; &lt;&lt; endl;
 }</code></pre>
 
           <p>Результат работы программы:</p>
@@ -622,41 +654,57 @@ _____________________________
           <p>Рассмотрим пример, в котором необходимо использование конструктора копирования. В приведенной ниже программе создается простой «безопасный» вариант массива целых чисел, в котором предотвращается выход за границы этого массива. Память для массива выделяется с использованием оператора new, и в каждом объекте поддерживается работа с указателем на выделенную память.</p>
           <p>Поскольку место для массива выделено с помощью new, то для распределения памяти в случае, когда один объект используется для инициализации другого, предоставляется конструктор копирования:</p>
 
-          <pre><code>class Аrray
-{
-int *p;
-int size;
-public:
-Аrray(int sz)
-{
-  p = new int[sz];
-  if (!p) exit(1);
-  size = sz;
-}
-~Аrray() {delete [] p; }</code></pre>
+          <pre><code>class Аrray {
+    int* p;
+    int size;
 
-          <pre><code>Аrray(const Аrray &amp;a);   // конструктор копирования
-void put(int i, int j) { if (i&gt;=0 &amp;&amp; i&lt;size) p[i] = j;}
-int get (int i) {return p[i];}
+public:
+    Аrray(int sz) {
+        p = new int[sz];
+        if (!p)
+            exit(1);
+        size = sz;
+    }
+
+    ~Аrray() {
+        delete[] p;
+    }
+
+    Аrray(const Аrray&amp; a); // конструктор копирования
+
+    void put(int i, int j) {
+        if (i &gt;= 0 &amp;&amp; i &lt; size)
+            p[i] = j;
+    }
+
+    int get(int i) {
+        return p[i];
+    }
 };
-Аrray::Аrray(const Аrray &amp;a) // тело конструктора копирования
+
+Аrray::Аrray(const Аrray&amp; a) // тело конструктора копирования
 {
-int i;
-p = new int[a.size];
-if (!p) exit(1);
-for(i=0; i&lt;a.size; i++) p[i] = a.p[i];
+    int i;
+    p = new int[a.size];
+    if (!p)
+        exit(1);
+    for (i = 0; i &lt; a.size; i++)
+        p[i] = a.p[i];
 }
-void main()
-{
-Аrray num(10);
-int i;
-for(i=0; i&lt;10; i++) num.put(i, i);
-for(i=9; i&gt;=0; i--) cout &lt;&lt; num.get(i);
-cout &lt;&lt; &quot;\n&quot;;
-// создание дополнительного массива и его инициализация
-// значениями объекта num
-  Аrray x(num);       // вызов конструктора копирования
-  for (i=0; i&lt;10; i++) cout &lt;&lt; x.get(i);
+
+void main() {
+    Аrray num(10);
+    int i;
+    for (i = 0; i &lt; 10; i++)
+        num.put(i, i);
+    for (i = 9; i &gt;= 0; i--)
+        cout &lt;&lt; num.get(i);
+    cout &lt;&lt; &quot;\n&quot;;
+    // создание дополнительного массива и его инициализация
+    // значениями объекта num
+    Аrray x(num); // вызов конструктора копирования
+    for (i = 0; i &lt; 10; i++)
+        cout &lt;&lt; x.get(i);
 }</code></pre>
 
           <p>Когда объект num используется для инициализации х, то вызывается конструктор копирования, выделяющий новую память, начальный адрес которой помещается в х.р, а затем содержание массива num копируется в массив объекта х. Таким образом, объекты х и num содержат массивы с одинаковыми значениями, но массивы независимы друг от друга, и каждый из них располагается в своей области памяти. Если бы конструктор копирования не был создан, то использовалась бы инициализация по умолчанию путем побитового копирования, что привело бы к тому, что массивы х и num разделяли бы между собой одну и ту же область памяти.</p>
@@ -667,30 +715,32 @@ cout &lt;&lt; &quot;\n&quot;;
           <h2 id="sec6">3.6 Встраиваемые функции</h2>
           <p>Вернемся к рассмотрению нашего примера с классом Vector3D.</p>
 
-          <pre><code>class Vector3D
- {
- double x, y, z;
-public:
- double mod()
-  {return sqrt (x*x + y*y +z*z);}</code></pre>
+          <pre><code>class Vector3D {
+    double x, y, z;
 
-          <pre><code> double projection(Vector3D r)
-  {return (x*r.x + y*r.y + z*r.z) / mod();}
- Vector3D operator + (const Vector3D &amp;b);
- };
-Vector3D Vector3D::operator+(const Vector3D &amp;b)
-{
- return Vector3D(x + b.x, y + b.y, z + b.z);
+public:
+    double mod() {
+        return sqrt(x * x + y * y + z * z);
+    }
+
+    double projection(Vector3D r) {
+        return (x * r.x + y * r.y + z * r.z) / mod();
+    }
+
+    Vector3D operator+(const Vector3D&amp; b);
+};
+
+Vector3D Vector3D::operator+(const Vector3D&amp; b) {
+    return Vector3D(x + b.x, y + b.y, z + b.z);
 }</code></pre>
 
           <p>Необходимо обратить внимание на то, где мы описываем тело того или иного метода. Методы mod() и projection() описаны вместе со своими телами непосредственно внутри тела класса. Но можно поступить иначе: поместить прототипы методов внутрь класса, а определение тела функции оставить вне его, как мы поступили с оператором «+».</p>
           <p>Первый способ используется для простых и коротких методов, которые в дальнейшем не предполагается изменять. Так поступают отчасти из-за того, что описания классов помещают обычно в файлы заголовков, включаемые затем в прикладную программу с помощью директивы #include. Кроме того, при этом способе машинные инструкции, генерируемые компилятором при обращении к этим функциям, непосредственно вставляются в оттранслированный текст. Это снижает затраты на их исполнение, поскольку выполнение таких методов не связано с вызовом функций и механизмом возврата, увеличивая в свою очередь размер исполняемого кода (то есть такие методы становятся inline или встраиваемыми). Второй способ предпочтительнее для сложных методов. Объявленные таким образом функции автоматически заменяются компилятором на вызовы подпрограмм, хотя при добавлении ключевого слова inline могут подставляться в текст, как и в первом случае.</p>
           <p>Кроме представленного выше способа создания встраиваемых функций (записать тело метода непосредственно в структуре), есть еще один способ – вставить спецификатор inline перед определением метода:</p>
 
-          <pre><code>inline Vector3D Vector3D::operator+(const Vector3D &amp;b)
- {
- return Vector3D(x + b.x, y + b.y, z + b.z);
- }</code></pre>
+          <pre><code>inline Vector3D Vector3D::operator+(const Vector3D&amp; b) {
+    return Vector3D(x + b.x, y + b.y, z + b.z);
+}</code></pre>
 
           <p>Теперь оператор «+» станет встраиваемой функцией.</p>
           <p>Встраиваемые функции действуют почти так же, как и макроопределения с параметрами, но имеют перед последними ряд преимуществ. Во-первых, inline методы обеспечивают более стройный способ встраивания в программу короткой функции. Во-вторых, компилятор C++ гораздо лучше работает со встраиваемыми функциями, чем с макроопределениями.</p>
@@ -702,135 +752,175 @@ Vector3D Vector3D::operator+(const Vector3D &amp;b)
           <p>Компоненты класса также могут объявляться с описателем static. Статические компоненты-данные являются общими для всех объектов этого класса и размещаются в памяти отдельно от данных, принадлежащих конкретным объектам класса.</p>
           <p>В случае, если static компоненты-данные находятся в открытой области класса, доступ к ним возможен по имени, уточненному именем класса или именем объекта этого класса, причем к static компонентам класса можно обращаться до создания экземпляров объектов этого класса. Однако, статическая переменная-член класса предварительно должна быть обязательно инициализирована вне описания класса:</p>
 
-          <pre><code>class TBase       // базовый класс для массивов всех типов
-   {
-   static int nw;
-   int size,                  // размер элемента
-   count,                     // текущее число элементов
-   maxCount,                  // размер выделенной памяти
-   delta;                     //приращение памяти
-   /* Другие компоненты класса TBase */
-   };
-int TBase::nw =1; /* Инициализация статической переменной
+          <pre><code>class TBase // базовый класс для массивов всех типов
+{
+    static int nw;
+    int size,     // размер элемента
+        count,    // текущее число элементов
+        maxCount, // размер выделенной памяти
+        delta;    //приращение памяти
+    /* Другие компоненты класса TBase */
+};
+
+int TBase::nw = 1; /* Инициализация статической переменной
   класса */</code></pre>
 
           <p>Обратите внимание: данная инициализация статической переменной класса не подпадает под действия спецификаторов доступа – мы должны определить и инициализировать nw, несмотря на то что переменная имеет модификатор private.</p>
           <p>Если описание класса производится в заголовочном файле (например, Anything.h), то инициализация статической переменной, являющейся членом класса, обычно помещается в файл, содержащий код с описанием методов класса (например, в Anything.cpp). Если же класс определен непосредственно в файле Anything.cpp, то инициализация статического члена обычно производится непосредственно под классом, как в приведенном выше примере. Это связано с тем, что в случае, если заголовочный файл подключается в нескольких файлах создаваемого проекта, мы получим многократное определение одного и того же static члена, что приведет к ошибке компиляции.</p>
           <p>В случае, если статические переменные-члены класса описаны в закрытой его области, для получения доступа к ним извне можно использовать статические методы, которые также могут вызываться до создания экземпляров объектов этого класса и имеют доступ только к статическим данным класса:</p>
 
-          <pre><code>class X
-   {
-   int x1, x2;
-   static int sx1, sx2;
-public:
-   static void fsx(int k, int l)
-     {
-     sx1 = k;
-   sx2 = l;
-   };
-   /* Другие компоненты класса X */
-   };</code></pre>
+          <pre><code>class X {
+    int x1, x2;
+    static int sx1, sx2;
 
-          <pre><code>int X::sx1=1;
-int X::sx2=2;
-void main()
-{
-   ...
-   X::fsx(3, 4);
-   ...
+public:
+    static void fsx(int k, int l) {
+        sx1 = k;
+        sx2 = l;
+    };
+
+    /* Другие компоненты класса X */
+};
+
+int X::sx1 = 1;
+int X::sx2 = 2;
+
+void main() {
+    ...
+    X::fsx(3, 4);
+    ...
 }</code></pre>
 
           <h2 id="sec8">3.8 Композиция классов</h2>
           <p>Одной из привлекательных особенностей объектно-ориентированного программирования является возможность многократного использования программного кода. Чтобы заново использовать существующий код, программист создает новый класс, но не «с нуля», а на базе готовых классов, построенных и отлаженных кем-то другим. Один из способов повторного использования кода состоит в том, чтобы создавать объекты существующих классов внутри новых классов. Такое взаимодействие классов называется композицией.</p>
           <p>Допустим у нас есть следующий класс, который должен использоваться многократно:</p>
 
-          <pre><code>class X
-{
-int i;
-public:
-X() { i = 0; }
-void set(int ii) { i = ii; }
-int read() { return i; }
-int permute() { return i = i * 47; }</code></pre>
+          <pre><code>class X {
+    int i;
 
-          <pre><code>};</code></pre>
+public:
+    X() {
+        i = 0;
+    }
+
+    void set(int ii) {
+        i = ii;
+    }
+
+    int read() {
+        return i;
+    }
+
+    int permute() {
+        return i = i * 47;
+    }
+};</code></pre>
 
           <p>Свойства класса X объявлены закрытыми, поэтому мы можем при необходимости абсолютно безопасно включить объект типа X в новый класс Y даже в качестве открытой (public) переменной-члена, что значительно упрощает интерфейс класса:</p>
 
           <pre><code>class Y {
-int i;
+    int i;
+
 public:
-X x;
+    X x;
+
     // внутренний объект
-Y() { i = 0; }
-void f(int ii) { i = ii; }
-int g() { return i; }
+    Y() {
+        i = 0;
+    }
+
+    void f(int ii) {
+        i = ii;
+    }
+
+    int g() {
+        return i;
+    }
 };
+
 void main() {
-Y y;
-y.f(47);
-y.x.set(37);       // обращение к внутреннему объекту
+    Y y;
+    y.f(47);
+    y.x.set(37); // обращение к внутреннему объекту
 }</code></pre>
 
           <p>Обращение к функциям внутреннего объекта (подобъекта) в данном случае просто требует дополнительного уточнения имени объекта.</p>
           <p>На практике внутренние объекты чаще объявляются закрытыми, доступ к данным, находящимся внутри объектов, осуществляется посредством использования набора методов, имеющихся в соответствующем классе, что, в свою очередь, дает возможность при желании изменять реализацию открытого интерфейса нового класса (называемого композитным). При этом функции открытого интерфейса нового класса работают с внутренним объектом, но не обязательно повторяют его интерфейс:</p>
 
           <pre><code>class Y {
-int i;
-X x;
-// внутренний объект
+    int i;
+    X x;
+    // внутренний объект
 public:
-Y() { i = 0; }
-void f(int ii) { i = ii; x.set(ii); }
-int g() { return i * x.read(); }
-void permute() { x.permute(); }
+    Y() {
+        i = 0;
+    }
+
+    void f(int ii) {
+        i = ii;
+        x.set(ii);
+    }
+
+    int g() {
+        return i * x.read();
+    }
+
+    void permute() {
+        x.permute();
+    }
 };
+
 void main() {
-Y y;
-y.f(47);
-y.permute();
+    Y y;
+    y.f(47);
+    y.permute();
 }</code></pre>
 
           <p>В приведенном примере функция внутреннего объекта permute() переносится в интерфейс композитного класса, а остальные функции класса X используются в функциях класса Y.</p>
           <p>Композиция обычно применяется тогда, когда новый класс должен поддерживать некоторые возможности существующего класса, но не его интерфейс. Иначе говоря, объект внедряется для реализации функциональности нового класса, но пользователь класса работает с ним не через интерфейс исходного класса, а через интерфейс, определенный программистом. Обычно это делается включением закрытых объектов существующих классов в новый класс.</p>
           <p>Тем не менее в отдельных случаях бывает разумно предоставить пользователю класса прямой доступ к внутренним объектам, для чего внутренний объект объявляется открытым. Внутренние объекты сами контролируют доступ к себе, поэтому такое объявление безопасно. С другой стороны, когда пользователь знает, из каких частей состоит объект, ему бывает проще понять его интерфейс. Рассмотрим класс Car («автомобиль»):</p>
 
-          <pre><code>class Engine
-{
+          <pre><code>class Engine {
 public:
-void start() {}
-void rev() {}
-void stop() {}
+    void start() {}
+
+    void rev() {}
+
+    void stop() {}
 };
+
 class Wheel {
 public:
-void inflate(int psi){}
+    void inflate(int psi) {}
 };
-class Window
-{
-public:
-void rollup() {}
-void rolldown() {}
-};
-class Door
-{
-public:
-Window window;
-void open() {}
-void close() {}
-};</code></pre>
 
-          <pre><code>class Car
-{
+class Window {
 public:
-Engine engine;
-Wheel wheel[4];
-Door left, right;
+    void rollup() {}
+
+    void rolldown() {}
 };
-void main(){
-Car car;
-car.left.window.rollup();
-car.wheel[0].inflate(72);
+
+class Door {
+public:
+    Window window;
+
+    void open() {}
+
+    void close() {}
+};
+
+class Car {
+public:
+    Engine engine;
+    Wheel wheel[4];
+    Door left, right;
+};
+
+void main() {
+    Car car;
+    car.left.window.rollup();
+    car.wheel[0].inflate(72);
 }</code></pre>
 
           <p>Поскольку композиция Car входит в концептуальное представление проблемы, объявление внутренних объектов открытыми помогает прикладному программисту, которому в дальнейшем предстоит использовать данный класс, разобраться в том, каким образом осуществлять работу с ним, и, в то же время, упрощает процесс программирования создателю класса.</p>

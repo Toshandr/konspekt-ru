@@ -9,6 +9,11 @@
   --accent: #1f4fd8;
   --on-accent: #fff;
   --code: #e9edf2;
+  --syntax-keyword: #6034a0;
+  --syntax-string: #126239;
+  --syntax-number: #894013;
+  --syntax-directive: #005b75;
+  --code-error: #9c2525;
   --header-offset: 8rem;
 }
 
@@ -22,6 +27,11 @@
     --accent: #7ca2ff;
     --on-accent: #0b1320;
     --code: #212b37;
+    --syntax-keyword: #d5b5ff;
+    --syntax-string: #8ee5ac;
+    --syntax-number: #ffc587;
+    --syntax-directive: #92dcef;
+    --code-error: #ffb4ae;
   }
 }
 
@@ -328,37 +338,75 @@ a { color: var(--accent); }
 
 .lecture pre {
   margin: 1.25rem 0;
-  padding: 1rem 1.1rem;
+  padding: .9rem clamp(.75rem, 3vw, 1.1rem);
   overflow-x: auto;
   background: var(--code);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  line-height: 1.5;
+  border-radius: 10px;
+  color: var(--ink);
+  font: .9rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .lecture pre code {
   padding: 0;
   background: none;
+  font: inherit;
 }
 
-.code-example { position: relative; }
-.code-example pre { padding-top: 2.6rem; }
+.code-example {
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem .75rem;
+  padding: .45rem .75rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  border-radius: 9px 9px 0 0;
+}
+
+.code-label {
+  min-width: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.code-example pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 9px 9px;
+}
 
 .copy {
-  position: absolute;
-  top: .4rem;
-  right: .4rem;
-  padding: .25rem .5rem;
-  background: var(--surface);
+  margin-inline-start: auto;
+  padding: .35rem .65rem;
+  background: var(--code);
   border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--muted);
+  border-radius: 6px;
+  color: var(--accent);
   font: inherit;
-  font-size: .8rem;
+  font-size: .82rem;
+  font-weight: 650;
   cursor: pointer;
 }
 
-.copy:hover { color: var(--ink); }
+.copy:hover { border-color: var(--accent); }
+.copy[data-state="success"] { color: var(--syntax-string); }
+.copy[data-state="error"] { color: var(--code-error); }
+
+.syntax-comment { color: var(--muted); }
+.syntax-keyword { color: var(--syntax-keyword); }
+.syntax-string { color: var(--syntax-string); }
+.syntax-number { color: var(--syntax-number); }
+.syntax-directive { color: var(--syntax-directive); }
 
 .note {
   margin-block: 1.25rem;

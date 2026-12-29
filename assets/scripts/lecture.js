@@ -38,35 +38,97 @@ for (const demo of document.querySelectorAll('[data-demo="list"]')) {
   demo.hidden = false;
 }
 
-if (navigator.clipboard?.writeText) {
-  for (const code of document.querySelectorAll('.lecture pre > code')) {
-    const pre = code.parentElement;
-    const wrapper = document.createElement('div');
-    const button = document.createElement('button');
-    let resetLabel;
+const cppKeywords = new Set(`
+  alignas alignof asm auto bool break case catch char char8_t char16_t char32_t
+  class concept const consteval constexpr constinit const_cast continue
+  co_await co_return co_yield decltype default delete do double dynamic_cast
+  else enum explicit export extern false float for friend goto if inline int
+  long mutable namespace new noexcept nullptr operator override private
+  protected public register reinterpret_cast requires return short signed
+  sizeof static static_assert static_cast struct switch template this
+  thread_local throw true try typedef typeid typename union unsigned using
+  virtual void volatile wchar_t while final and and_eq bitand bitor compl
+  not not_eq or or_eq xor xor_eq
+`.trim().split(/\s+/));
 
-    wrapper.className = 'code-example';
-    button.className = 'copy';
-    button.type = 'button';
-    button.textContent = 'Копировать';
-    pre.before(wrapper);
-    wrapper.append(button, pre);
+// Считываем литералы и комментарии целиком, прежде чем искать ключевые слова.
+const cppTokens = new RegExp([
+  String.raw`(?<comment>\/\/[^\r\n]*|\/\*[\s\S]*?\*\/)`,
+  String.raw`(?<directive>^[ \t]*#[ \t]*\w+(?:[ \t]*<[^>\r\n]+>)?)`,
+  String.raw`(?<string>(?:u8|[uUL])?(?:R"(?<delimiter>[^ ()\\\t\r\n]{0,16})\([\s\S]*?\)\k<delimiter>"|"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'))`,
+  String.raw`(?<number>(?:0[xX][\da-fA-F']+|0[bB][01']+|(?:\d[\d']*(?:\.[\d']*)?|\.\d[\d']*)(?:[eE][+-]?[\d']+)?)[fFlLuUzZ]*)`,
+  String.raw`(?<word>[_\p{ID_Start}][_\p{ID_Continue}]*)`,
+].join('|'), 'gmu');
 
-    button.addEventListener('click', async () => {
-      clearTimeout(resetLabel);
+function highlightCode(code, source) {
+  const content = document.createDocumentFragment();
+  let position = 0;
 
-      try {
-        await navigator.clipboard.writeText(code.textContent.trim());
-        button.textContent = 'Скопировано';
-      } catch {
-        button.textContent = 'Не удалось скопировать';
-      }
+  for (const match of source.matchAll(cppTokens)) {
+    const category = Object.keys(match.groups).find((name) => match.groups[name] !== undefined);
+    if (category === 'word' && !cppKeywords.has(match[0])) continue;
 
-      resetLabel = setTimeout(() => {
-        button.textContent = 'Копировать';
-      }, 1800);
-    });
+    content.append(source.slice(position, match.index));
+    const token = document.createElement('span');
+    token.className = `syntax-${category === 'word' ? 'keyword' : category}`;
+    token.textContent = match[0];
+    content.append(token);
+    position = match.index + match[0].length;
   }
+
+  content.append(source.slice(position));
+  code.replaceChildren(content);
+}
+
+function makeCopyButton(source) {
+  const button = document.createElement('button');
+  let resetLabel;
+
+  button.className = 'copy';
+  button.type = 'button';
+  button.textContent = 'Копировать';
+  button.setAttribute('aria-live', 'polite');
+
+  button.addEventListener('click', async () => {
+    clearTimeout(resetLabel);
+
+    try {
+      await navigator.clipboard.writeText(source);
+      button.textContent = 'Скопировано';
+      button.dataset.state = 'success';
+    } catch {
+      button.textContent = 'Не удалось скопировать';
+      button.dataset.state = 'error';
+    }
+
+    resetLabel = setTimeout(() => {
+      button.textContent = 'Копировать';
+      delete button.dataset.state;
+    }, 2000);
+  });
+
+  return button;
+}
+
+for (const code of document.querySelectorAll('.lecture pre > code')) {
+  const pre = code.parentElement;
+  const source = code.textContent;
+  const wrapper = document.createElement('div');
+  const toolbar = document.createElement('div');
+  const label = document.createElement('span');
+
+  highlightCode(code, source);
+  wrapper.className = 'code-example';
+  toolbar.className = 'code-toolbar';
+  label.className = 'code-label';
+  label.textContent = 'Пример';
+  toolbar.append(label);
+  if (navigator.clipboard?.writeText) {
+    toolbar.append(makeCopyButton(source));
+  }
+
+  pre.before(wrapper);
+  wrapper.append(toolbar, pre);
 }
 
 const sectionLinks = document.querySelectorAll('[data-section-link]');

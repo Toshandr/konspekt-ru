@@ -89,33 +89,28 @@
           <p>Рассмотрим еще один пример. Добавим к описанным выше классам Point, Circle еще один класс-наследник класса Point с именем Rectangle, в который добавим два целочисленных поля lehgth и width, обозначающие длину и высоту прямоугольника. При этом переопределим в данном классе соответствующие методы Show(), Hide(), MoveTo(). Будем полагать, что унаследованные поля X и Y обозначают координаты левого верхнего угла прямоугольника.</p>
           <p>Предположим, что при решении определенной задачи нам необходимо работать с парами однотипных объектов, отображая их на экране. В этом случае для того, чтобы нарисовать на экране две окружности или два прямоугольника, нам понадобится написать перегруженные функции следующего вида:</p>
 
-          <pre><code>void showPair(const Circle&amp; circle1, const Circle&amp; circle2)
-{</code></pre>
-
-          <pre><code>  circle1.Show();
-  circle2.Show();
+          <pre><code>void showPair(const Circle&amp; circle1, const Circle&amp; circle2) {
+    circle1.Show();
+    circle2.Show();
 }
-void showPair(const Rectangle&amp; rect1, const Rectangle&amp;
-rect2)
-{
-  rect1.Show();
-  rect2.Show();
+
+void showPair(const Rectangle&amp; rect1, const Rectangle&amp; rect2) {
+    rect1.Show();
+    rect2.Show();
 }</code></pre>
 
           <p>Однако, при создании дополнительных наследников класса Point, для каждого из них мы вынуждены будем перегружать функцию showPair(). То же самое нам придется делать, если мы захотим отображать пару объектов разных типов, например, окружность и прямоугольник.</p>
           <p>Поскольку все наши классы являются наследниками класса Point, логичнее поступить следующим образом – описать единственный экземпляр функции showPair(), который смог бы работать не только с объектами базового класса, но и со всеми объектами дочерних классов, вместо использования отдельных методов для каждого производного класса:</p>
 
-          <pre><code>void showPair(const Point&amp; obj1, const Point&amp; obj2)
-{
-  obj1.Show();
-  obj2.Show();
+          <pre><code>void showPair(const Point&amp; obj1, const Point&amp; obj2) {
+    obj1.Show();
+    obj2.Show();
 }</code></pre>
 
           <p>При этом использовать данную функцию можно было бы, например, следующим образом:</p>
 
-          <pre><code>Circle circle1(0, 0, 1), circle2(5, 6, 10);</code></pre>
-
-          <pre><code>Rectangle rect1(-1, -1, 10, 20), rect2(2, 5, 1, 8);
+          <pre><code>Circle circle1(0, 0, 1), circle2(5, 6, 10);
+Rectangle rect1(-1, -1, 10, 20), rect2(2, 5, 1, 8);
 showPair(circle1, circle2);
 showPair(rect1, rect2);
 showPair(circle1, rect1);</code></pre>
@@ -135,40 +130,39 @@ showPair(circle1, rect1);</code></pre>
           <p>Виртуальные методы описываются с помощью ключевого слова virtual в базовом классе. Это означает, что в производном классе этот метод может быть замещен методом, более подходящим для этого класса. Объявленный виртуальным в базовом классе, метод остается виртуальным для всех производных классов. Если в производном классе виртуальный метод не будет переопределен, то при вызове будет найден метод с таким же именем по пути вверх по иерархии классов (то есть в базовом классе).</p>
           <p>Перепишем нашу иерархию классов:</p>
 
-          <pre><code>class Point
- {
- ...
- public:
- ...
- virtual void Show();
- virtual void Hide();
- void MoveTo(int newX, int newY);
- };
- ...
- реализация методов класса Point
- ...
-class Circle: public Point
- {
- ...
- public:
- ...
-   // без метода MoveTo()
- virtual void Show();
- virtual void Hide();
- };
- ...
- реализация методов класса Circle
- ...</code></pre>
+          <pre><code>class Point {
+    ...
+public:
+    ...
+    virtual void Show();
+    virtual void Hide();
+    void MoveTo(int newX, int newY);
+};
+
+...
+реализация методов класса Point
+...
+class Circle : public Point {
+    ...
+public:
+    ...
+    // без метода MoveTo()
+    virtual void Show();
+    virtual void Hide();
+};
+
+...
+реализация методов класса Circle
+...</code></pre>
 
           <p>Прежде всего, заметим, что в классе Circle нет метода MoveTo(), он наследуется из класса Point. При этом все вызовы используемых внутри функции MoveTo() методов Show() и Hide() будут осуществляться непосредственно из тех классов, чьи объекты инициировали эти вызовы, так как методы Show() и Hide() являются виртуальными методами. При вызове метода Point.MoveTo() будут вызываться методы Point.Show() и Point.Hide(), а при вызове метода Circle.MoveTo() будут вызываться методы Circle.Show() и Circle.Hide(). И в случае, если будет вызван метод MoveTo() для объекта класса Circle, по экрану будет перемещаться окружность, как и было задумано.</p>
           <p>По сути, виртуальная функция в языке С++ — это особый тип функции, которая при её вызове выполняет «наиболее» дочерний метод, который существует между базовым и производными классами. Метод производного класса вызывается тогда, когда совпадает его сигнатура (имя, типы параметров и признак того, является ли метод константным) и тип возвращаемого значения с сигнатурой и типом возвращаемого значения метода базового класса. Такие методы называются переопределенными методами.</p>
           <p>Пожалуй, самое большое преимущество виртуальных функций – возможность структурировать код таким образом, чтобы новые дочерние классы автоматически работали со старым кодом, без необходимости внесения изменений со стороны программиста.</p>
           <p>Вернемся ненадолго к разговору о функции, с помощью которой мы хотели отображать пары различных геометрических объектов на плоскости. Теперь, сделав метод Show() виртуальным, мы можем быть уверены, что данная функция правильно отобразит переданные ей в качестве параметров объекты:</p>
 
-          <pre><code>void showPair(const Point&amp; obj1, const Point&amp; obj2)
-{
-  obj1.Show();
-  obj2.Show();
+          <pre><code>void showPair(const Point&amp; obj1, const Point&amp; obj2) {
+    obj1.Show();
+    obj2.Show();
 }</code></pre>
 
           <p>В заключении еще раз напомним о том, что механизм позднего связывания, лежащий в основе подхода с использованием виртуальных функций, не эффективен. Обработка и выполнение вызова виртуального метода занимает больше времени, чем обработка и выполнение вызова обычного метода. Кроме того, компилятор также должен выделять один дополнительный указатель для каждого объекта класса, который имеет одну или несколько виртуальных функций. Поэтому использовать данный подход нужно довольно аккуратно и только в случае необходимости.</p>
@@ -176,40 +170,38 @@ class Circle: public Point
           <p>при использовании указателей на базовые классы</p>
           <p>Область применения виртуальных функций не ограничивается случаями, аналогичными представленным выше. Другая сфера приложения виртуальных функций связана с использованием указателей на объекты. Особенность указателей в C++, напомним, состоит в том, что указатель, объявленный в качестве указателя на базовый класс, также может использоваться в качестве указателя на любой класс, производный от данного. В этом случае справедливы следующие присваивания:</p>
 
-          <pre><code>Point pointObj(100,20);         // объект базового класса
-Circle circleObj(20,30,10); // объект производного класса
-Point *pointPtr;             // указатель базового класса
+          <pre><code>Point pointObj(100, 20);      // объект базового класса
+Circle circleObj(20, 30, 10); // объект производного класса
+Point* pointPtr;              // указатель базового класса
 pointPtr = &amp;pointObj;
-                   // указывает на объект базового класса
+// указывает на объект базового класса
 pointPtr = &amp;circleObj;
-               // указывает на объект производного класса</code></pre>
+// указывает на объект производного класса</code></pre>
 
           <p>Поскольку через указатель на объект можно вызывать метод этого объекта, то следующая запись вполне правомерна:</p>
 
-          <pre><code>pointPtr = &amp;circleObj;</code></pre>
-
-          <pre><code>pointPtr-&gt;MoveTo(10,10);</code></pre>
+          <pre><code>pointPtr = &amp;circleObj;
+pointPtr-&gt;MoveTo(10, 10);</code></pre>
 
           <p>Однако наибольший интерес представляет вызов виртуальных методов с использованием этого указателя:</p>
 
           <pre><code>pointPtr = &amp;pointObj;
-pointPtr-&gt;Show(10,10);
-            // вызов Show() объекта pointObj класса Point
+pointPtr-&gt;Show(10, 10);
+// вызов Show() объекта pointObj класса Point
 pointPtr = &amp;circleObj;
-pointPtr-&gt;Show(10,10);
-          // вызов Show() объекта circleObj класса Circle</code></pre>
+pointPtr-&gt;Show(10, 10);
+// вызов Show() объекта circleObj класса Circle</code></pre>
 
           <p>Посмотрим, как этот механизм может быть нам полезен. Рассмотрим некоторую процедуру JumpFigure(), имитирующую «скачок» некоторого объекта на экране на заданную высоту h.</p>
 
-          <pre><code>void JumpFigure(Point* AnyFigure, int h)
- {
- int oldX = AnyFigure-&gt;GetX();
- int oldY = AnyFigure-&gt;GetY();
- delay(100);             // временная задержка на 0.1 сек
- AnyFigure-&gt;MoveTo (oldX, oldY-h);            // «прыжок»
- delay(100);             // временная задержка на 0.1 сек
- AnyFigure-&gt;MoveTo (oldX, oldY);   // на исходную позицию
- }</code></pre>
+          <pre><code>void JumpFigure(Point* AnyFigure, int h) {
+    int oldX = AnyFigure-&gt;GetX();
+    int oldY = AnyFigure-&gt;GetY();
+    delay(100);                        // временная задержка на 0.1 сек
+    AnyFigure-&gt;MoveTo(oldX, oldY - h); // «прыжок»
+    delay(100);                        // временная задержка на 0.1 сек
+    AnyFigure-&gt;MoveTo(oldX, oldY);     // на исходную позицию
+}</code></pre>
 
           <p>Функции JumpFigure() можно передавать указатель на любой объект типа Point, либо на объект класса, порожденного из класса Point.</p>
           <p>Как функция JumpFigure() узнает, объект какого класса фактически был передан ей? Во время компиляции программы – никак. JumpFigure() только делает ссылку на идентификаторы, определенные в классе Point. Благодаря наследованию, эти идентификаторы определены также и в любом классе, порожденном классом Point.</p>
@@ -221,33 +213,31 @@ pointPtr-&gt;Show(10,10);
           <p>Как было отмечено ранее, при выходе из области видимости статических объектов производного класса автоматически происходит вызов деструкторов производного и базового классов в соответствующем порядке. Однако в случае, если объект производного класса создается динамически и разрушается с помощью указателя на базовый класс, вызов собственного деструктора для объекта не произойдет, что приведет к потере (не высвобождению) соответствующей области оперативной памяти, принадлежащей уникальным полям объекта, относящимся к производному классу. Рассмотрим следующий пример:</p>
 
           <pre><code>#include &lt;iostream&gt;
-class Base
-{
+
+class Base {
 public:
-    ~Base()
-    {
+    ~Base() {
         std::cout &lt;&lt; &quot;Calling ~Base()\n&quot;;
     }
 };
- class Derived: public Base
-{
+
+class Derived : public Base {
 private:
     int* m_array;
+
 public:
-    Derived(int length)
-    {
-    m_array = new int[length];
+    Derived(int length) {
+        m_array = new int[length];
     }
-    ~Derived()
-    {
+
+    ~Derived() {
         std::cout &lt;&lt; &quot;Calling ~Derived()\n&quot;;
         delete[] m_array;
     }
-};</code></pre>
+};
 
-          <pre><code>int main()
-{
-    Base *base = new Derived(5);
+int main() {
+    Base* base = new Derived(5);
     ...
     delete base;
     return 0;
@@ -262,34 +252,33 @@ public:
           <p>Для того, чтобы при удалении объекта класса Derived сработал деструктор этого класса (который, в свою очередь, вызовет деструктор класса Base), необходимо объявить деструктор базового класса виртуальным:</p>
 
           <pre><code>#include &lt;iostream&gt;
-class Base
-{
+
+class Base {
 public:
     virtual ~Base()
-    // виртуальный деструктор базового класса</code></pre>
-
-          <pre><code>    {
+    // виртуальный деструктор базового класса
+    {
         std::cout &lt;&lt; &quot;Calling ~Base()\n&quot;;
     }
 };
- class Derived: public Base
-{
+
+class Derived : public Base {
 private:
     int* m_array;
+
 public:
-    Derived(int length)
-    {
-    m_array = new int[length];
+    Derived(int length) {
+        m_array = new int[length];
     }
-    ~Derived()
-    {
+
+    ~Derived() {
         std::cout &lt;&lt; &quot;Calling ~Derived()\n&quot;;
         delete[] m_array;
     }
 };
-int main()
-{
-    Base *base = new Derived(5);
+
+int main() {
+    Base* base = new Derived(5);
     ...
     delete base;
     return 0;
@@ -304,114 +293,102 @@ Calling ~Base()</code></pre>
           <h2 id="sec5">5.5 Динамическое приведение типов</h2>
           <p>На практике довольно часто возникают ситуации, при которых в коде программы представлен указатель на базовый класс, и при этом требуется получить доступ к данным, которые содержатся только в одном из производных классов. Рассмотрим следующую систему классов:</p>
 
-          <pre><code>class Animal
-{
+          <pre><code>class Animal {
 private:
-string name;
-public:
-Animal(string Name):name(Name){}
-string getName()
-{
-return name;
-}
-virtual void makeSound()
-{
-cout &lt;&lt; &quot;Какой-то звук &quot; &lt;&lt; &#x27;\n&#x27;;
-}</code></pre>
+    string name;
 
-          <pre><code>};
-class Cat : public Animal
-{
 public:
-Cat(string Name):Animal(Name){}
-void makeSound()
-{
-cout &lt;&lt; &quot;Мяу-мяу\n&quot;;
-}
-void leakMilk()
-{
-cout &lt;&lt; &quot;Лакаю молоко\n&quot;;
-}
+    Animal(string Name) : name(Name) {}
+
+    string getName() {
+        return name;
+    }
+
+    virtual void makeSound() {
+        cout &lt;&lt; &quot;Какой-то звук &quot; &lt;&lt; &#x27;\n&#x27;;
+    }
 };
-class Dog : public Animal
-{
+
+class Cat : public Animal {
 public:
-Dog(string Name):Animal(Name){}
-void makeSound()
-{
-cout &lt;&lt; &quot;Гав-гав\n&quot;;
-}
-void serve()
-{
-cout &lt;&lt; &quot;Служу хозяину\n&quot;;
-}
+    Cat(string Name) : Animal(Name) {}
+
+    void makeSound() {
+        cout &lt;&lt; &quot;Мяу-мяу\n&quot;;
+    }
+
+    void leakMilk() {
+        cout &lt;&lt; &quot;Лакаю молоко\n&quot;;
+    }
+};
+
+class Dog : public Animal {
+public:
+    Dog(string Name) : Animal(Name) {}
+
+    void makeSound() {
+        cout &lt;&lt; &quot;Гав-гав\n&quot;;
+    }
+
+    void serve() {
+        cout &lt;&lt; &quot;Служу хозяину\n&quot;;
+    }
 };</code></pre>
 
           <p>Класс Animal содержит один виртуальный метод makeSound(), который переопределяется в дочерних классах, и метод getName(), который наследуется дочерними классами. Производные классы Cat и Dog содержат по одному собственному методу leakMilk() и serve() соответственно, определяющему некоторое специфичное поведение объектов данных классов.</p>
           <p>В этом случае, проинициализировав указатель на базовый класс адресом объекта какого-либо дочернего класса, мы не сможем вызвать с помощью этого указателя методы, определенные в дочернем классе. Например:</p>
 
-          <pre><code>Animal* dogAnimal = new Dog (&quot;Шарик&quot;);
+          <pre><code>Animal* dogAnimal = new Dog(&quot;Шарик&quot;);
 dogAnimal-&gt;serve(); // ошибка – класс Animal не содержит
-// метод serve()</code></pre>
+                    // метод serve()</code></pre>
 
           <p>Одним из способов решения данной проблемы является добавление виртуальной функции serve() в класс Animal (чтобы в дальнейшем иметь возможность использовать переопределение данной функции для объектов класса Dog). Однако, при таком подходе мы будем загромождать класс Animal тем содержимым, которое должно быть интересно исключительно классу Dog, при этом к классу Cat этот метод вообще не имеет отношения. Аналогичные рассуждения применимы и к методу leakMilk() класса Cat.</p>
           <p>В качестве альтернативного подхода язык С++ предлагает использование специального оператора, называемого оператором динамического приведения типа.</p>
           <p>Напомним, в языке C++ существует возможность неявно конвертировать указатель класса Dog в указатель класса Animal. Этот процесс называется приведением к базовому типу (или «повышающим приведением типа») – ранее мы уже пользовались данным приемом. В частности, следующая строка из предыдущего примера</p>
 
-          <pre><code>Animal* dogAnimal = new Dog (&quot;Шарик&quot;);</code></pre>
+          <pre><code>Animal* dogAnimal = new Dog(&quot;Шарик&quot;);</code></pre>
 
           <p>для наглядности может быть заменена следующей парой операторов:</p>
 
-          <pre><code>Dog* pDog = new Dog (&quot;Шарик&quot;);
+          <pre><code>Dog* pDog = new Dog(&quot;Шарик&quot;);
 Animal* dogAnimal = pDog;</code></pre>
 
           <p>Однако, в языке C++ также существует и возможность обратного конвертирования указателя класса Animal в указатель класса Dog. С использованием подобного указателя мы могли бы решить возникшую проблему, вызвав напрямую функцию Dog::serve().</p>
           <p>Данный процесс конвертирования называется приведением к дочернему типу (или «понижающим приведением типа»), и реализован данный механизм с помощью оператора динамического приведения типа dynamic_cast.</p>
           <p>Синтаксически пример использования оператора dynamic_cast может выглядеть следующим образом:</p>
 
-          <pre><code>type *subСlass = dynamic_cast &lt;type*&gt;(objPtr)</code></pre>
+          <pre><code>type* subСlass = dynamic_cast&lt;type*&gt;(objPtr)</code></pre>
 
           <p>В треугольных скобках указывается тип данных, к которому необходимо преобразовать значение указателя objPtr, которое указано в круглых скобках.</p>
           <p>Проверка корректности приведения типов производится во время выполнения программы. В частности, в случае, если осуществляется преобразование указателя, который содержит адрес объекта-родителя, к указателю типа объекта-потомка, в результате преобразования будет получен нулевой указатель.</p>
           <p>Рассмотрим функцию main(), в которой будем использовать оператор dynamic_cast для приведения указателя класса Animal к указателям классов Dog и Cat:</p>
 
-          <pre><code>void main()
-{
-Animal* dogAnimal = new Dog (&quot;Шарик&quot;);
-Animal* catAnimal = new Cat (&quot;Мурзик&quot;);
-cout &lt;&lt; dogAnimal-&gt;getName() &lt;&lt; endl;
-cout &lt;&lt; catAnimal-&gt;getName() &lt;&lt; endl;
-cout &lt;&lt; endl;
-Cat* cat = dynamic_cast &lt;Cat*&gt;(catAnimal);
-if (cat)
-{
-cout &lt;&lt; cat-&gt;getName()&lt;&lt; endl;
-cat-&gt;makeSound();
-cat-&gt;leakMilk();
-}
-cout &lt;&lt; endl;
-Cat* cat1 = dynamic_cast &lt;Cat*&gt;(dogAnimal);
-if (cat1)
-{
-cat1-&gt;leakMilk();
-}
-else
-{
-cout &lt;&lt; &quot;Преобразование dogAnimal в Cat* невозможно&quot;
-&lt;&lt; endl;
-}
-Animal* animal = new Animal(&quot;Животное&quot;);
-Cat* cat2 = dynamic_cast &lt;Cat*&gt;(animal);
-if (cat2)
-{
-cat2-&gt;leakMilk();
-}
-else</code></pre>
-
-          <pre><code>{
-cout &lt;&lt; &quot;Преобразование animal в Cat* невозможно&quot;
-&lt;&lt; endl;
-}
+          <pre><code>void main() {
+    Animal* dogAnimal = new Dog(&quot;Шарик&quot;);
+    Animal* catAnimal = new Cat(&quot;Мурзик&quot;);
+    cout &lt;&lt; dogAnimal-&gt;getName() &lt;&lt; endl;
+    cout &lt;&lt; catAnimal-&gt;getName() &lt;&lt; endl;
+    cout &lt;&lt; endl;
+    Cat* cat = dynamic_cast&lt;Cat*&gt;(catAnimal);
+    if (cat) {
+        cout &lt;&lt; cat-&gt;getName() &lt;&lt; endl;
+        cat-&gt;makeSound();
+        cat-&gt;leakMilk();
+    }
+    cout &lt;&lt; endl;
+    Cat* cat1 = dynamic_cast&lt;Cat*&gt;(dogAnimal);
+    if (cat1) {
+        cat1-&gt;leakMilk();
+    } else {
+        cout &lt;&lt; &quot;Преобразование dogAnimal в Cat* невозможно&quot; &lt;&lt; endl;
+    }
+    Animal* animal = new Animal(&quot;Животное&quot;);
+    Cat* cat2 = dynamic_cast&lt;Cat*&gt;(animal);
+    if (cat2) {
+        cat2-&gt;leakMilk();
+    } else {
+        cout &lt;&lt; &quot;Преобразование animal в Cat* невозможно&quot; &lt;&lt; endl;
+    }
 }</code></pre>
 
           <p>Результат работы программы:</p>
@@ -433,12 +410,12 @@ cout &lt;&lt; &quot;Преобразование animal в Cat* невозмож
           <p>Хотя во всех примерах, приведенных выше, мы применяли механизм динамического приведения типов к указателям (что является наиболее распространенным случаем), оператор dynamic_cast также может использоваться при работе и со ссылками.</p>
           <p>Работа dynamic_cast со ссылками аналогична работе с указателями. Поскольку в языке C++ не существует «нулевой ссылки», то dynamic_cast не может возвратить «нулевую ссылку» при сбое. Вместо этого dynamic_cast генерирует исключение.</p>
 
-          <pre><code>Animal* catAnimal = new Cat (&quot;Мурзик&quot;);
-Cat &amp; cat = dynamic_cast &lt;Cat&amp;&gt;(*catAnimal);
+          <pre><code>Animal* catAnimal = new Cat(&quot;Мурзик&quot;);
+Cat&amp; cat = dynamic_cast&lt;Cat&amp;&gt;(*catAnimal);
 cat.getName();
 cat.makeSound();
 cat.leakMilk();
-Cat&amp; cat1 = dynamic_cast &lt;Cat&amp;&gt;(*dogAnimal);
+Cat&amp; cat1 = dynamic_cast&lt;Cat&amp;&gt;(*dogAnimal);
 // в этом случае будет вызвано исключение</code></pre>
 
           <p>Отметим, что в некоторых случаях понижающее приведение типа с использованием оператора dynamic_cast не работает:</p>
@@ -458,34 +435,43 @@ Cat&amp; cat1 = dynamic_cast &lt;Cat&amp;&gt;(*dogAnimal);
           <p>Чисто виртуальные методы не определяется в базовом классе. У него нет тела, а есть только декларация о его существовании.</p>
           <p>Для чисто виртуальной функции используется общая форма записи:</p>
 
-          <pre><code>virtual тип имя_функции (список параметров) = 0;</code></pre>
+          <pre><code>virtual тип имя_функции(список параметров) = 0;</code></pre>
 
           <p>Ключевой частью этого объявления является приравнивание функции к нулю.</p>
           <p>Класс, содержащий хотя бы один чисто виртуальный метод, называется абстрактным классом. Абстрактные классы не бывают изолированными, то есть абстрактный класс всегда должен быть наследуемым. Поскольку у чисто виртуального метода нет тела, создать объект абстрактного класса невозможно.</p>
           <p>Можно считать, что класс, специально определенный исключительно для обеспечения наследования его характеристик порожденными классами, и является абстрактным классом.</p>
           <p>Вот как теперь станет выглядеть класс Point:</p>
 
-          <pre><code>class Point
- {</code></pre>
+          <pre><code>class Point {
+protected:
+    int X;
+    int Y;
+    Boolean Visible;
 
-          <pre><code> protected:
-  int X;
-  int Y;
-  Boolean Visible;
- public:
-  int GetX(void) {return X; }
-  int GetY(void) {return Y; }
-  Boolean isVisible() {return Visible;}
-  Point(int newX =0, int new Y =0);
-  virtual void Show() = 0;   // чисто виртуальная функция
-  virtual void Hide() = 0;   // чисто виртуальная функция
- void MoveTo(int newX, int newY)
-  {
-  Hide();
-  X = newX; Y = newY;
-  Show();
-  }
- };</code></pre>
+public:
+    int GetX(void) {
+        return X;
+    }
+
+    int GetY(void) {
+        return Y;
+    }
+
+    Boolean isVisible() {
+        return Visible;
+    }
+
+    Point(int newX = 0, int new Y = 0);
+    virtual void Show() = 0; // чисто виртуальная функция
+    virtual void Hide() = 0; // чисто виртуальная функция
+
+    void MoveTo(int newX, int newY) {
+        Hide();
+        X = newX;
+        Y = newY;
+        Show();
+    }
+};</code></pre>
 
           <p>Класс Point теперь действует как заготовка, из которого все порожденные классы могут взять элементы, общие для всех типов в иерархии, но теперь, при попытке создать объект типа Point, компилятор выдаст сообщение об ошибке.</p>
           <p>Отметим, что необходимость создания конструктора класса при этом не отпадает, поскольку по-прежнему необходимо инициализировать переменные X, Y и Visible для дальнейшего использования их в производных классах.</p>
