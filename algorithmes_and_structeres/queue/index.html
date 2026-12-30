@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Очередь на связном списке и на кольцевом массиве - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li>
+                <a href="./" aria-current="page">7. Очередь на связном списке и на кольцевом массиве</a>
+                <ul>
+                  <li><a href="#fifo" data-section-link>Принцип FIFO и операции</a></li>
+                  <li><a href="#linked-queue" data-section-link>Реализация на связном списке</a></li>
+                  <li><a href="#wraparound" data-section-link>Кольцевой массив: переход к началу</a></li>
+                  <li><a href="#array-queue" data-section-link>Реализация на кольцевом массиве</a></li>
+                  <li><a href="#working-queue" data-section-link>Рабочий пример: кольцевая очередь</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Очередь</p>
+          <h1>7. Очередь на связном списке и на кольцевом массиве</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#fifo" data-section-link>Принцип FIFO и операции</a></li>
+              <li><a href="#linked-queue" data-section-link>Реализация на связном списке</a></li>
+              <li><a href="#wraparound" data-section-link>Кольцевой массив: переход к началу</a></li>
+              <li><a href="#array-queue" data-section-link>Реализация на кольцевом массиве</a></li>
+              <li><a href="#working-queue" data-section-link>Рабочий пример: кольцевая очередь</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="./" aria-current="page">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="fifo">Принцип FIFO и операции</h2>
+          <p>FIFO - First In First Out.</p>
+          <p>Кто добавлен первым, тот выходит первым. <code>enque</code> добавляет в конец, <code>deque</code> удаляет из начала, а <code>peek</code> возвращает первый элемент без удаления.</p>
+          <ol>
+            <li>Создание пустой очереди.</li>
+            <li>Очистка очереди.</li>
+            <li>Проверка на пустоту.</li>
+            <li>Добавить эл-т.</li>
+            <li>Удалить эл-т.</li>
+            <li>Извлечь (посмотреть первый).</li>
+          </ol>
+
+          <h2 id="linked-queue">Реализация на связном списке</h2>
+          <figure>
+            <a href="../images/queue-enqueue.svg"><img src="../images/queue-enqueue.svg" width="338" height="254" alt="Очередь с указателями head и tail и новым узлом p." loading="lazy"></a>
+            <figcaption>Очередь с указателями head и tail и новым узлом p.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>class Queue {
+    struct Node {
+        int data;
+        Node* next;
+        Node(int _data) : data(_data), next(nullptr) {}
+    };
+    Node* head;
+    Node* tail;
+    int count;
+public:
+    Queue() : head(nullptr)
+        tail(nullptr), count(0) {}
+    Queue(const Queue&amp; other)
+    Queue&amp; operator=(const Queue&amp; other);
+    void enque(int elem);
+    void deque();
+    int peek();
+    void clear();
+    bool isEmpty();</code></pre>
+          <h3>Добавление и удаление</h3>
+          <p>В этом фрагменте <code>deque</code> уменьшает <code>count</code>, но <code>enque</code> его не увеличивает. Если считаем число элементов, счётчик нужно обновлять в обеих операциях.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void Queue::enque(int elem) {
+    Node* p = new Node(elem);
+    if (tail == nullptr)
+        // isEmpty()
+    {
+        tail = p;
+        head = p;
+    }
+    else
+    {
+        tail-&gt;next = p;
+    }
+    tail = p;
+}
+
+void Queue::deque()
+{
+    if (!isEmpty())
+    {
+        Node* p = head;
+        head = head-&gt;next;
+        if (head == nullptr)
+        {
+            tail = nullptr;
+        }
+        p-&gt;next = nullptr;
+        delete p;
+        p = nullptr;
+        count--;
+    }
+}</code></pre>
+
+          <h2 id="wraparound">Кольцевой массив: переход к началу</h2>
+          <p>Индекс <code>head</code> указывает на первый элемент очереди, <code>tail</code> - на последний. После индекса <code>6</code> в массиве из семи ячеек идёт индекс <code>0</code>: <code>(6 + 1) % 7 == 0</code>. В освободившихся ячейках могут остаться старые числа; они не считаются элементами очереди.</p>
+          <figure>
+            <a href="../images/queue-array-wrap.svg"><img src="../images/queue-array-wrap.svg" width="395" height="180" alt="Ячейки 3, 2, 1, 8, 4, 6, 5 и переход tail с индекса 6 на индекс 0." loading="lazy"></a>
+            <figcaption>Ячейки 3, 2, 1, 8, 4, 6, 5 и переход tail с индекса 6 на индекс 0.</figcaption>
+          </figure>
+          <pre data-code-label="Последовательность операций"><code>enque(3)
+enque(2)
+enque(1)
+deque()
+deque()
+enque(8)
+enque(4)
+enque(6)
+enque(5)
+enque(0)</code></pre>
+          <pre data-code-label="Черновик из конспекта"><code>(tail++ = size)
+tail = (tail + 1) % size
+size = 7   tail = 6
+tail = (6 + 1) % 7 = 0</code></pre>
+
+          <h2 id="array-queue">Реализация на кольцевом массиве</h2>
+          <figure>
+            <a href="../images/queue-array-enqueue.svg"><img src="../images/queue-array-enqueue.svg" width="328" height="191" alt="Положение head и tail после добавления 3 и 2." loading="lazy"></a>
+            <figcaption>Положение head и tail после добавления 3 и 2.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>class Queue {
+    int* queue;
+    int size;
+    int tail;
+    int head;
+    ...
+}
+
+Queue::Queue(int size = 10)
+{
+    size = _size;
+    queue = new int[size];
+    tail = -1;
+    head = 0;
+}
+
+void Queue::enque(int elem)
+{
+    if (getCount() == size)
+        resize();
+    tail = (tail + 1) % size;
+    queue[tail] = elem;
+}</code></pre>
+          <figure>
+            <a href="../images/queue-array-indices.svg"><img src="../images/queue-array-indices.svg" width="356" height="113" alt="Начальные индексы и первая занятая ячейка." loading="lazy"></a>
+            <figcaption>Начальные индексы и первая занятая ячейка.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>tail = -1;
+head = 0;
+tail++
+queue[tail] = elem</code></pre>
+          <h3>Удаление, проверка и очистка</h3>
+          <div class="note">
+            <p><strong>Что проверить при удалении.</strong> Если было три элемента, после одного удаления должно остаться два. В записи ниже <code>count = 0</code> выполняется при любом исходе, поэтому счётчик теряет правильное значение. В рабочем примере изменяем <code>count</code> ровно один раз после удаления.</p>
+          </div>
+          <pre data-code-label="Черновик из конспекта"><code>void Queue::deque()
+{
+    if (count &gt; 1)
+    {
+        head = (head + 1) % size;
+        count--;
+    }
+    else
+    {
+        head = 0;
+        tail = -1;
+    }
+    count = 0;
+}
+
+bool Queue::isEmpty()
+{
+    return tail == -1;
+}
+// count == 0;
+
+void Queue::clear()
+{
+    head = 0;
+    tail = -1;
+}
+count = 0;</code></pre>
+
+          <h2 id="working-queue">Рабочий пример: кольцевая очередь</h2>
+          <p>Храним индекс начала <code>head</code> и число элементов <code>count</code>. Тогда ячейка для вставки вычисляется как <code>(head + count) % queue.size()</code>. Если буфер заполнен, копируем элементы в новый буфер в порядке очереди: первым идёт элемент с индексом <code>head</code>, даже если он находится в середине старого массива.</p>
+          <p>В примере <code>0</code> записывается в начало массива, а добавление <code>10</code> расширяет заполненный буфер. Программа выведет <code>1 8 4 6 5 0 9 10</code>.</p>
+          <pre data-code-label="Рабочий пример C++"><code>#include &lt;cstddef&gt;
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+
+class Queue {
+    std::vector&lt;int&gt; queue;
+    std::size_t head = 0;
+    std::size_t count = 0;
+
+    void grow()
+    {
+        std::vector&lt;int&gt; bigger(queue.size() * 2);
+        for (std::size_t i = 0; i &lt; count; ++i)
+            bigger[i] = queue[(head + i) % queue.size()];
+        queue.swap(bigger);
+        head = 0;
+    }
+
+public:
+    Queue() : queue(7) {}
+
+    bool isEmpty() const
+    {
+        return count == 0;
+    }
+
+    void clear()
+    {
+        head = 0;
+        count = 0;
+    }
+
+    void enque(int elem)
+    {
+        if (count == queue.size())
+            grow();
+        queue[(head + count) % queue.size()] = elem;
+        ++count;
+    }
+
+    void deque()
+    {
+        if (isEmpty())
+            return;
+        head = (head + 1) % queue.size();
+        --count;
+    }
+
+    int peek() const
+    {
+        if (isEmpty())
+            throw std::out_of_range("Queue is empty");
+        return queue[head];
+    }
+};
+
+int main()
+{
+    Queue q;
+    int first[] = {3, 2, 1};
+    for (int elem : first)
+        q.enque(elem);
+    q.deque();
+    q.deque();
+    int next[] = {8, 4, 6, 5, 0, 9, 10};
+    for (int elem : next)
+        q.enque(elem);
+
+    while (!q.isEmpty()) {
+        std::cout &lt;&lt; q.peek() &lt;&lt; ' ';
+        q.deque();
+    }
+    std::cout &lt;&lt; '\n';
+    return 0;
+}</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../postfix/" rel="prev">← Задача: перевод в постфиксную запись</a>
+          <a href="../binary-tree/" rel="next">Устройство бинарного дерева →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

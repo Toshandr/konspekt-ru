@@ -121,7 +121,7 @@ for (const code of document.querySelectorAll('.lecture pre > code')) {
   wrapper.className = 'code-example';
   toolbar.className = 'code-toolbar';
   label.className = 'code-label';
-  label.textContent = 'Пример';
+  label.textContent = pre.dataset.codeLabel || 'Пример';
   toolbar.append(label);
   if (navigator.clipboard?.writeText) {
     toolbar.append(makeCopyButton(source));
@@ -129,6 +129,13 @@ for (const code of document.querySelectorAll('.lecture pre > code')) {
 
   pre.before(wrapper);
   wrapper.append(toolbar, pre);
+}
+
+const structuresSidebar = document.querySelector('.structures-sidebar');
+const currentLecture = structuresSidebar?.querySelector('[aria-current="page"]');
+
+if (currentLecture && currentLecture.offsetTop + currentLecture.offsetHeight > structuresSidebar.clientHeight) {
+  structuresSidebar.scrollTop = currentLecture.offsetTop - (structuresSidebar.clientHeight - currentLecture.offsetHeight) / 2;
 }
 
 const sectionLinks = document.querySelectorAll('[data-section-link]');

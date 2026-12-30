@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="187" height="149" viewBox="0 0 187 149">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="185" height="147" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="93.5" y="24" text-anchor="middle" font-size="14">Узел и 3 дочерних узла</text>
+  <path class="edge" d="M93.5 56L40.5 109"/>
+  <path class="edge" d="M93.5 56L93.5 109"/>
+  <path class="edge" d="M93.5 56L146.5 109"/>
+  <circle cx="93.5" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="93.5" y="61" text-anchor="middle" font-size="16">●</text>
+  <circle cx="40.5" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="40.5" y="114" text-anchor="middle" font-size="16">○</text>
+  <circle cx="93.5" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="93.5" y="114" text-anchor="middle" font-size="16">○</text>
+  <circle cx="146.5" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="146.5" y="114" text-anchor="middle" font-size="16">○</text>
+</svg>

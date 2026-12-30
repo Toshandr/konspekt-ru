@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="518" height="302" viewBox="0 0 518 302">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="516" height="300" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <path class="edge" d="M122 36L122 70" marker-end="url(#arrow)"/>
+  <path class="edge" d="M122 88L122 54" marker-end="url(#arrow)"/>
+  <path class="edge" d="M122 88L122 129" marker-end="url(#arrow)"/>
+  <path class="edge" d="M122 147L51 158" marker-end="url(#arrow)"/>
+  <path class="edge" d="M122 147L192 140" marker-end="url(#arrow)"/>
+  <path class="edge" d="M122 147L164 183" marker-end="url(#arrow)"/>
+  <path class="edge" d="M122 147L109 204" marker-end="url(#arrow)"/>
+  <path class="edge" d="M210 138L187 179" marker-end="url(#arrow)"/>
+  <path class="edge" d="M178 195L122 216" marker-end="url(#arrow)"/>
+  <path class="edge" d="M105 222L63 256" marker-end="url(#arrow)"/>
+  <circle cx="122" cy="36" r="15" fill="#e3edff" class="shape"/>
+  <text x="122" y="41" text-anchor="middle" font-size="16">A</text>
+  <circle cx="122" cy="88" r="15" fill="#fff" class="shape"/>
+  <text x="122" y="93" text-anchor="middle" font-size="16">B</text>
+  <circle cx="122" cy="147" r="15" fill="#fff" class="shape"/>
+  <text x="122" y="152" text-anchor="middle" font-size="16">C</text>
+  <circle cx="210" cy="138" r="15" fill="#fff" class="shape"/>
+  <text x="210" y="143" text-anchor="middle" font-size="16">D</text>
+  <circle cx="178" cy="195" r="15" fill="#fff" class="shape"/>
+  <text x="178" y="200" text-anchor="middle" font-size="16">E</text>
+  <circle cx="105" cy="222" r="15" fill="#fff" class="shape"/>
+  <text x="105" y="227" text-anchor="middle" font-size="16">F</text>
+  <circle cx="49" cy="267" r="15" fill="#e3edff" class="shape"/>
+  <text x="49" y="272" text-anchor="middle" font-size="16">G</text>
+  <circle cx="33" cy="161" r="15" fill="#fff" class="shape"/>
+  <text x="33" y="166" text-anchor="middle" font-size="16">H</text>
+  <text x="412" y="38" text-anchor="middle" font-size="16">Стек</text>
+  <rect x="388" y="52" width="48" height="30" rx="0" fill="#e3edff" class="shape"/>
+  <text x="412.0" y="72.0" text-anchor="middle" font-size="16">G</text>
+  <rect x="388" y="82" width="48" height="30" rx="0" fill="#fff" class="shape"/>
+  <text x="412.0" y="102.0" text-anchor="middle" font-size="16">F</text>
+  <rect x="388" y="112" width="48" height="30" rx="0" fill="#fff" class="shape"/>
+  <text x="412.0" y="132.0" text-anchor="middle" font-size="16">E</text>
+  <rect x="388" y="142" width="48" height="30" rx="0" fill="#fff" class="shape"/>
+  <text x="412.0" y="162.0" text-anchor="middle" font-size="16">× D</text>
+  <rect x="388" y="172" width="48" height="30" rx="0" fill="#fff" class="shape"/>
+  <text x="412.0" y="192.0" text-anchor="middle" font-size="16">C</text>
+  <rect x="388" y="202" width="48" height="30" rx="0" fill="#fff" class="shape"/>
+  <text x="412.0" y="222.0" text-anchor="middle" font-size="16">B</text>
+  <rect x="388" y="232" width="48" height="30" rx="0" fill="#fff" class="shape"/>
+  <text x="412.0" y="252.0" text-anchor="middle" font-size="16">A</text>
+  <text x="270" y="270" text-anchor="middle" font-size="16">G ← F ← E ← C ← B ← A</text>
+</svg>

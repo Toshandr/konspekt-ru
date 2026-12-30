@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="524" height="128" viewBox="0 0 524 128">
+  <rect x="1" y="1" width="522" height="126" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <g stroke="#285398" stroke-width="2">
+    <path d="M63 47L38 85m26-38 25 38M200 45l-34 40m45-40v40m10-40 35 40M383 47l-34 38m44-38-5 38m25-38 13 38m0-38 42 38" fill="none"/>
+    <g fill="#fff">
+      <circle cx="64" cy="39" r="17"/>
+      <rect x="179" y="22" width="64" height="34" rx="17"/>
+      <rect x="365" y="22" width="85" height="34" rx="17"/>
+    </g>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#14202b" text-anchor="middle">
+    <text x="64" y="44">p</text><text x="211" y="44">s l</text><text x="408" y="44">s m l</text>
+    <text x="38" y="104">a</text><text x="89" y="104">b</text>
+    <text x="166" y="104">a</text><text x="211" y="104">b</text><text x="256" y="104">c</text>
+    <text x="349" y="104">a</text><text x="388" y="104">b</text><text x="426" y="104">c</text><text x="468" y="104">d</text>
+  </g>
+</svg>

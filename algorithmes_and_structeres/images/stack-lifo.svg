@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="222" viewBox="0 0 370 222">
+  <rect x="1" y="1" width="368" height="220" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <path d="M37 24v174h58V24M128 46H88l8-5m-8 5 8 5" fill="none" stroke="#285398" stroke-width="2"/>
+  <circle cx="66" cy="46" r="15" fill="none" stroke="#285398" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#14202b">
+    <g text-anchor="middle">
+      <text x="66" y="52">5</text><text x="66" y="84">4</text><text x="66" y="114">3</text>
+      <text x="66" y="144">2</text><text x="66" y="174">1</text>
+    </g>
+    <text x="136" y="52">доступ к верхнему</text>
+    <text x="117" y="112">получить сверху,</text><text x="117" y="135">дописать сверху</text>
+    <text x="117" y="169">извлечь сверху</text>
+  </g>
+</svg>

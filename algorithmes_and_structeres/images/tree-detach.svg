@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="149" viewBox="0 0 470 149">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="468" height="147" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="78.2" y="24" text-anchor="middle" font-size="14">До: root</text>
+  <path class="edge" d="M78.2 56L51.7 109"/>
+  <path class="edge" d="M78.2 56L104.7 109"/>
+  <circle cx="78.2" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="78.2" y="61" text-anchor="middle" font-size="16">4</text>
+  <circle cx="51.7" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="51.7" y="114" text-anchor="middle" font-size="16">2</text>
+  <circle cx="104.7" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="104.7" y="114" text-anchor="middle" font-size="16">6</text>
+  <text x="235.0" y="24" text-anchor="middle" font-size="14">После: leftSubtree</text>
+  <circle cx="235.0" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="235.0" y="61" text-anchor="middle" font-size="16">2</text>
+  <text x="391.79999999999995" y="24" text-anchor="middle" font-size="14">После: root</text>
+  <path class="edge" d="M391.79999999999995 56L411.79999999999995 109"/>
+  <circle cx="391.79999999999995" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="391.79999999999995" y="61" text-anchor="middle" font-size="16">4</text>
+  <circle cx="411.79999999999995" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="411.79999999999995" y="114" text-anchor="middle" font-size="16">6</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="457" viewBox="0 0 332 457">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="330" height="455" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="166.0" y="24" text-anchor="middle" font-size="14">Исходное дерево</text>
+  <path class="edge" d="M139.5 109L113.0 162"/>
+  <path class="edge" d="M139.5 109L166.0 162"/>
+  <path class="edge" d="M166.0 56L139.5 109"/>
+  <path class="edge" d="M166.0 56L219.0 109"/>
+  <circle cx="166.0" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="166.0" y="61" text-anchor="middle" font-size="16">8</text>
+  <circle cx="139.5" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="139.5" y="114" text-anchor="middle" font-size="16">4</text>
+  <circle cx="113.0" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="113.0" y="167" text-anchor="middle" font-size="16">2</text>
+  <circle cx="166.0" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="166.0" y="167" text-anchor="middle" font-size="16">6</text>
+  <circle cx="219.0" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="219.0" y="114" text-anchor="middle" font-size="16">10</text>
+  <text x="166.0" y="226" text-anchor="middle" font-size="14">Места возможной вставки</text>
+  <path class="edge" d="M60.0 364L33.5 417"/>
+  <path class="edge" d="M60.0 364L86.5 417"/>
+  <path class="edge" d="M113.0 311L60.0 364"/>
+  <path class="edge" d="M166.0 364L139.5 417"/>
+  <path class="edge" d="M166.0 364L192.5 417"/>
+  <path class="edge" d="M113.0 311L166.0 364"/>
+  <path class="edge" d="M166.0 258L113.0 311"/>
+  <path class="edge" d="M272.0 311L245.5 364"/>
+  <path class="edge" d="M272.0 311L298.5 364"/>
+  <path class="edge" d="M166.0 258L272.0 311"/>
+  <circle cx="166.0" cy="258" r="15" fill="#fff" class="shape"/>
+  <text x="166.0" y="263" text-anchor="middle" font-size="16">8</text>
+  <circle cx="113.0" cy="311" r="15" fill="#fff" class="shape"/>
+  <text x="113.0" y="316" text-anchor="middle" font-size="16">4</text>
+  <circle cx="60.0" cy="364" r="15" fill="#fff" class="shape"/>
+  <text x="60.0" y="369" text-anchor="middle" font-size="16">2</text>
+  <circle cx="33.5" cy="417" r="15" fill="#e3edff" class="shape"/>
+  <text x="33.5" y="422" text-anchor="middle" font-size="16">1</text>
+  <circle cx="86.5" cy="417" r="15" fill="#e3edff" class="shape"/>
+  <text x="86.5" y="422" text-anchor="middle" font-size="16">3</text>
+  <circle cx="166.0" cy="364" r="15" fill="#fff" class="shape"/>
+  <text x="166.0" y="369" text-anchor="middle" font-size="16">6</text>
+  <circle cx="139.5" cy="417" r="15" fill="#e3edff" class="shape"/>
+  <text x="139.5" y="422" text-anchor="middle" font-size="16">5</text>
+  <circle cx="192.5" cy="417" r="15" fill="#e3edff" class="shape"/>
+  <text x="192.5" y="422" text-anchor="middle" font-size="16">7</text>
+  <circle cx="272.0" cy="311" r="15" fill="#fff" class="shape"/>
+  <text x="272.0" y="316" text-anchor="middle" font-size="16">10</text>
+  <circle cx="245.5" cy="364" r="15" fill="#e3edff" class="shape"/>
+  <text x="245.5" y="369" text-anchor="middle" font-size="16">9</text>
+  <circle cx="298.5" cy="364" r="15" fill="#e3edff" class="shape"/>
+  <text x="298.5" y="369" text-anchor="middle" font-size="16">11</text>
+</svg>

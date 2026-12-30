@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Устройство бинарного дерева - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li>
+                <a href="./" aria-current="page">8. Устройство бинарного дерева</a>
+                <ul>
+                  <li><a href="#tree" data-section-link>Дерево, корень, листья и арность</a></li>
+                  <li><a href="#node" data-section-link>Узел бинарного дерева</a></li>
+                  <li><a href="#init" data-section-link>Пустое дерево и дерево из одного корня</a></li>
+                  <li><a href="#attach" data-section-link>Присоединение узла или поддерева</a></li>
+                  <li><a href="#detach" data-section-link>Отсоединение поддерева</a></li>
+                  <li><a href="#destroy" data-section-link>Удаление дерева</a></li>
+                  <li><a href="#copy" data-section-link>Копирование дерева и поддерева</a></li>
+                  <li><a href="#iterative-depth" data-section-link>Обход в глубину без рекурсии</a></li>
+                </ul>
+              </li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Бинарные деревья</p>
+          <h1>8. Устройство бинарного дерева</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#tree" data-section-link>Дерево, корень, листья и арность</a></li>
+              <li><a href="#node" data-section-link>Узел бинарного дерева</a></li>
+              <li><a href="#init" data-section-link>Пустое дерево и дерево из одного корня</a></li>
+              <li><a href="#attach" data-section-link>Присоединение узла или поддерева</a></li>
+              <li><a href="#detach" data-section-link>Отсоединение поддерева</a></li>
+              <li><a href="#destroy" data-section-link>Удаление дерева</a></li>
+              <li><a href="#copy" data-section-link>Копирование дерева и поддерева</a></li>
+              <li><a href="#iterative-depth" data-section-link>Обход в глубину без рекурсии</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="./" aria-current="page">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="tree">Дерево, корень, листья и арность</h2>
+          <p>Деревья. Связный граф без циклов.</p>
+          <figure>
+            <a href="../images/tree-terminology.svg"><img src="../images/tree-terminology.svg" width="427" height="238" alt="Корень, листья и внутренние узлы." loading="lazy"></a>
+            <figcaption>Корень, листья и внутренние узлы.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/tree-arity.svg"><img src="../images/tree-arity.svg" width="187" height="149" alt="Узел, три дочерних узла и подпись «арность»." loading="lazy"></a>
+            <figcaption>Узел, три дочерних узла и подпись «арность».</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/tree-ternary.svg"><img src="../images/tree-ternary.svg" width="491" height="202" alt="3-арное полное дерево." loading="lazy"></a>
+            <figcaption>3-арное полное дерево.</figcaption>
+          </figure>
+          <p>Бинарные: 0, 1, 2 ребёнка.</p>
+
+          <h2 id="node">Узел бинарного дерева</h2>
+          <figure>
+            <a href="../images/binary-tree-node.svg"><img src="../images/binary-tree-node.svg" width="370" height="242" alt="Дерево из тетради: корень 5, левый узел 10 и правый узел 7." loading="lazy"></a>
+            <figcaption>Дерево из тетради: корень 5, левый узел 10 и правый узел 7.</figcaption>
+          </figure>
+          <pre><code>struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};</code></pre>
+          <figure>
+            <a href="../images/tree-list-comparison.svg"><img src="../images/tree-list-comparison.svg" width="260" height="156" alt="Для сравнения: head, tail и три узла двусвязного списка." loading="lazy"></a>
+            <figcaption>Для сравнения: head, tail и три узла двусвязного списка.</figcaption>
+          </figure>
+          <pre><code>struct Node {
+    int data;
+    Node* next;
+    Node* prev;
+};</code></pre>
+
+          <h2 id="init">Пустое дерево и дерево из одного корня</h2>
+          <pre><code>void init(Node*&amp; root) // пустое
+{
+    root = nullptr;
+}
+
+void init(Node*&amp; root, int elem) // с одним корнем
+{
+    root = new Node;
+    root-&gt;data = elem;
+    root-&gt;left = nullptr;
+    root-&gt;right = nullptr;
+}</code></pre>
+          <figure>
+            <a href="../images/tree-init-root.svg"><img src="../images/tree-init-root.svg" width="345" height="163" alt="Создание корня: root получает адрес узла с elem, left и right равны null." loading="lazy"></a>
+            <figcaption>Создание корня: root получает адрес узла с elem, left и right равны null.</figcaption>
+          </figure>
+          <p>Проверка на пустоту:</p>
+          <pre><code>bool isEmpty(Node* root)
+{
+    return root == nullptr;
+}</code></pre>
+
+          <h2 id="attach">Присоединение узла или поддерева</h2>
+          <p>Присоединение к корню левого узла.</p>
+          <p>После создания потомка его поля записываются через <code>root-&gt;left</code>. В черновике ниже присваивания обращаются к полям самого корня.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void attachLeftNode(Node* root, int elem)
+{
+    if (root-&gt;left == nullptr)
+    {
+        root-&gt;left = new Node;
+        root-&gt;data = elem;
+        root-&gt;left = nullptr;
+        root-&gt;right = nullptr;
+    }
+    else { cout &lt;&lt; "левый потомок уже есть"; }</code></pre>
+          <pre data-code-label="Черновик из конспекта"><code>int main()
+{
+    Node* root;
+    init(root, 3);
+    attachLeftNode(root, 5);
+    Node* node8 = new Node;
+    node8-&gt;data = 8;
+    node8-&gt;left = node8-&gt;right = nullptr;
+
+    Node* node6 = new Node;
+    node6-&gt;data = 6;
+    node6-&gt;left = node8;
+    node6-&gt;right = nullptr;
+    root-&gt;right = node6;
+}</code></pre>
+          <pre data-code-label="Черновик из конспекта"><code>Node* root = new Node;
+root-&gt;data = 3;
+root-&gt;left = new Node;
+root-&gt;left-&gt;data = 5;
+root-&gt;left-&gt;left = nullptr;
+root-&gt;left-&gt;right = nullptr;
+root-&gt;right = new Node;
+root-&gt;right-&gt;data = 0;</code></pre>
+          <pre data-code-label="Черновик из конспекта"><code>void attachLeftSubtree(Node* root, Node* subtree)
+{
+    if (root != nullptr)
+    {
+        if (root-&gt;left == nullptr);
+            root-&gt;left = subtree;
+        else
+            cout &lt;&lt; "левое поддерево не пусто";
+    }
+}</code></pre>
+
+          <h2 id="detach">Отсоединение поддерева</h2>
+          <p>Отсоединение:</p>
+          <p>Указатель на левое поддерево сохраняем в <code>leftSubtree</code>, а связь с прежним корнем обнуляем. Сами узлы при этом не удаляются.</p>
+          <figure>
+            <a href="../images/tree-detach.svg"><img src="../images/tree-detach.svg" width="470" height="149" alt="Дерево с корнем 4 до и после отсоединения левого поддерева." loading="lazy"></a>
+            <figcaption>Дерево с корнем 4 до и после отсоединения левого поддерева.</figcaption>
+          </figure>
+          <pre><code>void detachLeftSubtree(Node* root, Node*&amp; leftSubtree)
+{
+    if (!isEmpty(root)) {
+        leftSubtree = root-&gt;left;
+        root-&gt;left = nullptr;
+    }
+    else cout &lt;&lt; "Дерево пусто";
+}</code></pre>
+
+          <h2 id="destroy">Удаление дерева</h2>
+          <p>Бинарное дерево - это:</p>
+          <ol>
+            <li>Пустое дерево (<code>nullptr</code>).</li>
+            <li>Узел <code>root</code>, в котором <code>root-&gt;left</code> и <code>root-&gt;right</code> - бин. деревья.</li>
+          </ol>
+          <figure>
+            <a href="../images/tree-destroy.svg"><img src="../images/tree-destroy.svg" width="173" height="202" alt="Схема поддеревьев перед удалением." loading="lazy"></a>
+            <figcaption>Схема поддеревьев перед удалением.</figcaption>
+          </figure>
+          <p>Сначала удаляем оба поддерева, затем корень. Если удалить корень первым, читать из него <code>left</code> и <code>right</code> уже нельзя.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void destroyTree(Node*&amp; root)
+{
+    if (root != nullptr) {
+        destroyTree(root-&gt;left);
+        destroy(root-&gt;right);
+        delete tree;
+        tree = nullptr;
+    }
+}</code></pre>
+
+          <h2 id="copy">Копирование дерева и поддерева</h2>
+          <p>Копирование:</p>
+          <figure>
+            <a href="../images/tree-copy-recursion.svg"><img src="../images/tree-copy-recursion.svg" width="320" height="202" alt="Схема рекурсивного копирования от root к copyroot." loading="lazy"></a>
+            <figcaption>Схема рекурсивного копирования от root к copyroot.</figcaption>
+          </figure>
+          <pre><code>Node* copyTree(Node* root)
+{
+    Node* copyroot = nullptr;
+    if (root != nullptr)
+    {
+        copyroot = new Node;
+        copyroot-&gt;data = root-&gt;data;
+        copyroot-&gt;left = copyTree(root-&gt;left);
+        copyroot-&gt;right = copyTree(root-&gt;right);
+    }
+    return copyroot;
+}
+
+Node* newTree = copyTree(root)</code></pre>
+          <figure>
+            <a href="../images/tree-copy-return.svg"><img src="../images/tree-copy-return.svg" width="320" height="202" alt="Исходное дерево и последовательность вызовов для newTree." loading="lazy"></a>
+            <figcaption>Исходное дерево и последовательность вызовов для newTree.</figcaption>
+          </figure>
+          <p>Создать копию левого поддерева:</p>
+          <pre data-code-label="Черновик из конспекта"><code>Node* copyLeftSubtree(Node* root)
+{
+    if (root != nullptr)
+        return copyTree(root-&gt;left);
+    else
+        cout &lt;&lt; "Дерево пусто";
+}
+
+void copyLeftSubTree(Node* root, Node*&amp; subtree)
+{
+    if (root != nullptr){
+        subtree = copy(root-&gt;left);
+    }
+    else{
+        cout &lt;&lt; "Дерево пусто";
+    }
+}</code></pre>
+
+          <h2 id="iterative-depth">Обход в глубину без рекурсии</h2>
+          <p>Порядок обхода и пошаговые состояния стека разобраны в <a href="../tree-traversal/#iterative-depth">отдельной лекции об обходах</a>. Ниже запись из конспекта: первый вызов <code>push()</code> не получает узел, а <code>peek()</code> читает вершину, не снимая её со стека.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void DFS_iteracive(Node* root){
+    Stack st;
+    st.push();
+    Node* cur = root;
+    bool done = false;
+    while(!done){
+        if(cur-&gt;left != nullptr){
+            st.push(cur-&gt;left);
+            cur = cur-&gt;left;
+        }
+        else{
+            if(!st.NotEmpty()){
+                cur = st.peek();
+                cout&lt;&lt;cur-&gt;data;
+                if(cur-&gt;right!=nullptr){
+                    st.push(cur-&gt;right);
+                    cur = cur-&gt;right;
+                }
+            }
+            else{
+                done = true;
+            }
+        }
+    }
+}</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../queue/" rel="prev">← Очередь на связном списке и на кольцевом массиве</a>
+          <a href="../tree-traversal/" rel="next">Задача: обходы в глубину и в ширину →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

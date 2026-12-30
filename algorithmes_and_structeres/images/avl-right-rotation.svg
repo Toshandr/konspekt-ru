@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="216" viewBox="0 0 520 216">
+  <rect x="1" y="1" width="518" height="214" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <g fill="none" stroke="#285398" stroke-width="2">
+    <path d="M118 59L72 94m47-35 42 39M64 100l-30 49m32-49 32 49"/>
+    <path d="M376 58l-45 40m46-39 49 36m1 7-33 47m34-47 34 47"/>
+    <path d="M207 103q44-35 86 0m-16-2 16 2-8-13"/>
+    <path d="M33 145l-22 39h44zM99 145l-22 39h44zM162 92l-22 39h44z"/>
+    <path d="M329 92l-22 39h44zM394 145l-22 39h44zM462 145l-22 39h44z"/>
+  </g>
+  <g fill="#fff" stroke="#285398" stroke-width="2">
+    <circle cx="119" cy="50" r="15"/><circle cx="65" cy="97" r="15"/>
+    <circle cx="377" cy="50" r="15"/><circle cx="427" cy="97" r="15"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#14202b" text-anchor="middle">
+    <text x="119" y="26">p</text><text x="63" y="71">q</text><text x="119" y="56">x</text><text x="65" y="102">y</text>
+    <text x="33" y="180">A</text><text x="99" y="180">B</text><text x="162" y="126">C</text>
+    <text x="377" y="26">q</text><text x="443" y="69">p</text><text x="377" y="56">y</text><text x="427" y="102">x</text>
+    <text x="329" y="126">A</text><text x="394" y="180">B</text><text x="462" y="180">C</text>
+  </g>
+</svg>

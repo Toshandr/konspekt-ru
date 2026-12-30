@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="242" viewBox="0 0 370 242">
+  <rect x="1" y="1" width="368" height="240" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <defs>
+    <path id="node" d="M0 0h62v42H0zM0 21h62M31 21v21" fill="none" stroke="#285398" stroke-width="2"/>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8" fill="#285398"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#285398" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M170 27v12"/>
+    <path d="M154 81l-56 34"/><path d="M186 81l56 34"/>
+    <path d="M77 159l-10 34"/><path d="M230 159l-31 34"/><path d="M261 159l28 34"/>
+  </g>
+  <use href="#node" x="139" y="40"/><use href="#node" x="61" y="117"/><use href="#node" x="214" y="117"/>
+  <use href="#node" x="33" y="194"/><use href="#node" x="159" y="194"/><use href="#node" x="269" y="194"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#14202b" text-anchor="middle">
+    <text x="170" y="23">root</text><text x="170" y="57">5</text>
+    <text x="118" y="55">data</text><text x="119" y="78">left</text><text x="224" y="78">right</text>
+    <text x="92" y="134">10</text><text x="108" y="154">null</text><text x="245" y="134">7</text>
+    <text x="64" y="211">20</text><text x="190" y="211">2</text><text x="300" y="211">3</text>
+    <g font-size="12">
+      <text x="49" y="230">null</text><text x="79" y="230">null</text>
+      <text x="175" y="230">null</text><text x="205" y="230">null</text>
+      <text x="285" y="230">null</text><text x="315" y="230">null</text>
+    </g>
+  </g>
+</svg>

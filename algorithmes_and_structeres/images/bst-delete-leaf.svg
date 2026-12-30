@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="314" height="149" viewBox="0 0 314 149">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="312" height="147" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="78.60000000000001" y="24" text-anchor="middle" font-size="14">До: удаляем лист 2</text>
+  <path class="edge" d="M78.60000000000001 56L52.10000000000001 109"/>
+  <path class="edge" d="M78.60000000000001 56L105.10000000000001 109"/>
+  <circle cx="78.60000000000001" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="78.60000000000001" y="61" text-anchor="middle" font-size="16">4</text>
+  <circle cx="52.10000000000001" cy="109" r="15" fill="#e3edff" class="shape"/>
+  <text x="52.10000000000001" y="114" text-anchor="middle" font-size="16">2</text>
+  <circle cx="105.10000000000001" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="105.10000000000001" y="114" text-anchor="middle" font-size="16">6</text>
+  <text x="235.39999999999998" y="24" text-anchor="middle" font-size="14">После</text>
+  <path class="edge" d="M235.39999999999998 56L255.39999999999998 109"/>
+  <circle cx="235.39999999999998" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="235.39999999999998" y="61" text-anchor="middle" font-size="16">4</text>
+  <circle cx="255.39999999999998" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="255.39999999999998" y="114" text-anchor="middle" font-size="16">6</text>
+</svg>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бинарное дерево поиска - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li>
+                <a href="./" aria-current="page">12. Бинарное дерево поиска</a>
+                <ul>
+                  <li><a href="#order" data-section-link>Порядок ключей</a></li>
+                  <li><a href="#insert" data-section-link>Вставка элемента</a></li>
+                  <li><a href="#recursive-search" data-section-link>Рекурсивный поиск по ключу</a></li>
+                  <li><a href="#iterative-search" data-section-link>Итеративный поиск по ключу</a></li>
+                  <li><a href="#delete-cases" data-section-link>Задача: случаи удаления узла</a></li>
+                  <li><a href="#delete" data-section-link>Поиск и удаление элемента</a></li>
+                </ul>
+              </li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Деревья поиска и сбалансированные деревья</p>
+          <h1>12. Бинарное дерево поиска</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#order" data-section-link>Порядок ключей</a></li>
+              <li><a href="#insert" data-section-link>Вставка элемента</a></li>
+              <li><a href="#recursive-search" data-section-link>Рекурсивный поиск по ключу</a></li>
+              <li><a href="#iterative-search" data-section-link>Итеративный поиск по ключу</a></li>
+              <li><a href="#delete-cases" data-section-link>Задача: случаи удаления узла</a></li>
+              <li><a href="#delete" data-section-link>Поиск и удаление элемента</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="./" aria-current="page">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="order">Порядок ключей</h2>
+          <p>Бинарное дерево поиска - это бинарное дерево, некоторым образом упорядоченное в соответствии со значениями, содержащимися в его узлах. Каждый узел б/д поиска обладает след. св-вами:</p>
+          <ol>
+            <li>Значение узла <code>u</code> &gt; всех значений, сод. в левом поддереве <code>T1</code>.</li>
+            <li>Значение узла <code>u</code> &lt; всех значений, сод. в правом поддереве <code>T2</code>.</li>
+          </ol>
+          <p><code>4 3 1 7 2 6 8</code></p>
+          <figure>
+            <a href="../images/bst-search-example.svg"><img src="../images/bst-search-example.svg" width="253" height="255" alt="Результат вставок в бинарное дерево поиска." loading="lazy"></a>
+            <figcaption>Результат вставок в бинарное дерево поиска.</figcaption>
+          </figure>
+          <ul>
+            <li><code>root = 4</code></li>
+            <li>3 &lt; 4 ⇒ <code>root-&gt;left</code></li>
+            <li>1 &lt; 4 и &lt; 3 ⇒ <code>root-&gt;left-&gt;left</code></li>
+            <li>7 &gt; 4 ⇒ <code>root-&gt;right</code></li>
+            <li>2 &lt; 4, &lt; 3, но &gt; 1 ⇒ <code>root-&gt;left-&gt;left-&gt;right</code></li>
+          </ul>
+          <p>Операции над б/д:</p>
+          <ol>
+            <li>Создать пустое б/д.</li>
+            <li>Уничтожить б/д поиска.</li>
+            <li>Определить, пусто ли б/д.</li>
+            <li>Вставить новый элемент в б/д.</li>
+            <li>Удалить элемент из б/п.</li>
+            <li>Найти элемент в дереве б/п.</li>
+          </ol>
+
+          <h2 id="insert">Вставка элемента</h2>
+          <p>Вставка элемента в дерево.</p>
+          <pre><code>void insertElement(TTree&amp; root, int elem) {
+    TTree cur = root;
+    if (cur == 0) {
+        initTree(root, elem);
+    }
+    else {
+        if (elem &lt; cur-&gt;data) {
+            insertElement(cur-&gt;left, elem);
+        }
+        else {
+            insertElement(cur-&gt;right, elem);
+        }
+    }
+}</code></pre>
+
+          <h2 id="recursive-search">Рекурсивный поиск по ключу</h2>
+          <p>Поиск элемента по ключу. Рекурсия:</p>
+          <p>На каждом шаге выбираем одно поддерево. Найденный указатель нужно вернуть из рекурсивного вызова, чтобы его получил исходный вызывающий код. В черновике эти вызовы записаны без <code>return</code>.</p>
+          <pre data-code-label="Черновик из конспекта"><code>Node* search(Node* root, int elem) {
+    if (root == 0) {
+        return nullptr;
+    }
+    else {
+        if (key == root-&gt;data) {
+            return root;
+        }
+        else {
+            if (key &lt; root-&gt;data) {
+                search(root-&gt;left, key);
+            }
+            else {
+                search(root-&gt;right, key);
+            }
+        }
+    }
+}
+
+bool search(int key) {
+    return search(root, key) != nullptr;
+}</code></pre>
+
+          <h2 id="iterative-search">Итеративный поиск по ключу</h2>
+          <p>Итеративный вариант:</p>
+          <pre><code>Node* searchIterative(Node* root, int key) {
+    while (root != 0 &amp;&amp; root-&gt;data != key) {
+        if (root-&gt;data &lt; key) {
+            root = root-&gt;right;
+        }
+        else {
+            root = root-&gt;left;
+        }
+    }
+    return root;
+}</code></pre>
+
+          <h2 id="delete-cases">Задача: случаи удаления узла</h2>
+          <p>При удалении возможны 3 случая:</p>
+          <ol>
+            <li>Если удаляемый узел является листом, то он удаляется без доп. перестройки дерева.</li>
+            <li>Если удаляемый узел имеет только правое или левое поддерево, то его един. сын становится на его месте и удаляется.</li>
+            <li>Если у узла есть 2 потомка (левое и правое поддеревья), то ищется его симметр. преемник - это узел самый левый в правом поддереве удал. узла. Сим. преемник не может иметь левого потомка, потому что в противном случае этот потомок был бы мин. узлом в поддереве, но он может иметь правое поддерево (преемника) или быть листом.</li>
+            <li>Если узел содержит два поддерева, ищется его сим. преемник, значение в удал. узле заменяется на значение в этом преемнике, а сам преемник (узел) удаляется, и удаление преемника - это 1 и 2 случай.</li>
+          </ol>
+          <p>При одном потомке освобождается удаляемый узел; потомок остаётся в дереве на его месте.</p>
+          <figure>
+            <a href="../images/bst-delete-leaf.svg"><img src="../images/bst-delete-leaf.svg" width="314" height="149" alt="У листа нет потомков: ссылка на него становится пустой." loading="lazy"></a>
+            <figcaption>У листа нет потомков: ссылка на него становится пустой.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/bst-delete-one-child.svg"><img src="../images/bst-delete-one-child.svg" width="320" height="202" alt="Один потомок: узел 1 занимает место узла 2." loading="lazy"></a>
+            <figcaption>Один потомок: узел 1 занимает место узла 2.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/bst-delete-two-children.svg"><img src="../images/bst-delete-two-children.svg" width="346" height="202" alt="Два потомка: ключ 6, минимум правого поддерева, заменяет 4." loading="lazy"></a>
+            <figcaption>Два потомка: ключ 6, минимум правого поддерева, заменяет 4.</figcaption>
+          </figure>
+          <pre><code>void deleteNode(Node*&amp; pNode)
+{
+    if ((pNode-&gt;left == nullptr) &amp;&amp; (pNode-&gt;right == nullptr)) // ни одного дочернего узла
+    {
+        delete pNode;
+        pNode = nullptr;
+    }
+    else {
+        Node* delNode;
+        if ((pNode-&gt;left == nullptr) || (pNode-&gt;right == nullptr)) // один дочерний узел
+        {
+            delNode = pNode;
+            if (pNode-&gt;left == nullptr)
+                pNode = pNode-&gt;right;
+            else
+                pNode = pNode-&gt;left;
+            delete delNode;
+            delNode = nullptr;
+        }
+        else
+            pNode-&gt;data = findSuccesor(pNode-&gt;right);
+    }
+}</code></pre>
+          <p>Ф-ция <code>findSuccesor()</code> находит самый наименьший узел дерева, значение, хранящееся в этом узле, возвращает в качестве результата, а сам узел удаляет.</p>
+          <pre data-code-label="Черновик из конспекта"><code>int findSuccesor(Node*&amp; pNode)
+{
+    if (pNode-&gt;left != nullptr)
+        return findSuccesor(pNode-&gt;left);
+    else
+    {
+        int result = pNode-&gt;data;
+        pNode* delNode = pNode;
+        pNode = pNode-&gt;right;
+        delete delNode;
+        delNode = nullptr;
+        return result;
+    }
+}</code></pre>
+
+          <h2 id="delete">Поиск и удаление элемента</h2>
+          <p>В черновике <code>delete</code> использовано как имя функции, хотя это служебное слово C++. При рекурсивном спуске нужно также передавать удаляемое значение <code>elem</code>.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void delete(Node*&amp; root, int elem)
+{
+    if (root != nullptr)
+    {
+        if (root-&gt;data == elem)
+            deleteNode(root);
+        else if (root-&gt;data &lt; elem)
+            delete(root-&gt;right);
+        else
+            delete(root-&gt;left);
+    }
+}</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../expression-tree/" rel="prev">← Задача: построение и вычисление дерева формулы</a>
+          <a href="../avl-tree/" rel="next">АВЛ-дерево →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

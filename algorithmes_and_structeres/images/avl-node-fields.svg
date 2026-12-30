@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="159" viewBox="0 0 214 159">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="212" height="157" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="107" y="24" text-anchor="middle" font-size="16">pNode</text>
+  <rect x="30" y="34" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="68.0" y="53.0" text-anchor="middle" font-size="16">data</text>
+  <rect x="106" y="34" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="145.0" y="53.0" text-anchor="middle" font-size="16">3</text>
+  <rect x="30" y="62" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="68.0" y="81.0" text-anchor="middle" font-size="16">height</text>
+  <rect x="106" y="62" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="145.0" y="81.0" text-anchor="middle" font-size="16">1</text>
+  <rect x="30" y="90" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="68.0" y="109.0" text-anchor="middle" font-size="16">left</text>
+  <rect x="106" y="90" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="145.0" y="109.0" text-anchor="middle" font-size="16">nullptr</text>
+  <rect x="30" y="118" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="68.0" y="137.0" text-anchor="middle" font-size="16">right</text>
+  <rect x="106" y="118" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="145.0" y="137.0" text-anchor="middle" font-size="16">nullptr</text>
+</svg>

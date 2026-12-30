@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="338" height="302" viewBox="0 0 338 302">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="336" height="300" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="14" y="21" text-anchor="start" font-size="14">До вставки</text>
+  <rect x="30" y="58" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="77.0" text-anchor="middle" font-size="16"></text>
+  <rect x="30" y="86" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="105.0" text-anchor="middle" font-size="16"></text>
+  <rect x="30" y="114" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="133.0" text-anchor="middle" font-size="16">null</text>
+  <rect x="108" y="58" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="77.0" text-anchor="middle" font-size="16"></text>
+  <rect x="108" y="86" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="105.0" text-anchor="middle" font-size="16"></text>
+  <rect x="108" y="114" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="133.0" text-anchor="middle" font-size="16"></text>
+  <rect x="186" y="58" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="212.0" y="77.0" text-anchor="middle" font-size="16"></text>
+  <rect x="186" y="86" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="212.0" y="105.0" text-anchor="middle" font-size="16">null</text>
+  <rect x="186" y="114" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="212.0" y="133.0" text-anchor="middle" font-size="16"></text>
+  <path class="edge" d="M82 100L106 100" marker-end="url(#arrow)"/>
+  <path class="edge" d="M108 128L84 128" marker-end="url(#arrow)"/>
+  <path class="edge" d="M160 100L184 100" marker-end="url(#arrow)"/>
+  <path class="edge" d="M186 128L162 128" marker-end="url(#arrow)"/>
+  <text x="134" y="33" text-anchor="middle" font-size="14">pNode</text>
+  <path class="edge" d="M134 39L134 56" marker-end="url(#arrow)"/>
+  <text x="14" y="167" text-anchor="start" font-size="14">После вставки</text>
+  <rect x="30" y="204" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="223.0" text-anchor="middle" font-size="16"></text>
+  <rect x="30" y="232" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="251.0" text-anchor="middle" font-size="16"></text>
+  <rect x="30" y="260" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="279.0" text-anchor="middle" font-size="16">null</text>
+  <rect x="108" y="204" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="223.0" text-anchor="middle" font-size="16"></text>
+  <rect x="108" y="232" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="251.0" text-anchor="middle" font-size="16"></text>
+  <rect x="108" y="260" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="279.0" text-anchor="middle" font-size="16"></text>
+  <rect x="186" y="204" width="52" height="28" rx="0" fill="#e3edff" class="shape"/>
+  <text x="212.0" y="223.0" text-anchor="middle" font-size="16">elem</text>
+  <rect x="186" y="232" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="212.0" y="251.0" text-anchor="middle" font-size="16"></text>
+  <rect x="186" y="260" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="212.0" y="279.0" text-anchor="middle" font-size="16"></text>
+  <rect x="264" y="204" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="290.0" y="223.0" text-anchor="middle" font-size="16"></text>
+  <rect x="264" y="232" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="290.0" y="251.0" text-anchor="middle" font-size="16">null</text>
+  <rect x="264" y="260" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="290.0" y="279.0" text-anchor="middle" font-size="16"></text>
+  <path class="edge" d="M82 246L106 246" marker-end="url(#arrow)"/>
+  <path class="edge" d="M108 274L84 274" marker-end="url(#arrow)"/>
+  <path class="edge" d="M160 246L184 246" marker-end="url(#arrow)"/>
+  <path class="edge" d="M186 274L162 274" marker-end="url(#arrow)"/>
+  <path class="edge" d="M238 246L262 246" marker-end="url(#arrow)"/>
+  <path class="edge" d="M264 274L240 274" marker-end="url(#arrow)"/>
+  <text x="134" y="179" text-anchor="middle" font-size="14">pNode</text>
+  <path class="edge" d="M134 185L134 202" marker-end="url(#arrow)"/>
+  <text x="212" y="179" text-anchor="middle" font-size="14">p</text>
+  <path class="edge" d="M212 185L212 202" marker-end="url(#arrow)"/>
+</svg>

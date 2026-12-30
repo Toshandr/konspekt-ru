@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Задача: вставка до и после каждого вхождения - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li>
+                <a href="./" aria-current="page">2. Задача: вставка до и после каждого вхождения</a>
+                <ul>
+                  <li><a href="#after" data-section-link>Вставка после каждого вхождения</a></li>
+                  <li><a href="#before" data-section-link>Вставка перед каждым вхождением</a></li>
+                </ul>
+              </li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Связные списки</p>
+          <h1>2. Задача: вставка до и после каждого вхождения</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#after" data-section-link>Вставка после каждого вхождения</a></li>
+              <li><a href="#before" data-section-link>Вставка перед каждым вхождением</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="./" aria-current="page">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="after">Вставка после каждого вхождения</h2>
+          <p>Вставить после каждого вхождения зад. элемента <code>E</code> противоп. элемент <code>-E</code>.</p>
+          <p>Проверяем только узлы исходного списка. После вставки пропускаем новый узел, чтобы не обработать его повторно. Это особенно важно при <code>E = 0</code>: тогда вставленное значение тоже равно <code>E</code>.</p>
+          <figure>
+            <a href="../images/list-insert-after.svg"><img src="../images/list-insert-after.svg" width="550" height="190" alt="При E = 3 исходный список 1, 3, 8, 3 превращается в 1, 3, −3, 8, 3, −3." loading="lazy"></a>
+            <figcaption>При E = 3 исходный список 1, 3, 8, 3 превращается в 1, 3, −3, 8, 3, −3.</figcaption>
+          </figure>
+          <pre><code>void insertAfterE(Node* head, int E)
+{
+    Node* cur = head;
+    while (cur != nullptr)
+    {
+        if (cur-&gt;data == E)
+        {
+            addAfter(cur, -E);
+            cur = cur-&gt;next;
+        }
+        cur = cur-&gt;next;
+    }
+}</code></pre>
+
+          <h2 id="before">Вставка перед каждым вхождением</h2>
+          <p>Вставить вперёд.</p>
+          <p>Первый узел проверяем отдельно. Для остальных смотрим на <code>cur-&gt;next</code>: вставить перед ним означает вставить после <code>cur</code>. В черновике <code>head</code> передан по значению, поэтому вставка перед первым узлом не обновит начало списка у вызывающего кода.</p>
+          <figure>
+            <a href="../images/list-insert-before.svg"><img src="../images/list-insert-before.svg" width="572" height="254" alt="Исходный список 3, 1, 3, 3 и результат с тремя вставками −3." loading="lazy"></a>
+            <figcaption>Исходный список 3, 1, 3, 3 и результат с тремя вставками −3.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>void insertBeforeE(Node* head, int E)
+{
+    if (head != nullptr)
+    {
+        Node* cur = head;
+        if (cur-&gt;data == E)
+        {
+            addFirst(head, -E);
+        }
+        while (cur != nullptr &amp;&amp; cur-&gt;next != nullptr)
+        {
+            if (cur-&gt;next-&gt;data == E)
+            {
+                addAfter(cur, -E);
+                cur = cur-&gt;next;
+            }
+            cur = cur-&gt;next;
+        }
+}</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../singly-linked-list/" rel="prev">← Линейный односвязный список</a>
+          <a href="../doubly-linked-list/" rel="next">Двусвязный список →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

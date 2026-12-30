@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Задача: построение и вычисление дерева формулы - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li>
+                <a href="./" aria-current="page">11. Задача: построение и вычисление дерева формулы</a>
+                <ul>
+                  <li><a href="#grammar" data-section-link>Формула и её представление</a></li>
+                  <li><a href="#parse" data-section-link>Построение дерева из инфиксной записи</a></li>
+                  <li><a href="#stringify" data-section-link>Чтение формулы из дерева</a></li>
+                  <li><a href="#calculate" data-section-link>Вычисление значения формулы</a></li>
+                  <li><a href="#print" data-section-link>Вывод дерева</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Бинарные деревья</p>
+          <h1>11. Задача: построение и вычисление дерева формулы</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#grammar" data-section-link>Формула и её представление</a></li>
+              <li><a href="#parse" data-section-link>Построение дерева из инфиксной записи</a></li>
+              <li><a href="#stringify" data-section-link>Чтение формулы из дерева</a></li>
+              <li><a href="#calculate" data-section-link>Вычисление значения формулы</a></li>
+              <li><a href="#print" data-section-link>Вывод дерева</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="./" aria-current="page">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="grammar">Формула и её представление</h2>
+          <p>Дерево-формула.</p>
+          <p>Д/ф - бинарное дерево, описывающее ф-лу вида:</p>
+          <ul>
+            <li><code>&lt;формула&gt; ::= &lt;терминал&gt; | (&lt;формула&gt;&lt;знак&gt;&lt;формула&gt;)</code></li>
+            <li><code>&lt;терминал&gt; ::= 0|1|2|3|4|5|6|7|8|9</code></li>
+            <li><code>&lt;знак&gt; ::= +|-|*</code></li>
+          </ul>
+          <p>Примеры: <code>2</code>, <code>(4+(3*5))</code>, <code>(((4+1)*(7-8))/6)</code>.</p>
+          <figure>
+            <a href="../images/expression-tree.svg"><img src="../images/expression-tree.svg" width="300" height="176" alt="Дерево для (4+(3*5)): корень «+», справа «*» с листьями 3 и 5." loading="lazy"></a>
+            <figcaption>Дерево для (4+(3*5)): корень «+», справа «*» с листьями 3 и 5.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/expression-tree-division.svg"><img src="../images/expression-tree-division.svg" width="279" height="255" alt="Второе дерево формулы из конспекта: в корне стоит знак деления." loading="lazy"></a>
+            <figcaption>Второе дерево формулы из конспекта: в корне стоит знак деления.</figcaption>
+          </figure>
+          <p>Для вычисления берём числа из листьев. Внутренний узел применяет свой знак к значениям левого и правого поддеревьев: <code>(4+(3*5))</code> даёт <code>4 + 15 = 19</code>. Вторая схема иллюстрирует деление, но в приведённой грамматике и функции вычисления знак <code>/</code> не предусмотрен.</p>
+
+          <h2 id="parse">Построение дерева из инфиксной записи</h2>
+          <p>Построение дерева-формулы:</p>
+          <p>Цифра даёт лист. Открывающая скобка означает составную формулу: читаем левую формулу, затем знак, правую формулу и закрывающую скобку. В черновике переменная <code>ch</code> объявлена повторно на строке создания узла, хотя ниже используется имя <code>node</code>.</p>
+          <pre data-code-label="Черновик из конспекта"><code>TTree createFormula_fromInfix(ifstream&amp; fin) {
+    char ch = fin.get();
+    TTree ch = new TreeNode;
+    if (ch &gt;= '0' &amp;&amp; ch &lt;= '9') {
+        node-&gt;data = ch;
+        node-&gt;left = 0;
+        node-&gt;right = 0; // то же самое, что nullptr
+    }
+    else {
+        node-&gt;left = createFormula_fromInfix(fin);
+        node-&gt;data = fin.get();
+        node-&gt;right = createFormula_fromInfix(fin);
+        ch = fin.get();
+    }
+    return node;
+}</code></pre>
+
+          <h2 id="stringify">Чтение формулы из дерева</h2>
+          <p>Чтение формулы из дерева.</p>
+          <pre><code>string printToString(Node* root) {
+    if (root-&gt;left == 0 &amp;&amp; root-&gt;right == 0) {
+        return string(1, root-&gt;data);
+        // второй вариант
+        string str;
+        str += root-&gt;data;
+        return str;
+    }
+    else {
+        return '(' + printToString(root-&gt;left) +
+            root-&gt;data + printToString(root-&gt;right) + ')';
+    }
+}</code></pre>
+
+          <h2 id="calculate">Вычисление значения формулы</h2>
+          <p>Вычисление значения формулы.</p>
+          <pre><code>int calcFormula(TTree root) {
+    if (root-&gt;left == 0 &amp;&amp; root-&gt;right == 0) {
+        return root-&gt;data - '0';
+    }
+    else {
+        int resultLeft = calcFormula(root-&gt;left);
+        int resultRight = calcFormula(root-&gt;right);
+        switch (root-&gt;data) {
+            case '+':
+                return resultLeft + resultRight;
+                break;
+            case '*':
+                return resultLeft * resultRight;
+                break;
+            case '-':
+                return resultLeft - resultRight;
+                break;
+        }
+    }
+}</code></pre>
+
+          <h2 id="print">Вывод дерева</h2>
+          <p>Вывести дерево.</p>
+          <pre><code>void printTree(TTree root, int h) // h == 0
+{
+    if (root != 0) {
+        printTree(root-&gt;left, h + 1);
+        for (int i = 0; i &lt; h; i++) {
+            std::cout &lt;&lt; " ";
+        }
+        std::cout &lt;&lt; root-&gt;data &lt;&lt; std::endl;
+        printTree(root-&gt;right, h + 1);
+    }
+}</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../balanced-tree/" rel="prev">← Задача: построение идеально сбалансированного дерева</a>
+          <a href="../binary-search-tree/" rel="next">Бинарное дерево поиска →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

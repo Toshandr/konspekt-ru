@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>АВЛ-дерево - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li>
+                <a href="./" aria-current="page">13. АВЛ-дерево</a>
+                <ul>
+                  <li><a href="#height" data-section-link>Определение и высота</a></li>
+                  <li><a href="#fibonacci" data-section-link>Деревья Фибоначчи</a></li>
+                  <li><a href="#imbalance" data-section-link>Когда вставка нарушает баланс</a></li>
+                  <li><a href="#balance-data" data-section-link>Три способа хранить данные о балансе</a></li>
+                  <li><a href="#helpers" data-section-link>Высота узла и баланс-фактор</a></li>
+                  <li><a href="#rotations" data-section-link>Повороты и функция балансировки</a></li>
+                  <li><a href="#insert" data-section-link>Алгоритм вставки и пошаговый пример</a></li>
+                  <li><a href="#working-avl" data-section-link>Рабочий пример: вставка с балансировкой</a></li>
+                  <li><a href="#remove-min" data-section-link>Удаление: поиск и удаление минимума</a></li>
+                  <li><a href="#remove" data-section-link>Общая функция удаления</a></li>
+                </ul>
+              </li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Деревья поиска и сбалансированные деревья</p>
+          <h1>13. АВЛ-дерево</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#height" data-section-link>Определение и высота</a></li>
+              <li><a href="#fibonacci" data-section-link>Деревья Фибоначчи</a></li>
+              <li><a href="#imbalance" data-section-link>Когда вставка нарушает баланс</a></li>
+              <li><a href="#balance-data" data-section-link>Три способа хранить данные о балансе</a></li>
+              <li><a href="#helpers" data-section-link>Высота узла и баланс-фактор</a></li>
+              <li><a href="#rotations" data-section-link>Повороты и функция балансировки</a></li>
+              <li><a href="#insert" data-section-link>Алгоритм вставки и пошаговый пример</a></li>
+              <li><a href="#working-avl" data-section-link>Рабочий пример: вставка с балансировкой</a></li>
+              <li><a href="#remove-min" data-section-link>Удаление: поиск и удаление минимума</a></li>
+              <li><a href="#remove" data-section-link>Общая функция удаления</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="./" aria-current="page">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="height">Определение и высота</h2>
+          <p>Сбалансированные деревья. AVL (или АВЛ) - Адельсон-Вельский, Ландис.</p>
+          <p>Дерево называется сбалансированным т. и т. т., к. для каждого узла высоты его поддеревьев отличаются не более чем на единицу.</p>
+          <p>АВЛ-дерево - это <a href="../binary-search-tree/#order">бинарное дерево поиска</a> с этим условием на высоты. В <a href="../balanced-tree/#definition">идеально сбалансированном дереве</a> сравнивали число узлов в поддеревьях; здесь сравниваем их высоты.</p>
+          <figure>
+            <a href="../images/avl-complete-height.svg"><img src="../images/avl-complete-height.svg" width="226" height="202" alt="Сбалансированное дерево; рядом пометка log₂n, n - число узлов." loading="lazy"></a>
+            <figcaption>Сбалансированное дерево; рядом пометка log₂n, n - число узлов.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/avl-height-example.svg"><img src="../images/avl-height-example.svg" width="286" height="255" alt="Пример сбалансированного по высоте дерева." loading="lazy"></a>
+            <figcaption>Пример сбалансированного по высоте дерева.</figcaption>
+          </figure>
+          <p><code>log₂(n + 1) ≤ h ≤ 1,44 log₂(n + 2) − 0,328</code>.</p>
+          <p>Все идеально сбал. деревья являются AVL. Все операции поиска, вставки и удаления имеют логарифмическую сложность даже в наихудшем случае. Из опред. числа узлов можно построить различные AVL-деревья.</p>
+          <figure>
+            <a href="../images/avl-tree-root-five.svg"><img src="../images/avl-tree-root-five.svg" width="266" height="255" alt="Пример дерева с корнем 5 и дочерними узлами 3 и 7." loading="lazy"></a>
+            <figcaption>Пример дерева с корнем 5 и дочерними узлами 3 и 7.</figcaption>
+          </figure>
+          <p>Найдём max высоту <code>h</code> всех AVL-деревьев, построенных из <code>n</code> узлов. Будем индукционно строить деревья по высоте: при <code>h = 0, 1, 2, …</code>, так, чтобы кол-во узлов было min.</p>
+
+          <h2 id="fibonacci">Деревья Фибоначчи</h2>
+          <figure>
+            <a href="../images/avl-fibonacci-trees.svg"><img src="../images/avl-fibonacci-trees.svg" width="506" height="404" alt="Деревья Фибоначчи высоты от 0 до 4." loading="lazy"></a>
+            <figcaption>Деревья Фибоначчи высоты от 0 до 4.</figcaption>
+          </figure>
+          <ol>
+            <li>Пустое дерево есть дерево Фибоначчи, <code>h = 0</code>.</li>
+            <li>Дерево с одним узлом есть дерево Фибоначчи, <code>h = 1</code>.</li>
+            <li>Если <code>T<sub>h−2</sub></code> и <code>T<sub>h−1</sub></code> - деревья Фибоначчи высотой <code>h − 2</code> и <code>h − 1</code> соответственно ⇒ <code>T<sub>h</sub> = &lt;T<sub>h−2</sub>, X, T<sub>h−1</sub>&gt;</code>.</li>
+          </ol>
+          <p><code>N₀ = 0</code>; <code>N₁ = 1</code>; <code>N<sub>h</sub> = N<sub>h−2</sub> + N<sub>h−1</sub> + 1</code>.</p>
+          <p><code>N<sub>h</sub></code> - число Леонардо.</p>
+
+          <h2 id="imbalance">Когда вставка нарушает баланс</h2>
+          <p>Вставка элемента в AVL-дерево: <code>r</code> - корень дерева, <code>L</code> - левое поддерево, <code>R</code> - правое поддерево.</p>
+          <p>Пусть новый узел вставляется в левое поддерево <code>L</code>, тогда возможны 3 случая:</p>
+          <ol>
+            <li>Если <code>h<sub>L</sub> &lt; h<sub>R</sub></code>, вставка не нарушает баланс.</li>
+            <li>Если <code>h<sub>L</sub> = h<sub>R</sub></code>, вставка не нарушает баланс.</li>
+            <li>Если <code>h<sub>L</sub> &gt; h<sub>R</sub></code>, баланс нарушен, требуется перестроение дерева.</li>
+          </ol>
+          <figure>
+            <a href="../images/avl-insertion-candidates.svg"><img src="../images/avl-insertion-candidates.svg" width="332" height="457" alt="Кандидаты на вставку в дерево с корнем 8. Каждая вставка рассматривается отдельно." loading="lazy"></a>
+            <figcaption>Кандидаты на вставку в дерево с корнем 8. Каждая вставка рассматривается отдельно.</figcaption>
+          </figure>
+          <p>При нарушении баланса возможны 2 случая:</p>
+          <figure>
+            <a href="../images/avl-single-rotation.svg"><img src="../images/avl-single-rotation.svg" width="346" height="202" alt="Случай 1: поддеревья A, B и C, порядок A &lt; y &lt; B &lt; x &lt; C." loading="lazy"></a>
+            <figcaption>Случай 1: поддеревья A, B и C, порядок A &lt; y &lt; B &lt; x &lt; C.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/avl-double-rotation.svg"><img src="../images/avl-double-rotation.svg" width="452" height="255" alt="Случай 2: поддеревья A, B, C и D, порядок A &lt; y &lt; B &lt; z &lt; C &lt; x &lt; D." loading="lazy"></a>
+            <figcaption>Случай 2: поддеревья A, B, C и D, порядок A &lt; y &lt; B &lt; z &lt; C &lt; x &lt; D.</figcaption>
+          </figure>
+
+          <h2 id="balance-data">Три способа хранить данные о балансе</h2>
+          <p>3 способа хранения информации для баланса:</p>
+          <ol>
+            <li>Не хранить информацию в явном виде ⇒ каждый раз нужно высчитывать <code>h</code> поддеревьев, чтобы проверить баланс - это не рационально.</li>
+            <li>Хранить баланс в явном виде в каждом узле.</li>
+          </ol>
+          <pre><code>struct Node {
+    int data;
+    int balance; // 1, 0, -1
+    Node* left;
+    Node* right;
+};</code></pre>
+          <p><code>balance</code> - разница между высотой L и R.</p>
+          <ol start="3">
+            <li>Хранить высоту поддерева в корне в данном узле.</li>
+          </ol>
+          <pre><code>struct Node {
+    int data;
+    int height;
+    Node* left;
+    Node* right;
+};</code></pre>
+
+          <h2 id="helpers">Высота узла и баланс-фактор</h2>
+          <p>Определим 3 вспомогательные ф-ции, связанные с высотой:</p>
+          <pre><code>int height(Node* pNode)
+{
+    return (pNode == nullptr) ? 0 : pNode-&gt;height;
+}</code></pre>
+          <p>Вычисляет баланс-фактор зад. узла, т. е. разница между высотой правого и левого поддерева.</p>
+          <pre><code>int balanceFactor(Node* pNode)
+{
+    return height(pNode-&gt;right) - height(pNode-&gt;left);
+}</code></pre>
+          <p>Восстанавливает корректное значение поля <code>height</code> зад. узла.</p>
+          <p>Высота пустого поддерева равна <code>0</code>, высота узла - максимум двух высот плюс <code>1</code>. В черновике ниже единица прибавляется только в правой ветви выражения.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void fixHeight(Node* pNode)
+{
+    int hLeft = height(pNode-&gt;left);
+    int hRight = height(pNode-&gt;right);
+    pNode-&gt;height = (hLeft &gt; hRight) ? hLeft :
+        hRight + 1;
+}</code></pre>
+          <figure>
+            <a href="../images/avl-height-pointer.svg"><img src="../images/avl-height-pointer.svg" width="164" height="149" alt="pNode указывает на узел 3 с левым потомком 2." loading="lazy"></a>
+            <figcaption>pNode указывает на узел 3 с левым потомком 2.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/avl-node-fields.svg"><img src="../images/avl-node-fields.svg" width="214" height="159" alt="Поля узла pNode на отдельной схеме." loading="lazy"></a>
+            <figcaption>Поля узла pNode на отдельной схеме.</figcaption>
+          </figure>
+
+          <h2 id="rotations">Повороты и функция балансировки</h2>
+          <figure>
+            <a href="../images/avl-right-rotation.svg"><img src="../images/avl-right-rotation.svg" width="520" height="216" alt="Правый поворот: q становится выше p; порядок поддеревьев A, B и C сохраняется." loading="lazy"></a>
+            <figcaption>Правый поворот: q становится выше p; порядок поддеревьев A, B и C сохраняется.</figcaption>
+          </figure>
+          <p><code>h(C) - h(A) = -2</code>.</p>
+          <p>После поворота пересчитываем высоту обоих изменившихся узлов: сначала того, который опустился, затем нового корня поддерева. В черновике левого поворота высота <code>q</code> пересчитывается дважды, а высота <code>p</code> не обновляется.</p>
+          <pre data-code-label="Черновик из конспекта"><code>Node* RR_rotate(Node* p)
+{
+    Node* q = p-&gt;left;
+    p-&gt;left = q-&gt;right;
+    q-&gt;right = p;
+    fixHeight(p);
+    fixHeight(q);
+    return q;
+}
+
+Node* LL_rotate(Node* q)
+{
+    Node* p = q-&gt;right;
+    q-&gt;right = p-&gt;left;
+    p-&gt;left = q;
+    fixHeight(q);
+    fixHeight(q);
+    return p;
+}</code></pre>
+          <p>Общая ф-ция:</p>
+          <div class="note">
+            <p><strong>Как выбрать поворот.</strong> Если баланс-фактор <code>h(правого) − h(левого)</code> равен <code>+2</code>, дерево тяжелее справа и нужен левый поворот. Если тяжёлый правый потомок наклонён влево, сначала поворачиваем его вправо. Для <code>−2</code> всё зеркально. При факторе <code>−1</code>, <code>0</code> или <code>+1</code> поворот не нужен.</p>
+            <p>В черновике первый <code>return LL_rotate(p)</code> стоит за пределами условия, поэтому до проверки <code>−2</code> выполнение не доходит.</p>
+          </div>
+          <pre data-code-label="Черновик из конспекта"><code>Node* balance(Node* p)
+{
+    fixHeight(p);
+    if (balanceFactor(p) == 2)
+    {
+        if (balanceFactor(p-&gt;right) &lt; 0)
+            p-&gt;right = RR_rotate(p-&gt;right);
+    }
+    return LL_rotate(p);
+    if (balanceFactor(p) == -2)
+    {
+        if (balanceFactor(p-&gt;left) &gt; 0)
+            p-&gt;left = LL_rotate(p-&gt;left);
+    }
+    return RR_rotate(p);
+    return p;
+}</code></pre>
+
+          <h2 id="insert">Алгоритм вставки и пошаговый пример</h2>
+          <p>Обобщённый алгоритм вставки:</p>
+          <ol>
+            <li>Пройти по пути поиска, пока не выяснится, что данного ключа в дереве нет.</li>
+            <li>Вставить новый узел и проверить получающийся баланс.</li>
+            <li>Вернуться по пути поиска, каждый раз проверяя баланс; если баланс нарушен (баланс-фактор равен 2 или −2), то выполнить балансировку.</li>
+          </ol>
+          <p>Пример:</p>
+          <figure>
+            <a href="../images/avl-insert-single.svg"><img src="../images/avl-insert-single.svg" width="600" height="457" alt="Вставки 7, 2 и 1: левый и правый повороты." loading="lazy"></a>
+            <figcaption>Вставки 7, 2 и 1: левый и правый повороты.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/avl-insert-double.svg"><img src="../images/avl-insert-double.svg" width="759" height="510" alt="Продолжение примера: вставки 3 и 6 и двойные повороты." loading="lazy"></a>
+            <figcaption>Продолжение примера: вставки 3 и 6 и двойные повороты.</figcaption>
+          </figure>
+          <p>Вставка:</p>
+          <pre><code>Node* insert(Node* pNode, int elem)
+{
+    if (pNode == nullptr)
+    {
+        pNode = new Node;
+        pNode-&gt;data = elem;
+        pNode-&gt;left = nullptr;
+        pNode-&gt;right = nullptr;
+        pNode-&gt;height = 1;
+        return balance(pNode);
+    }
+    if (elem &lt; pNode-&gt;data)
+        pNode-&gt;left = insert(pNode-&gt;left, elem);
+    if (elem &gt; pNode-&gt;data)
+        pNode-&gt;right = insert(pNode-&gt;right, elem);
+    return balance(pNode);
+}</code></pre>
+
+          <h2 id="working-avl">Рабочий пример: вставка с балансировкой</h2>
+          <p>Здесь повороты названы по направлению: <code>rotateRight</code> соответствует <code>RR_rotate</code> из конспекта, <code>rotateLeft</code> - <code>LL_rotate</code>. Вставка возвращает текущий корень поддерева: после поворота он может измениться, поэтому результат записываем обратно в <code>root</code>, <code>left</code> или <code>right</code>.</p>
+          <p>Для последовательности <code>4, 5, 7, 2, 1, 3, 6</code> программа выведет <code>Корень: 4</code>.</p>
+          <pre data-code-label="Рабочий пример C++"><code>#include &lt;iostream&gt;
+
+struct Node {
+    int data;
+    int height;
+    Node* left;
+    Node* right;
+};
+
+int height(const Node* node)
+{
+    return node ? node-&gt;height : 0;
+}
+
+int balanceFactor(const Node* node)
+{
+    return height(node-&gt;right) - height(node-&gt;left);
+}
+
+void fixHeight(Node* node)
+{
+    int left = height(node-&gt;left);
+    int right = height(node-&gt;right);
+    node-&gt;height = 1 + (left &gt; right ? left : right);
+}
+
+Node* rotateRight(Node* node)
+{
+    Node* root = node-&gt;left;
+    node-&gt;left = root-&gt;right;
+    root-&gt;right = node;
+    fixHeight(node);
+    fixHeight(root);
+    return root;
+}
+
+Node* rotateLeft(Node* node)
+{
+    Node* root = node-&gt;right;
+    node-&gt;right = root-&gt;left;
+    root-&gt;left = node;
+    fixHeight(node);
+    fixHeight(root);
+    return root;
+}
+
+Node* balance(Node* node)
+{
+    fixHeight(node);
+    int factor = balanceFactor(node);
+    if (factor == 2) {
+        if (balanceFactor(node-&gt;right) &lt; 0)
+            node-&gt;right = rotateRight(node-&gt;right);
+        return rotateLeft(node);
+    }
+    if (factor == -2) {
+        if (balanceFactor(node-&gt;left) &gt; 0)
+            node-&gt;left = rotateLeft(node-&gt;left);
+        return rotateRight(node);
+    }
+    return node;
+}
+
+Node* insert(Node* node, int elem)
+{
+    if (node == nullptr)
+        return new Node{elem, 1, nullptr, nullptr};
+    if (elem &lt; node-&gt;data)
+        node-&gt;left = insert(node-&gt;left, elem);
+    else if (elem &gt; node-&gt;data)
+        node-&gt;right = insert(node-&gt;right, elem);
+    return balance(node);
+}
+
+void destroyTree(Node* node)
+{
+    if (node == nullptr)
+        return;
+    destroyTree(node-&gt;left);
+    destroyTree(node-&gt;right);
+    delete node;
+}
+
+int main()
+{
+    Node* root = nullptr;
+    int keys[] = {4, 5, 7, 2, 1, 3, 6};
+    for (int key : keys)
+        root = insert(root, key);
+    std::cout &lt;&lt; "Корень: " &lt;&lt; root-&gt;data &lt;&lt; '\n';
+    destroyTree(root);
+    return 0;
+}</code></pre>
+
+          <h2 id="remove-min">Удаление: поиск и удаление минимума</h2>
+          <p>Удаление ключей:</p>
+          <ol>
+            <li>Находим узел <code>p</code> с зад. ключом <code>k</code>.</li>
+            <li>В правом поддереве находим узел <code>min</code> с наименьшим ключом и заменяем удаляемый узел <code>p</code> на найденный узел <code>min</code>. Если найденный узел <code>p</code> не имеет правого поддерева, то по с-ву AVL-дерева слева у этого узла может быть только один дочерний узел (дерево <code>h = 1</code>), либо узел <code>p</code> вообще лист. В обоих этих случаях надо просто удалить узел <code>p</code> и вернуть в качестве рез-та указатель на левый дочерний узел узла <code>p</code>.</li>
+          </ol>
+          <p>Пусть теперь правое поддерево у <code>p</code> есть. Находим min ключ в этом поддереве, по св-ву двоичного дерева поиска этот ключ находится в конце левой ветви, начиная от корня дерева.</p>
+          <pre><code>Node* findMin(Node* p)
+{
+    return p-&gt;left ? findMin(p-&gt;left) : p;
+}</code></pre>
+          <p>Ф-ция удаления min эл-та из заданного дерева:</p>
+          <p>По св-ву AVL-дерева у min эл-та справа либо подвешен единств. узел, либо там пусто. В обоих случаях надо просто вернуть указатель на правый узел и при возвращении из рекурсии выполнить балансировку, сам min узел не удаляется.</p>
+          <pre><code>Node* removeMin(Node* p)
+{
+    if (p-&gt;left == nullptr)
+        return p-&gt;right;
+    p-&gt;left = removeMin(p-&gt;left);
+    return balance(p);
+}</code></pre>
+
+          <h2 id="remove">Общая функция удаления</h2>
+          <p>Общая ф-ция удаления эл-та из дерева:</p>
+          <ol>
+            <li>Находим нужный узел <code>pNode</code>, который удаляем.</li>
+            <li>Запоминаем корни <code>q</code> и <code>r</code> левого и правого поддеревьев узла <code>pNode</code> и удаляем узел <code>pNode</code>.</li>
+            <li>Если правое поддерево пустое, то возвращаем указатель на левое поддерево.</li>
+            <li>Если правое поддерево не пустое, то находим там min элемент <code>minNode</code>, потом его извлекаем оттуда, слева к <code>minNode</code> подвешиваем <code>q</code>, а справа - то, что получилось из <code>r</code>. Возвращаем <code>minNode</code> после его балансировки.</li>
+          </ol>
+          <pre data-code-label="Черновик из конспекта"><code>Node* remove(Node* pNode, int elem)
+{
+    if (pNode == nullptr) return nullptr;
+    if (elem &lt; pNode-&gt;data)
+        pNode-&gt;left = remove(pNode-&gt;left, elem);
+    else if (elem &gt; pNode-&gt;data)
+        pNode-&gt;right = remove(pNode-&gt;right, elem);
+    else {
+        Node* q = pNode-&gt;left;
+        Node* r = pNode-&gt;right;
+        delete pNode;
+        pNode = nullptr;
+        if (r == nullptr)
+            return q;
+        Node* minNode = findMin(r);
+        minNode-&gt;left = q;
+        minNode-&gt;right = removeMin(r);
+        return balance(minNode)
+    }
+    return balance(pNode);
+}</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../binary-search-tree/" rel="prev">← Бинарное дерево поиска</a>
+          <a href="../2-3-tree/" rel="next">2–3-дерево →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

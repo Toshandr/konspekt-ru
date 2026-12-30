@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="190" viewBox="0 0 550 190">
+  <rect x="1" y="1" width="548" height="188" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8" fill="#285398"/>
+    </marker>
+    <path id="node" d="M0 0h48v52H0zM0 26h48" fill="none" stroke="#285398" stroke-width="2"/>
+  </defs>
+  <use href="#node" x="24" y="20"/><use href="#node" x="108" y="20"/>
+  <use href="#node" x="192" y="20"/><use href="#node" x="276" y="20"/>
+  <use href="#node" x="24" y="112"/><use href="#node" x="108" y="112"/><use href="#node" x="192" y="112"/>
+  <use href="#node" x="276" y="112"/><use href="#node" x="360" y="112"/><use href="#node" x="444" y="112"/>
+  <g fill="none" stroke="#285398" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M74 59h31"/><path d="M158 59h31"/><path d="M242 59h31"/>
+    <path d="M74 151h31"/><path d="M158 151h31"/><path d="M242 151h31"/>
+    <path d="M326 151h31"/><path d="M410 151h31"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#14202b" text-anchor="middle">
+    <text x="48" y="39">1</text><text x="132" y="39">3</text>
+    <text x="216" y="39">8</text><text x="300" y="39">3</text><text x="300" y="65">null</text>
+    <text x="48" y="98">E = 3</text>
+    <text x="48" y="131">1</text><text x="132" y="131">3</text><text x="216" y="131">−3</text>
+    <text x="300" y="131">8</text><text x="384" y="131">3</text><text x="468" y="131">−3</text>
+    <text x="468" y="157">null</text>
+  </g>
+</svg>

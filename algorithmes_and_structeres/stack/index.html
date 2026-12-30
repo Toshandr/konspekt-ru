@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Стек на связном списке и на массиве - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li>
+                <a href="./" aria-current="page">5. Стек на связном списке и на массиве</a>
+                <ul>
+                  <li><a href="#lifo" data-section-link>Принцип LIFO и операции</a></li>
+                  <li><a href="#linked-stack" data-section-link>Реализация на связном списке</a></li>
+                  <li><a href="#array-stack" data-section-link>Реализация на массиве</a></li>
+                  <li><a href="#array-copy" data-section-link>Расширение массива и копирование</a></li>
+                  <li><a href="#graph" data-section-link>Пример: путь от A до G</a></li>
+                </ul>
+              </li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Стек</p>
+          <h1>5. Стек на связном списке и на массиве</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#lifo" data-section-link>Принцип LIFO и операции</a></li>
+              <li><a href="#linked-stack" data-section-link>Реализация на связном списке</a></li>
+              <li><a href="#array-stack" data-section-link>Реализация на массиве</a></li>
+              <li><a href="#array-copy" data-section-link>Расширение массива и копирование</a></li>
+              <li><a href="#graph" data-section-link>Пример: путь от A до G</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="./" aria-current="page">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="lifo">Принцип LIFO и операции</h2>
+          <p>Стек.</p>
+          <figure>
+            <a href="../images/stack-lifo.svg"><img src="../images/stack-lifo.svg" width="370" height="222" alt="В стеке 1, 2, 3, 4, 5 доступен верхний элемент 5." loading="lazy"></a>
+            <figcaption>В стеке 1, 2, 3, 4, 5 доступен верхний элемент 5.</figcaption>
+          </figure>
+          <p>Доступ к верхнему; получить сверху, дописать сверху; извлечь сверху.</p>
+          <p>LIFO - Last In First Out.</p>
+          <p>Последний добавленный элемент извлекается первым. После <code>push(5)</code>, <code>push(7)</code>, <code>push(2)</code> вершина равна <code>2</code>. Один <code>pop()</code> снимает её и открывает <code>7</code>; второй открывает <code>5</code>. Операция <code>peek()</code> только читает вершину.</p>
+          <p>Операции:</p>
+          <ol>
+            <li>Создание пустого стека.</li>
+            <li>Проверка на пустоту.</li>
+            <li>Очистка стека.</li>
+            <li>Добавление элемента в стек.</li>
+            <li>Удаление элемента.</li>
+            <li>Извлечение элемента (посмотреть, не удалить).</li>
+          </ol>
+
+          <h2 id="linked-stack">Реализация на связном списке</h2>
+          <figure>
+            <a href="../images/stack-linked-layout.svg"><img src="../images/stack-linked-layout.svg" width="440" height="194" alt="Список 1 → 2 → 3 → 4 рядом с вертикальной схемой стека." loading="lazy"></a>
+            <figcaption>Список 1 → 2 → 3 → 4 рядом с вертикальной схемой стека.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/stack-node.svg"><img src="../images/stack-node.svg" width="218" height="111" alt="Узел в конструкторе: elem и null." loading="lazy"></a>
+            <figcaption>Узел в конструкторе: elem и null.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>class Stack {
+    struct Node {
+        int data;
+        Node* next;
+        Node(int elem) : data(elem), next(nullptr) {}
+    };
+    Node* = top;
+    int size;
+public:
+    Stack() : top(nullptr), size(0) {}
+    Stack(const Stack&amp; other);
+    ~Stack();
+    void push(int elem);
+    void pop();
+    int peek();
+    Stack&amp; operator=(const Stack&amp; other);
+    void clear();
+    bool isEmpty();
+    int getSize()
+    {
+        return size;
+    }
+};</code></pre>
+          <h3>Добавление, удаление и чтение вершины</h3>
+          <pre data-code-label="Черновик из конспекта"><code>void Stack::push(int elem)
+{
+    Node* p = new Node(elem);
+    p-&gt;next = top;
+    top = p;
+    size++;
+}
+
+void Stack::pop() {
+    if (top) {
+        Node* tmp = top;
+        top = top-&gt;next;
+        tmp-&gt;next = nullptr;
+        delete tmp;
+        tmp = nullptr;
+        size--;
+    }
+
+int Stack::peek()
+{
+    if (top) // top != nullptr
+        return top-&gt;data
+    else
+        throw exception...
+}</code></pre>
+          <h3>Проверка на пустоту, очистка и копирование</h3>
+          <pre><code>bool Stack::isEmpty()
+{
+    return top == nullptr;
+}
+
+void Stack::clear()
+{
+    while (!isEmpty())
+        pop();
+}
+
+Stack::~Stack()
+{
+    clear();
+}</code></pre>
+          <figure>
+            <a href="../images/stack-copy-nodes.svg"><img src="../images/stack-copy-nodes.svg" width="416" height="229" alt="Копирование: other, this, указатели cur1 и cur2, узлы 45, 64 и 101." loading="lazy"></a>
+            <figcaption>Копирование: other, this, указатели cur1 и cur2, узлы 45, 64 и 101.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>Stack::Stack(const Stack&amp; other)
+{
+    size = other.size;
+    Node* cur1 = top;
+    Node* cur2 = nullptr;
+    while (
+    {
+        cur2 = new Node(cur1-&gt;data);
+        cur1 = cur1-&gt;next;
+        cur2-&gt;next = new Node(cur1-&gt;data);
+        cur1 = cur1-&gt;next;
+        cur2 = cur2-&gt;next;
+        cur2-&gt;next = new Node(cur1-&gt;data);
+        cur1 = cur1-&gt;next;</code></pre>
+
+          <h2 id="array-stack">Реализация на массиве</h2>
+          <p>Вторая реализация стека с помощью массивов.</p>
+          <figure>
+            <a href="../images/stack-array-operations.svg"><img src="../images/stack-array-operations.svg" width="412" height="244" alt="Массив и стек после push и pop. На схеме top = 1 и stack[top] = 7." loading="lazy"></a>
+            <figcaption>Массив и стек после push и pop. На схеме top = 1 и stack[top] = 7.</figcaption>
+          </figure>
+          <pre data-code-label="Последовательность операций"><code>push(5)
+push(7)
+push(2)
+pop()
+pop()</code></pre>
+          <pre data-code-label="Черновик из конспекта"><code>class Stack {
+    int* stack;
+    int size;
+    int top;
+public:
+    Stack();
+    ~Stack;
+    Stack(const Stack&amp; other);
+    Stack&amp; operator=(const Stack&amp; other);
+    void push(int elem);
+    void pop();
+    int peek();
+    bool isEmpty();
+    int getStack;
+    void clear;
+private:
+    void resize();
+};</code></pre>
+          <pre data-code-label="Черновик из конспекта"><code>Stack* st = new StackArray</code></pre>
+          <h3>Конструктор и основные операции</h3>
+          <p>Конструктор:</p>
+          <figure>
+            <a href="../images/stack-array-empty.svg"><img src="../images/stack-array-empty.svg" width="298" height="104" alt="Вершина top перед первой ячейкой пустого массива." loading="lazy"></a>
+            <figcaption>Вершина top перед первой ячейкой пустого массива.</figcaption>
+          </figure>
+          <pre data-code-label="Черновик из конспекта"><code>Stack::Stack()
+{
+    size = 50;
+    stack = new int[size];
+    top = -1;
+}
+
+void Stack::push(int elem)
+{
+    top++;
+    if (top == size)
+        resize();
+    stack[top] = elem;
+}
+
+void pop()
+{
+    top--;
+    if (top &lt; -1) top = -1;
+}</code></pre>
+          <p>В массиве <code>top</code> - индекс вершины; <code>-1</code> означает пустой стек. Для проверки нужен оператор сравнения <code>top == -1</code>: в черновике запись <code>top = -1</code> меняет индекс.</p>
+          <pre data-code-label="Черновик из конспекта"><code>{
+    if (getSize() == 0)
+        top = -1
+    else top--;
+}
+
+int Stack::peek()
+{
+    if (!isEmpty())
+        return stack[top];
+    else throw exception
+}
+
+bool Stack::isEmpty()
+{
+    return top = -1;
+}
+
+int Stack::getSize()
+{
+    return top + 1;
+}
+
+void Stack::clear()
+{
+    top = -1;
+}</code></pre>
+
+          <h2 id="array-copy">Расширение массива и копирование</h2>
+          <figure>
+            <a href="../images/stack-array-resize.svg"><img src="../images/stack-array-resize.svg" width="624" height="174" alt="Перенос ячеек из массива размера size в массив размера size × 2." loading="lazy"></a>
+            <figcaption>Перенос ячеек из массива размера size в массив размера size × 2.</figcaption>
+          </figure>
+          <p>При расширении сохраняем элементы на прежних индексах. При копировании экземпляра нужен новый массив, куда копируются занятые ячейки другого стека от индекса <code>0</code> до <code>other.top</code> включительно.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void Stack::resize()
+{
+    int* tmp = new int[size * 2];
+    for (int i = 0; i &lt; size; i++)
+        tmp[i] = stack[i];
+    size = size * 2;
+    delete[] stack;
+    stack = tmp;
+}
+
+Stack::~Stack()
+{
+    delete[] stack;
+}
+
+Stack::Stack(const Stack&amp; other) {
+    size = other.size;
+    stack = new int[size];
+    for (int i = 0; i &lt; other.size; i++) {
+        stack[i] = other.stack[i];
+        top = other.top;
+    }
+
+Stack&amp; Stack::operator=(const Stack&amp; other)
+{
+    if (this == &amp;other) return *this;
+    if (size != other.size)
+    {
+        delete[] stack;
+        stack = new int[other.size];
+        size = other.size;
+    }
+    for (int i = 0; i &lt;= top; i++)
+        stack[i] = other.stack[i];
+    top = other.top;
+    return *this;
+}</code></pre>
+
+          <h2 id="graph">Пример: путь от A до G</h2>
+          <figure>
+            <a href="../images/stack-path.svg"><img src="../images/stack-path.svg" width="518" height="302" alt="Граф, содержимое стека и путь G ← F ← E ← C ← B ← A." loading="lazy"></a>
+            <figcaption>Граф, содержимое стека и путь G ← F ← E ← C ← B ← A.</figcaption>
+          </figure>
+          <p><code>A → G</code>; <code>G ← F ← E ← C ← B ← A</code>.</p>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../circular-list/" rel="prev">← Кольцевой список</a>
+          <a href="../postfix/" rel="next">Задача: перевод в постфиксную запись →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

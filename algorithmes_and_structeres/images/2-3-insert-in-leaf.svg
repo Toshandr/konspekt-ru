@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 0 192 96">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="190" height="94" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="48.0" y="24" text-anchor="middle" font-size="14">v больше p</text>
+  <rect x="28.0" y="41" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="48.0" y="61.0" text-anchor="middle" font-size="16">p v</text>
+  <text x="144.0" y="24" text-anchor="middle" font-size="14">v меньше p</text>
+  <rect x="124.0" y="41" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="144.0" y="61.0" text-anchor="middle" font-size="16">v p</text>
+</svg>

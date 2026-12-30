@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="395" height="180" viewBox="0 0 395 180">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="393" height="178" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <rect x="38" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="60.0" y="82.0" text-anchor="middle" font-size="16">3</text>
+  <text x="60.0" y="110" text-anchor="middle" font-size="13">0</text>
+  <rect x="82" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="104.0" y="82.0" text-anchor="middle" font-size="16">2</text>
+  <text x="104.0" y="110" text-anchor="middle" font-size="13">1</text>
+  <rect x="126" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="148.0" y="82.0" text-anchor="middle" font-size="16">1</text>
+  <text x="148.0" y="110" text-anchor="middle" font-size="13">2</text>
+  <rect x="170" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="192.0" y="82.0" text-anchor="middle" font-size="16">8</text>
+  <text x="192.0" y="110" text-anchor="middle" font-size="13">3</text>
+  <rect x="214" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="236.0" y="82.0" text-anchor="middle" font-size="16">4</text>
+  <text x="236.0" y="110" text-anchor="middle" font-size="13">4</text>
+  <rect x="258" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="280.0" y="82.0" text-anchor="middle" font-size="16">6</text>
+  <text x="280.0" y="110" text-anchor="middle" font-size="13">5</text>
+  <rect x="302" y="63" width="44" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="324.0" y="82.0" text-anchor="middle" font-size="16">5</text>
+  <text x="324.0" y="110" text-anchor="middle" font-size="13">6</text>
+  <text x="104.0" y="40" text-anchor="middle" font-size="14">head</text>
+  <path class="edge" d="M104.0 46L104.0 61" marker-end="url(#arrow)"/>
+  <text x="324.0" y="40" text-anchor="middle" font-size="14">tail</text>
+  <path class="edge" d="M324.0 46L324.0 61" marker-end="url(#arrow)"/>
+  <path class="edge" d="M325 117 L325 147 L60 147 L60 114" marker-end="url(#arrow)"/>
+  <text x="191" y="170" text-anchor="middle" font-size="16">(6 + 1) % 7 = 0</text>
+</svg>

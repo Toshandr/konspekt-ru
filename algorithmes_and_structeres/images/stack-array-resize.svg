@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="174" viewBox="0 0 624 174">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="622" height="172" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <rect x="23" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="39.0" y="63.0" text-anchor="middle" font-size="16">2</text>
+  <rect x="55" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="71.0" y="63.0" text-anchor="middle" font-size="16">4</text>
+  <rect x="87" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="103.0" y="63.0" text-anchor="middle" font-size="16">8</text>
+  <rect x="119" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="135.0" y="63.0" text-anchor="middle" font-size="16">7</text>
+  <rect x="151" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="167.0" y="63.0" text-anchor="middle" font-size="16">4</text>
+  <rect x="183" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="199.0" y="63.0" text-anchor="middle" font-size="16">6</text>
+  <rect x="215" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="231.0" y="63.0" text-anchor="middle" font-size="16">1</text>
+  <rect x="247" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="263.0" y="63.0" text-anchor="middle" font-size="16">2</text>
+  <rect x="279" y="44" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="295.0" y="63.0" text-anchor="middle" font-size="16">3</text>
+  <rect x="23" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="39.0" y="139.0" text-anchor="middle" font-size="16">2</text>
+  <rect x="55" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="71.0" y="139.0" text-anchor="middle" font-size="16">4</text>
+  <rect x="87" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="103.0" y="139.0" text-anchor="middle" font-size="16">8</text>
+  <rect x="119" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="135.0" y="139.0" text-anchor="middle" font-size="16">7</text>
+  <rect x="151" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="167.0" y="139.0" text-anchor="middle" font-size="16">4</text>
+  <rect x="183" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="199.0" y="139.0" text-anchor="middle" font-size="16">6</text>
+  <rect x="215" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="231.0" y="139.0" text-anchor="middle" font-size="16">1</text>
+  <rect x="247" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="263.0" y="139.0" text-anchor="middle" font-size="16">2</text>
+  <rect x="279" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="295.0" y="139.0" text-anchor="middle" font-size="16">3</text>
+  <rect x="311" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="327.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="343" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="359.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="375" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="391.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="407" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="423.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="439" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="455.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="471" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="487.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="503" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="519.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="535" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="551.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <rect x="567" y="120" width="32" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="583.0" y="139.0" text-anchor="middle" font-size="16"></text>
+  <path class="edge" d="M39 75L39 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M71 75L71 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M103 75L103 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M135 75L135 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M167 75L167 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M199 75L199 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M231 75L231 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M263 75L263 117" marker-end="url(#arrow)"/>
+  <path class="edge" d="M295 75L295 117" marker-end="url(#arrow)"/>
+  <text x="360" y="65" text-anchor="middle" font-size="16">size</text>
+  <text x="544" y="111" text-anchor="middle" font-size="16">size × 2</text>
+</svg>

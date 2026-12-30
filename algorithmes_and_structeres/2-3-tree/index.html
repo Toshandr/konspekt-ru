@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2–3-дерево - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li>
+                <a href="./" aria-current="page">14. 2–3-дерево</a>
+                <ul>
+                  <li><a href="#nodes" data-section-link>Узлы с двумя и тремя ветвями</a></li>
+                  <li><a href="#insert" data-section-link>Вставка в лист</a></li>
+                  <li><a href="#example" data-section-link>Задача: вставки от 39 до 32</a></li>
+                </ul>
+              </li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Деревья поиска и сбалансированные деревья</p>
+          <h1>14. 2–3-дерево</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#nodes" data-section-link>Узлы с двумя и тремя ветвями</a></li>
+              <li><a href="#insert" data-section-link>Вставка в лист</a></li>
+              <li><a href="#example" data-section-link>Задача: вставки от 39 до 32</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="./" aria-current="page">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="nodes">Узлы с двумя и тремя ветвями</h2>
+          <p>2–3-деревья. Все листья в 2–3-дереве на одном уровне.</p>
+          <p><code>x &lt; p &lt; y</code>; <code>x &lt; s &lt; y &lt; l &lt; z</code>.</p>
+          <figure>
+            <a href="../images/2-3-tree.svg"><img src="../images/2-3-tree.svg" width="310" height="136" alt="Пример из тетради: узел 20, 40 и листья 10, 30 и 50, 60." loading="lazy"></a>
+            <figcaption>Пример из тетради: узел 20, 40 и листья 10, 30 и 50, 60.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/2-3-node-types.svg"><img src="../images/2-3-node-types.svg" width="346" height="149" alt="Два вида внутренних узлов: две либо три ветви." loading="lazy"></a>
+            <figcaption>Два вида внутренних узлов: две либо три ветви.</figcaption>
+          </figure>
+          <p>Структура узла:</p>
+          <pre><code>struct Node {
+    int small;
+    int large;
+    Node* left;
+    Node* middle;
+    Node* right;
+};</code></pre>
+
+          <h2 id="insert">Вставка в лист</h2>
+          <p>Элементы 2–3-дерева вставляются в лист, новый лист не создаётся.</p>
+          <p>Если новый узел вставляется в лист I-го типа (двуместный), то дерево перестроится на обр. ходе рекурсии.</p>
+          <p>Сначала спускаемся в лист по диапазонам ключей. Если в листе один ключ, добавляем второй. Если после вставки получилось три ключа, крайние оставляем в двух отдельных узлах, а средний поднимаем в родителя. Если переполнился родитель, повторяем шаг выше. При разделении корня поднятый ключ становится новым корнем.</p>
+          <figure>
+            <a href="../images/2-3-insert-in-leaf.svg"><img src="../images/2-3-insert-in-leaf.svg" width="192" height="96" alt="Вставка ключа v в лист с ключом p." loading="lazy"></a>
+            <figcaption>Вставка ключа v в лист с ключом p.</figcaption>
+          </figure>
+
+          <h2 id="example">Задача: вставки от 39 до 32</h2>
+          <p><code>39, 38, 37, 36, 35, 34, 33, 32</code></p>
+          <div class="note">
+            <p><strong>Первое разделение.</strong> После вставки <code>39</code> в листе находятся <code>39, 40</code>. Вставка <code>38</code> временно даёт <code>38, 39, 40</code>. Средний ключ <code>39</code> поднимается к <code>30</code>, а <code>38</code> и <code>40</code> остаются в отдельных листьях.</p>
+          </div>
+          <figure>
+            <a href="../images/2-3-insert-part-one.svg"><img src="../images/2-3-insert-part-one.svg" width="400" height="1669" alt="Начальные деревья и шаги вставки ключей 39, 38, 37 и 36." loading="lazy"></a>
+            <figcaption>Начальные деревья и шаги вставки ключей 39, 38, 37 и 36.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/2-3-insert-part-two.svg"><img src="../images/2-3-insert-part-two.svg" width="506" height="1265" alt="Продолжение: вставки 35, 34, 33 и 32; последняя схема с новым корнем." loading="lazy"></a>
+            <figcaption>Продолжение: вставки 35, 34, 33 и 32; последняя схема с новым корнем.</figcaption>
+          </figure>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../avl-tree/" rel="prev">← АВЛ-дерево</a>
+          <a href="../2-3-4-tree/" rel="next">2–3–4-дерево →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

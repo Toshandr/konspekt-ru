@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="142" viewBox="0 0 344 142">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="342" height="140" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <rect x="12" y="31" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="50.0" y="50.0" text-anchor="middle" font-size="16">list1</text>
+  <rect x="88" y="31" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="127.0" y="50.0" text-anchor="middle" font-size="16">nullptr</text>
+  <rect x="12" y="59" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="50.0" y="78.0" text-anchor="middle" font-size="16">p</text>
+  <rect x="88" y="59" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="127.0" y="78.0" text-anchor="middle" font-size="16">386AB11</text>
+  <text x="263" y="29" text-anchor="middle" font-size="16">386AB11</text>
+  <rect x="185" y="43" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="223.0" y="62.0" text-anchor="middle" font-size="16">data</text>
+  <rect x="261" y="43" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="300.0" y="62.0" text-anchor="middle" font-size="16">3</text>
+  <rect x="185" y="71" width="76" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="223.0" y="90.0" text-anchor="middle" font-size="16">next</text>
+  <rect x="261" y="71" width="78" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="300.0" y="90.0" text-anchor="middle" font-size="16">null</text>
+  <path class="edge" d="M167 73L182 63" marker-end="url(#arrow)"/>
+</svg>

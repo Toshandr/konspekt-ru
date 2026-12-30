@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Задача: построение идеально сбалансированного дерева - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../main/">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li>
+                <a href="./" aria-current="page">10. Задача: построение идеально сбалансированного дерева</a>
+                <ul>
+                  <li><a href="#definition" data-section-link>Идеально сбалансированное дерево</a></li>
+                  <li><a href="#algorithm" data-section-link>Алгоритм построения</a></li>
+                  <li><a href="#example" data-section-link>Пример с 21 узлом</a></li>
+                </ul>
+              </li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Бинарные деревья</p>
+          <h1>10. Задача: построение идеально сбалансированного дерева</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#definition" data-section-link>Идеально сбалансированное дерево</a></li>
+              <li><a href="#algorithm" data-section-link>Алгоритм построения</a></li>
+              <li><a href="#example" data-section-link>Пример с 21 узлом</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="./" aria-current="page">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="definition">Идеально сбалансированное дерево</h2>
+          <p>Построение идеально сбалансированного дерева.</p>
+          <p>Дерево — ид. сбал., если для каждого узла число узлов в левом и правом поддеревьях отличается не больше, чем на 1.</p>
+          <figure>
+            <a href="../images/balanced-tree-ten.svg"><img src="../images/balanced-tree-ten.svg" width="346" height="255" alt="Дерево с корнем 1: слева 4 узла, справа 5." loading="lazy"></a>
+            <figcaption>Дерево с корнем 1: слева 4 узла, справа 5.</figcaption>
+          </figure>
+          <p>И/с дерево имеет минимальную высоту из всех деревьев, построенных по заданному числу узлов.</p>
+
+          <h2 id="algorithm">Алгоритм построения</h2>
+          <p>Алгоритмическое построение:</p>
+          <ol>
+            <li>Использовать 1 узел в качестве корня.</li>
+            <li>Построить левое сбал. дерево с числом узлов <code>nL = n div 2</code>.</li>
+            <li>Построить правое сбал. дерево с числом узлов <code>nR = n - nL - 1</code>.</li>
+          </ol>
+          <p>При <code>n = 0</code> возвращаем пустое дерево. Иначе читаем число для корня, затем из того же потока строим левое и правое поддеревья. В черновике поток передаётся по значению, но <code>ifstream</code> нельзя копировать: его передают по ссылке.</p>
+          <pre data-code-label="Черновик из конспекта"><code>void createBalancedTree(Node*&amp; root, string filename)
+{
+    ifstream fin(filename);
+    int nodeCount;
+    fin &gt;&gt; NodeCount;
+    root = createNodes(NodeCount, fin);
+    fin.close();
+}
+
+Node* createNodes(int NodeCount, ifstream fin)
+{
+    if (NodeCount == 0) return nullptr;
+    else {
+        Node* node = new Node;
+        fin &gt;&gt; node-&gt;data;
+        node-&gt;left = createNodes(NodeCount / 2, fin);
+        node-&gt;right = createNodes(NodeCount - NodeCount / 2 - 1, fin);
+        return Node;
+    }
+}</code></pre>
+
+          <h2 id="example">Пример с 21 узлом</h2>
+          <p><code>21 / 2 = 10</code>; <code>21 - 21 / 2 - 1 = 10</code>.</p>
+          <p><code>8 3 11 15 19 20 21<br>7 3 2 1 5 6 4 13 14<br>10 12 17 16 18</code></p>
+          <figure>
+            <a href="../images/balanced-tree-twenty-one.svg"><img src="../images/balanced-tree-twenty-one.svg" width="678" height="308" alt="Результат из конспекта для последовательности из 21 числа." loading="lazy"></a>
+            <figcaption>Результат из конспекта для последовательности из 21 числа.</figcaption>
+          </figure>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../tree-traversal/" rel="prev">← Задача: обходы в глубину и в ширину</a>
+          <a href="../expression-tree/" rel="next">Задача: построение и вычисление дерева формулы →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

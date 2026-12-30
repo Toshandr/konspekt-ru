@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Задача: перевод в постфиксную запись - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li>
+                <a href="./" aria-current="page">6. Задача: перевод в постфиксную запись</a>
+                <ul>
+                  <li><a href="#forms" data-section-link>Инфиксная, префиксная и постфиксная запись</a></li>
+                  <li><a href="#first-example" data-section-link>Первый пример: (a+b)*(c-d)</a></li>
+                  <li><a href="#second-example" data-section-link>Второй пример: ((a*b)-c)+(a-b)</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Стек</p>
+          <h1>6. Задача: перевод в постфиксную запись</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#forms" data-section-link>Инфиксная, префиксная и постфиксная запись</a></li>
+              <li><a href="#first-example" data-section-link>Первый пример: (a+b)*(c-d)</a></li>
+              <li><a href="#second-example" data-section-link>Второй пример: ((a*b)-c)+(a-b)</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="../singly-linked-list/">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="./" aria-current="page">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="forms">Инфиксная, префиксная и постфиксная запись</h2>
+          <p><code>a+b</code> - инфикс.</p>
+          <p><code>+ab</code> - префикс.</p>
+          <p><code>ab+</code> - постфикс.</p>
+          <div class="note">
+            <p><strong>Как пользоваться стеком.</strong> Читаем выражение слева направо. В таблицах вершина стека справа.</p>
+            <ol>
+              <li>Операнд (<code>a</code>, <code>b</code> и т. д.) сразу дописываем в результат.</li>
+              <li><code>(</code> кладём в стек. При <code>)</code> переносим операторы с вершины в результат, пока не дойдём до <code>(</code>. Открывающую скобку снимаем со стека, в результат её не пишем.</li>
+              <li>Перед тем как положить <code>+</code>, <code>-</code>, <code>*</code> или <code>/</code>, снимаем в результат операторы до ближайшей <code>(</code>, пока их приоритет не ниже приоритета нового оператора. У <code>*</code> и <code>/</code> приоритет выше, чем у <code>+</code> и <code>-</code>.</li>
+              <li>В конце снимаем оставшиеся операторы в результат, начиная с вершины.</li>
+            </ol>
+          </div>
+
+          <h2 id="first-example">Первый пример: (a+b)*(c-d)</h2>
+          <p><code>(a+b)*(c-d) → ab+cd-*</code></p>
+          <p>На первой <code>)</code> со стека снимается <code>+</code>, поэтому <code>ab</code> превращается в <code>ab+</code>. В строках с этой скобкой видно промежуточное состояние: <code>+</code> уже снят, а <code>(</code> удаляется следующим действием. После второй <code>)</code> в стеке остаётся <code>*</code>: он был положен до второй <code>(</code> и попадёт в результат только в конце.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Символ, стек и итоговая запись на каждом шаге</caption>
+              <thead><tr><th scope="col">Символ</th><th scope="col">Стек</th><th scope="col">Итоговая запись</th></tr></thead>
+              <tbody>
+                <tr><td>(</td><td>(</td><td>-</td></tr>
+                <tr><td>a</td><td>(</td><td>a</td></tr>
+                <tr><td>+</td><td>(+</td><td>a</td></tr>
+                <tr><td>b</td><td>(+</td><td>ab</td></tr>
+                <tr><td>)</td><td>(</td><td>ab+</td></tr>
+                <tr><td></td><td>пусто</td><td></td></tr>
+                <tr><td>*</td><td>*</td><td>ab+</td></tr>
+                <tr><td>(</td><td>*(</td><td>ab+</td></tr>
+                <tr><td>c</td><td>*(</td><td>ab+c</td></tr>
+                <tr><td>-</td><td>*(-</td><td>ab+c</td></tr>
+                <tr><td>d</td><td>*(-</td><td>ab+cd</td></tr>
+                <tr><td>)</td><td>*</td><td>ab+cd-</td></tr>
+                <tr><td>пусто</td><td></td><td>ab+cd-*</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="second-example">Второй пример: ((a*b)-c)+(a-b)</h2>
+          <p><code>((a*b)-c)+(a-b) → ab*c-ab-+</code></p>
+          <p>Две первые <code>(</code> соответствуют разным группам: внутренняя закрывает <code>a*b</code>, внешняя - <code>(a*b)-c</code>. В таблице их состояния сокращены; при пошаговом выполнении после чтения двух <code>(</code> в стеке лежат обе скобки, а после первой <code>)</code> остаётся внешняя.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Шаги второго примера, включая промежуточные состояния стека</caption>
+              <thead><tr><th scope="col">Символ</th><th scope="col">Стек</th><th scope="col">Итоговая запись</th></tr></thead>
+              <tbody>
+                <tr><td>(</td><td>(</td><td>-</td></tr>
+                <tr><td>(</td><td>(</td><td>-</td></tr>
+                <tr><td>a</td><td>(</td><td>a</td></tr>
+                <tr><td>*</td><td>(*</td><td>a</td></tr>
+                <tr><td>b</td><td>(*</td><td>ab</td></tr>
+                <tr><td>)</td><td>(</td><td>ab*</td></tr>
+                <tr><td></td><td>пусто</td><td>ab*</td></tr>
+                <tr><td>-</td><td>-</td><td>ab*</td></tr>
+                <tr><td>c</td><td>-</td><td>ab*c</td></tr>
+                <tr><td>)</td><td>пусто</td><td>ab*c</td></tr>
+                <tr><td>+</td><td>+</td><td>ab*c-</td></tr>
+                <tr><td>(</td><td>+(</td><td>ab*c-</td></tr>
+                <tr><td>a</td><td>+(</td><td>ab*c-a</td></tr>
+                <tr><td>-</td><td>+(-</td><td>ab*c-a</td></tr>
+                <tr><td>b</td><td>+(-</td><td>ab*c-ab</td></tr>
+                <tr><td>)</td><td>+(</td><td>ab*c-ab-</td></tr>
+                <tr><td></td><td>+</td><td>ab*c-ab-</td></tr>
+                <tr><td>пусто</td><td></td><td>ab*c-ab-+</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../stack/" rel="prev">← Стек на связном списке и на массиве</a>
+          <a href="../queue/" rel="next">Очередь на связном списке и на кольцевом массиве →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>

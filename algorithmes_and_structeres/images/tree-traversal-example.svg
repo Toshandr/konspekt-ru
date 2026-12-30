@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="255" viewBox="0 0 306 255">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="304" height="253" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="153.0" y="24" text-anchor="middle" font-size="14">Три порядка обхода</text>
+  <path class="edge" d="M80.0 109L33.5 162"/>
+  <path class="edge" d="M106.5 162L126.5 215"/>
+  <path class="edge" d="M80.0 109L106.5 162"/>
+  <path class="edge" d="M153.0 56L80.0 109"/>
+  <path class="edge" d="M226.0 109L179.5 162"/>
+  <path class="edge" d="M252.5 162L232.5 215"/>
+  <path class="edge" d="M226.0 109L252.5 162"/>
+  <path class="edge" d="M153.0 56L226.0 109"/>
+  <circle cx="153.0" cy="56" r="15" fill="#fff" class="shape"/>
+  <text x="153.0" y="61" text-anchor="middle" font-size="16">5</text>
+  <circle cx="80.0" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="80.0" y="114" text-anchor="middle" font-size="16">2</text>
+  <circle cx="33.5" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="33.5" y="167" text-anchor="middle" font-size="16">1</text>
+  <circle cx="106.5" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="106.5" y="167" text-anchor="middle" font-size="16">3</text>
+  <circle cx="126.5" cy="215" r="15" fill="#fff" class="shape"/>
+  <text x="126.5" y="220" text-anchor="middle" font-size="16">4</text>
+  <circle cx="226.0" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="226.0" y="114" text-anchor="middle" font-size="16">7</text>
+  <circle cx="179.5" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="179.5" y="167" text-anchor="middle" font-size="16">6</text>
+  <circle cx="252.5" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="252.5" y="167" text-anchor="middle" font-size="16">9</text>
+  <circle cx="232.5" cy="215" r="15" fill="#fff" class="shape"/>
+  <text x="232.5" y="220" text-anchor="middle" font-size="16">8</text>
+</svg>

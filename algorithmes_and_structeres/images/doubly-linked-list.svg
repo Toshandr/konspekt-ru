@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="134" viewBox="0 0 548 134">
+  <rect x="1" y="1" width="546" height="132" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8" fill="#285398"/>
+    </marker>
+    <path id="node" d="M0 0h50v72H0zM0 24h50M0 48h50" fill="none" stroke="#285398" stroke-width="2"/>
+  </defs>
+  <g fill="none" stroke="#285398" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M83 28v13"/><path d="M475 28v13"/>
+    <path d="M111 79h42"/><path d="M209 79h42"/><path d="M307 79h42"/><path d="M405 79h42"/>
+    <path d="M155 103h-42"/><path d="M253 103h-42"/><path d="M351 103h-42"/><path d="M449 103h-42"/>
+  </g>
+  <use href="#node" x="58" y="43"/><use href="#node" x="156" y="43"/><use href="#node" x="254" y="43"/>
+  <use href="#node" x="352" y="43"/><use href="#node" x="450" y="43"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#14202b" text-anchor="middle">
+    <text x="83" y="24">head</text><text x="475" y="24">tail</text>
+    <text x="29" y="60">data</text><text x="29" y="84">next</text><text x="29" y="108">prev</text>
+    <text x="83" y="108">null</text><text x="475" y="84">null</text>
+  </g>
+</svg>

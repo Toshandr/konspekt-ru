@@ -231,6 +231,16 @@ a { color: var(--accent); }
   font-size: .92rem;
 }
 
+.course-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.structures-course .lesson strong { align-self: center; }
+
 /* Лекции */
 .lecture-layout {
   display: grid;
@@ -321,6 +331,19 @@ a { color: var(--accent); }
 }
 
 .lecture figure { margin-inline: 0; }
+
+.structures-lecture .lecture-section {
+  margin: 0 0 .45rem;
+  font: inherit;
+}
+
+.structures-lecture figure img { display: block; }
+
+.structures-lecture figcaption {
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
 
 .lecture img {
   max-width: 100%;
@@ -530,6 +553,15 @@ a { color: var(--accent); }
   }
 
   .mobile-outline li { font: inherit; }
+
+  .course-outline ul ul {
+    margin: 0 0 .45rem .7rem;
+  }
+}
+
+.structures-sidebar .lecture-group, .course-outline .lecture-group {
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 /* Выбор курса и навигация лекций на широких экранах */

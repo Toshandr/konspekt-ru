@@ -4,17 +4,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <base href="/konspekt-ru/">
-    <title>Страница не найдена — Конспекты.ру</title>
+    <script>
+      const base = new URL(document.baseURI);
+      const oldCourse = new URL('structeres/', base).pathname;
+      const path = location.pathname;
+
+      if (path === oldCourse.slice(0, -1) || path.startsWith(oldCourse)) {
+        const target = new URL('algorithmes_and_structeres/', base);
+        target.pathname += path.slice(oldCourse.length);
+        target.search = location.search;
+        target.hash = location.hash;
+        location.replace(target);
+      }
+    </script>
+    <title>Страница не найдена - Конспекты.ру</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/styles/main.css">
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="main/">Конспекты.ру</a>
+        <a class="brand" href="./">Конспекты.ру</a>
         <nav class="tabs" aria-label="Курсы">
-          <a class="tab" href="structeres/">Структуры данных</a>
-          <a class="tab" href="algorithms/">Алгоритмы</a>
+          <a class="tab" href="algorithmes_and_structeres/">Алгоритмы и структуры данных</a>
           <a class="tab" href="oop/">ООП</a>
         </nav>
       </div>
@@ -22,13 +34,12 @@
     <main class="wrap page">
       <div class="card">
         <h1>Страница не найдена</h1>
-        <p>Проверьте адрес или <a href="main/">вернитесь на главную</a>.</p>
+        <p>Проверьте адрес или <a href="./">вернитесь на главную</a>.</p>
       </div>
     </main>
     <footer class="footer">
       <div class="wrap">
-        Некоммерческий учебный проект.
-        <a href="main/#feedback">Написать отзыв</a>
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
       </div>
     </footer>
   </body>

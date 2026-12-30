@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="263" viewBox="0 0 262 263">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="260" height="261" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <rect x="30" y="52" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="71.0" text-anchor="middle" font-size="16">×</text>
+  <rect x="30" y="80" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="99.0" text-anchor="middle" font-size="16"></text>
+  <path class="edge" d="M82 94 L95 94 L95 128 L18 128 L18 67 L28 67" marker-end="url(#arrow)"/>
+  <text x="56" y="27" text-anchor="middle" font-size="14">head</text>
+  <path class="edge" d="M56 33L56 50" marker-end="url(#arrow)"/>
+  <rect x="30" y="168" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="187.0" text-anchor="middle" font-size="16">×</text>
+  <rect x="30" y="196" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="56.0" y="215.0" text-anchor="middle" font-size="16"></text>
+  <rect x="108" y="168" width="52" height="28" rx="0" fill="#e3edff" class="shape"/>
+  <text x="134.0" y="187.0" text-anchor="middle" font-size="16">elem</text>
+  <rect x="108" y="196" width="52" height="28" rx="0" fill="#fff" class="shape"/>
+  <text x="134.0" y="215.0" text-anchor="middle" font-size="16"></text>
+  <path class="edge" d="M82 210L106 210" marker-end="url(#arrow)"/>
+  <path class="edge" d="M160 210 L173 210 L173 244 L18 244 L18 183 L28 183" marker-end="url(#arrow)"/>
+  <text x="56" y="143" text-anchor="middle" font-size="14">head</text>
+  <path class="edge" d="M56 149L56 166" marker-end="url(#arrow)"/>
+  <text x="134" y="143" text-anchor="middle" font-size="14">p</text>
+  <path class="edge" d="M134 149L134 166" marker-end="url(#arrow)"/>
+</svg>

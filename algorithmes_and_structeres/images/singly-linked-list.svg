@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="126" viewBox="0 0 418 126">
+  <rect x="1" y="1" width="416" height="124" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8" fill="#285398"/>
+    </marker>
+    <path id="node" d="M0 0h46v56H0zM0 27h46" fill="none" stroke="#285398" stroke-width="2"/>
+  </defs>
+  <g stroke="#285398" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M50 30v16"/>
+    <path d="M72 91h40"/>
+    <path d="M164 91h40"/>
+    <path d="M256 91h40"/>
+  </g>
+  <use href="#node" x="26" y="48"/>
+  <use href="#node" x="118" y="48"/>
+  <use href="#node" x="210" y="48"/>
+  <use href="#node" x="302" y="48"/>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#14202b" text-anchor="middle">
+    <text x="50" y="24">head</text>
+    <text x="48" y="68">Нач.</text>
+    <text x="88" y="68">1</text>
+    <text x="180" y="68">3</text>
+    <text x="232" y="68">Ад.</text>
+    <text x="272" y="68">8</text>
+    <text x="368" y="68">12</text>
+    <text x="325" y="96">×</text>
+  </g>
+</svg>

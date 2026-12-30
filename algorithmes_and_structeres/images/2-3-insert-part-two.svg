@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="1265" viewBox="0 0 506 1265">
+  <style>
+    text { fill: #14202b; font-family: system-ui, sans-serif; }
+    .edge, .shape { stroke: #285398; stroke-width: 1.8; }
+    .edge { fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7z" fill="#285398"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="504" height="1263" rx="8" fill="#fff" stroke="#d5dbe3"/>
+  <text x="253.0" y="24" text-anchor="middle" font-size="14">Вставка 35</text>
+  <path class="edge" d="M120.5 109L86.5 162"/>
+  <path class="edge" d="M120.5 109L154.5 162"/>
+  <path class="edge" d="M253.0 56L120.5 109"/>
+  <path class="edge" d="M241.5 109L215.0 162"/>
+  <path class="edge" d="M241.5 109L268.0 162"/>
+  <path class="edge" d="M253.0 56L241.5 109"/>
+  <path class="edge" d="M374.0 109L321.0 162"/>
+  <path class="edge" d="M374.0 109L374.0 162"/>
+  <path class="edge" d="M374.0 109L427.0 162"/>
+  <path class="edge" d="M253.0 56L374.0 109"/>
+  <rect x="224.0" y="41" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="253.0" y="61.0" text-anchor="middle" font-size="16">37 50</text>
+  <circle cx="120.5" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="120.5" y="114" text-anchor="middle" font-size="16">30</text>
+  <rect x="57.5" y="147" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="86.5" y="167.0" text-anchor="middle" font-size="16">10 20</text>
+  <rect x="125.5" y="147" width="58" height="30" rx="15" fill="#e3edff" class="shape"/>
+  <text x="154.5" y="167.0" text-anchor="middle" font-size="16">35 36</text>
+  <circle cx="241.5" cy="109" r="15" fill="#fff" class="shape"/>
+  <text x="241.5" y="114" text-anchor="middle" font-size="16">39</text>
+  <circle cx="215.0" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="215.0" y="167" text-anchor="middle" font-size="16">38</text>
+  <circle cx="268.0" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="268.0" y="167" text-anchor="middle" font-size="16">40</text>
+  <rect x="345.0" y="94" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="374.0" y="114.0" text-anchor="middle" font-size="16">70 90</text>
+  <circle cx="321.0" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="321.0" y="167" text-anchor="middle" font-size="16">60</text>
+  <circle cx="374.0" cy="162" r="15" fill="#fff" class="shape"/>
+  <text x="374.0" y="167" text-anchor="middle" font-size="16">80</text>
+  <rect x="407.0" y="147" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="427.0" y="167.0" text-anchor="middle" font-size="16">100</text>
+  <text x="253.0" y="226" text-anchor="middle" font-size="14">Вставка 34: переполнение</text>
+  <path class="edge" d="M120.5 311L73.0 364"/>
+  <path class="edge" d="M120.5 311L154.5 364"/>
+  <path class="edge" d="M253.0 258L120.5 311"/>
+  <path class="edge" d="M255.0 311L228.5 364"/>
+  <path class="edge" d="M255.0 311L281.5 364"/>
+  <path class="edge" d="M253.0 258L255.0 311"/>
+  <path class="edge" d="M387.5 311L334.5 364"/>
+  <path class="edge" d="M387.5 311L387.5 364"/>
+  <path class="edge" d="M387.5 311L440.5 364"/>
+  <path class="edge" d="M253.0 258L387.5 311"/>
+  <rect x="224.0" y="243" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="253.0" y="263.0" text-anchor="middle" font-size="16">37 50</text>
+  <circle cx="120.5" cy="311" r="15" fill="#fff" class="shape"/>
+  <text x="120.5" y="316" text-anchor="middle" font-size="16">30</text>
+  <rect x="44.0" y="349" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="73.0" y="369.0" text-anchor="middle" font-size="16">10 20</text>
+  <rect x="112.0" y="349" width="85" height="30" rx="15" fill="#e3edff" class="shape"/>
+  <text x="154.5" y="369.0" text-anchor="middle" font-size="16">34 35 36</text>
+  <circle cx="255.0" cy="311" r="15" fill="#fff" class="shape"/>
+  <text x="255.0" y="316" text-anchor="middle" font-size="16">39</text>
+  <circle cx="228.5" cy="364" r="15" fill="#fff" class="shape"/>
+  <text x="228.5" y="369" text-anchor="middle" font-size="16">38</text>
+  <circle cx="281.5" cy="364" r="15" fill="#fff" class="shape"/>
+  <text x="281.5" y="369" text-anchor="middle" font-size="16">40</text>
+  <rect x="358.5" y="296" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="387.5" y="316.0" text-anchor="middle" font-size="16">70 90</text>
+  <circle cx="334.5" cy="364" r="15" fill="#fff" class="shape"/>
+  <text x="334.5" y="369" text-anchor="middle" font-size="16">60</text>
+  <circle cx="387.5" cy="364" r="15" fill="#fff" class="shape"/>
+  <text x="387.5" y="369" text-anchor="middle" font-size="16">80</text>
+  <rect x="420.5" y="349" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="440.5" y="369.0" text-anchor="middle" font-size="16">100</text>
+  <text x="253.0" y="428" text-anchor="middle" font-size="14">Ключ 35 поднимается</text>
+  <path class="edge" d="M120.5 513L67.5 566"/>
+  <path class="edge" d="M120.5 513L128.0 566"/>
+  <path class="edge" d="M120.5 513L181.0 566"/>
+  <path class="edge" d="M253.0 460L120.5 513"/>
+  <path class="edge" d="M260.5 513L234.0 566"/>
+  <path class="edge" d="M260.5 513L287.0 566"/>
+  <path class="edge" d="M253.0 460L260.5 513"/>
+  <path class="edge" d="M393.0 513L340.0 566"/>
+  <path class="edge" d="M393.0 513L393.0 566"/>
+  <path class="edge" d="M393.0 513L446.0 566"/>
+  <path class="edge" d="M253.0 460L393.0 513"/>
+  <rect x="224.0" y="445" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="253.0" y="465.0" text-anchor="middle" font-size="16">37 50</text>
+  <rect x="91.5" y="498" width="58" height="30" rx="15" fill="#e3edff" class="shape"/>
+  <text x="120.5" y="518.0" text-anchor="middle" font-size="16">30 35</text>
+  <rect x="38.5" y="551" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="67.5" y="571.0" text-anchor="middle" font-size="16">10 20</text>
+  <circle cx="128.0" cy="566" r="15" fill="#fff" class="shape"/>
+  <text x="128.0" y="571" text-anchor="middle" font-size="16">34</text>
+  <circle cx="181.0" cy="566" r="15" fill="#fff" class="shape"/>
+  <text x="181.0" y="571" text-anchor="middle" font-size="16">36</text>
+  <circle cx="260.5" cy="513" r="15" fill="#fff" class="shape"/>
+  <text x="260.5" y="518" text-anchor="middle" font-size="16">39</text>
+  <circle cx="234.0" cy="566" r="15" fill="#fff" class="shape"/>
+  <text x="234.0" y="571" text-anchor="middle" font-size="16">38</text>
+  <circle cx="287.0" cy="566" r="15" fill="#fff" class="shape"/>
+  <text x="287.0" y="571" text-anchor="middle" font-size="16">40</text>
+  <rect x="364.0" y="498" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="393.0" y="518.0" text-anchor="middle" font-size="16">70 90</text>
+  <circle cx="340.0" cy="566" r="15" fill="#fff" class="shape"/>
+  <text x="340.0" y="571" text-anchor="middle" font-size="16">60</text>
+  <circle cx="393.0" cy="566" r="15" fill="#fff" class="shape"/>
+  <text x="393.0" y="571" text-anchor="middle" font-size="16">80</text>
+  <rect x="426.0" y="551" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="446.0" y="571.0" text-anchor="middle" font-size="16">100</text>
+  <text x="253.0" y="630" text-anchor="middle" font-size="14">Вставка 33</text>
+  <path class="edge" d="M120.5 715L60.0 768"/>
+  <path class="edge" d="M120.5 715L128.0 768"/>
+  <path class="edge" d="M120.5 715L188.5 768"/>
+  <path class="edge" d="M253.0 662L120.5 715"/>
+  <path class="edge" d="M268.0 715L241.5 768"/>
+  <path class="edge" d="M268.0 715L294.5 768"/>
+  <path class="edge" d="M253.0 662L268.0 715"/>
+  <path class="edge" d="M400.5 715L347.5 768"/>
+  <path class="edge" d="M400.5 715L400.5 768"/>
+  <path class="edge" d="M400.5 715L453.5 768"/>
+  <path class="edge" d="M253.0 662L400.5 715"/>
+  <rect x="224.0" y="647" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="253.0" y="667.0" text-anchor="middle" font-size="16">37 50</text>
+  <rect x="91.5" y="700" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="120.5" y="720.0" text-anchor="middle" font-size="16">30 35</text>
+  <rect x="31.0" y="753" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="60.0" y="773.0" text-anchor="middle" font-size="16">10 20</text>
+  <rect x="99.0" y="753" width="58" height="30" rx="15" fill="#e3edff" class="shape"/>
+  <text x="128.0" y="773.0" text-anchor="middle" font-size="16">33 34</text>
+  <circle cx="188.5" cy="768" r="15" fill="#fff" class="shape"/>
+  <text x="188.5" y="773" text-anchor="middle" font-size="16">36</text>
+  <circle cx="268.0" cy="715" r="15" fill="#fff" class="shape"/>
+  <text x="268.0" y="720" text-anchor="middle" font-size="16">39</text>
+  <circle cx="241.5" cy="768" r="15" fill="#fff" class="shape"/>
+  <text x="241.5" y="773" text-anchor="middle" font-size="16">38</text>
+  <circle cx="294.5" cy="768" r="15" fill="#fff" class="shape"/>
+  <text x="294.5" y="773" text-anchor="middle" font-size="16">40</text>
+  <rect x="371.5" y="700" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="400.5" y="720.0" text-anchor="middle" font-size="16">70 90</text>
+  <circle cx="347.5" cy="768" r="15" fill="#fff" class="shape"/>
+  <text x="347.5" y="773" text-anchor="middle" font-size="16">60</text>
+  <circle cx="400.5" cy="768" r="15" fill="#fff" class="shape"/>
+  <text x="400.5" y="773" text-anchor="middle" font-size="16">80</text>
+  <rect x="433.5" y="753" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="453.5" y="773.0" text-anchor="middle" font-size="16">100</text>
+  <text x="253.0" y="832" text-anchor="middle" font-size="14">Вставка 32: переполнение</text>
+  <path class="edge" d="M120.5 917L46.5 970"/>
+  <path class="edge" d="M120.5 917L128.0 970"/>
+  <path class="edge" d="M120.5 917L202.0 970"/>
+  <path class="edge" d="M253.0 864L120.5 917"/>
+  <path class="edge" d="M281.5 917L255.0 970"/>
+  <path class="edge" d="M281.5 917L308.0 970"/>
+  <path class="edge" d="M253.0 864L281.5 917"/>
+  <path class="edge" d="M414.0 917L361.0 970"/>
+  <path class="edge" d="M414.0 917L414.0 970"/>
+  <path class="edge" d="M414.0 917L467.0 970"/>
+  <path class="edge" d="M253.0 864L414.0 917"/>
+  <rect x="224.0" y="849" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="253.0" y="869.0" text-anchor="middle" font-size="16">37 50</text>
+  <rect x="91.5" y="902" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="120.5" y="922.0" text-anchor="middle" font-size="16">30 35</text>
+  <rect x="17.5" y="955" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="46.5" y="975.0" text-anchor="middle" font-size="16">10 20</text>
+  <rect x="85.5" y="955" width="85" height="30" rx="15" fill="#e3edff" class="shape"/>
+  <text x="128.0" y="975.0" text-anchor="middle" font-size="16">32 33 34</text>
+  <circle cx="202.0" cy="970" r="15" fill="#fff" class="shape"/>
+  <text x="202.0" y="975" text-anchor="middle" font-size="16">36</text>
+  <circle cx="281.5" cy="917" r="15" fill="#fff" class="shape"/>
+  <text x="281.5" y="922" text-anchor="middle" font-size="16">39</text>
+  <circle cx="255.0" cy="970" r="15" fill="#fff" class="shape"/>
+  <text x="255.0" y="975" text-anchor="middle" font-size="16">38</text>
+  <circle cx="308.0" cy="970" r="15" fill="#fff" class="shape"/>
+  <text x="308.0" y="975" text-anchor="middle" font-size="16">40</text>
+  <rect x="385.0" y="902" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="414.0" y="922.0" text-anchor="middle" font-size="16">70 90</text>
+  <circle cx="361.0" cy="970" r="15" fill="#fff" class="shape"/>
+  <text x="361.0" y="975" text-anchor="middle" font-size="16">60</text>
+  <circle cx="414.0" cy="970" r="15" fill="#fff" class="shape"/>
+  <text x="414.0" y="975" text-anchor="middle" font-size="16">80</text>
+  <rect x="447.0" y="955" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="467.0" y="975.0" text-anchor="middle" font-size="16">100</text>
+  <text x="253.0" y="1034" text-anchor="middle" font-size="14">После разделения: новый корень 37</text>
+  <path class="edge" d="M67.5 1172L41.0 1225"/>
+  <path class="edge" d="M67.5 1172L101.5 1225"/>
+  <path class="edge" d="M120.5 1119L67.5 1172"/>
+  <path class="edge" d="M181.0 1172L154.5 1225"/>
+  <path class="edge" d="M181.0 1172L207.5 1225"/>
+  <path class="edge" d="M120.5 1119L181.0 1172"/>
+  <path class="edge" d="M253.0 1066L120.5 1119"/>
+  <path class="edge" d="M287.0 1172L260.5 1225"/>
+  <path class="edge" d="M287.0 1172L313.5 1225"/>
+  <path class="edge" d="M366.5 1119L287.0 1172"/>
+  <path class="edge" d="M419.5 1172L366.5 1225"/>
+  <path class="edge" d="M419.5 1172L419.5 1225"/>
+  <path class="edge" d="M419.5 1172L472.5 1225"/>
+  <path class="edge" d="M366.5 1119L419.5 1172"/>
+  <path class="edge" d="M253.0 1066L366.5 1119"/>
+  <circle cx="253.0" cy="1066" r="15" fill="#e3edff" class="shape"/>
+  <text x="253.0" y="1071" text-anchor="middle" font-size="16">37</text>
+  <circle cx="120.5" cy="1119" r="15" fill="#fff" class="shape"/>
+  <text x="120.5" y="1124" text-anchor="middle" font-size="16">33</text>
+  <circle cx="67.5" cy="1172" r="15" fill="#fff" class="shape"/>
+  <text x="67.5" y="1177" text-anchor="middle" font-size="16">30</text>
+  <rect x="12.0" y="1210" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="41.0" y="1230.0" text-anchor="middle" font-size="16">10 20</text>
+  <circle cx="101.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="101.5" y="1230" text-anchor="middle" font-size="16">32</text>
+  <circle cx="181.0" cy="1172" r="15" fill="#fff" class="shape"/>
+  <text x="181.0" y="1177" text-anchor="middle" font-size="16">35</text>
+  <circle cx="154.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="154.5" y="1230" text-anchor="middle" font-size="16">34</text>
+  <circle cx="207.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="207.5" y="1230" text-anchor="middle" font-size="16">36</text>
+  <circle cx="366.5" cy="1119" r="15" fill="#fff" class="shape"/>
+  <text x="366.5" y="1124" text-anchor="middle" font-size="16">50</text>
+  <circle cx="287.0" cy="1172" r="15" fill="#fff" class="shape"/>
+  <text x="287.0" y="1177" text-anchor="middle" font-size="16">39</text>
+  <circle cx="260.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="260.5" y="1230" text-anchor="middle" font-size="16">38</text>
+  <circle cx="313.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="313.5" y="1230" text-anchor="middle" font-size="16">40</text>
+  <rect x="390.5" y="1157" width="58" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="419.5" y="1177.0" text-anchor="middle" font-size="16">70 90</text>
+  <circle cx="366.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="366.5" y="1230" text-anchor="middle" font-size="16">60</text>
+  <circle cx="419.5" cy="1225" r="15" fill="#fff" class="shape"/>
+  <text x="419.5" y="1230" text-anchor="middle" font-size="16">80</text>
+  <rect x="452.5" y="1210" width="40" height="30" rx="15" fill="#fff" class="shape"/>
+  <text x="472.5" y="1230.0" text-anchor="middle" font-size="16">100</text>
+</svg>

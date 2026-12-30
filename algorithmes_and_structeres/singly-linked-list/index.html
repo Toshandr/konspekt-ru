@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Линейный односвязный список - Конспекты.ру</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/styles/main.css">
+    <script src="../../assets/scripts/lecture.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">Конспекты.ру</a>
+        <nav class="tabs" aria-label="Курсы">
+          <a class="tab active" href="../" aria-current="true">Алгоритмы и структуры данных</a>
+          <a class="tab" href="../../oop/">ООП</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page lecture-layout">
+      <nav class="sidebar structures-sidebar" aria-label="Лекции курса">
+        <a class="course-link" href="../">Алгоритмы и структуры данных</a>
+        <ul>
+          <li>
+            <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+            <ul>
+              <li>
+                <a href="./" aria-current="page">1. Линейный односвязный список</a>
+                <ul>
+                  <li><a href="#node" data-section-link>Узел списка и указатель head</a></li>
+                  <li><a href="#init" data-section-link>Создание пустого списка</a></li>
+                  <li><a href="#add" data-section-link>Добавление в начало, после узла и в конец</a></li>
+                  <li><a href="#remove" data-section-link>Удаление, проверка и очистка</a></li>
+                  <li><a href="#print" data-section-link>Вывод списка</a></li>
+                  <li><a href="#abstract-list" data-section-link>Список как абстрактный тип данных</a></li>
+                </ul>
+              </li>
+              <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+              <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+              <li><a href="../circular-list/">4. Кольцевой список</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../stack/">Стек</a>
+            <ul>
+              <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+              <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../queue/">Очередь</a>
+            <ul>
+              <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+            <ul>
+              <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+              <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+              <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+              <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+            <ul>
+              <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+              <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+              <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+              <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <a class="course-back" href="../">← Алгоритмы и структуры данных</a>
+        <article class="lecture structures-lecture">
+          <p class="lecture-section">Связные списки</p>
+          <h1>1. Линейный односвязный список</h1>
+          <details class="mobile-outline">
+            <summary>Оглавление лекции</summary>
+            <ul>
+              <li><a href="#node" data-section-link>Узел списка и указатель head</a></li>
+              <li><a href="#init" data-section-link>Создание пустого списка</a></li>
+              <li><a href="#add" data-section-link>Добавление в начало, после узла и в конец</a></li>
+              <li><a href="#remove" data-section-link>Удаление, проверка и очистка</a></li>
+              <li><a href="#print" data-section-link>Вывод списка</a></li>
+              <li><a href="#abstract-list" data-section-link>Список как абстрактный тип данных</a></li>
+            </ul>
+          </details>
+          <details class="mobile-outline course-outline">
+            <summary>Другие лекции курса</summary>
+            <nav aria-label="Лекции курса">
+              <ul>
+                <li>
+                  <a class="lecture-group" href="../singly-linked-list/">Связные списки</a>
+                  <ul>
+                    <li><a href="./" aria-current="page">1. Линейный односвязный список</a></li>
+                    <li><a href="../list-insertion/">2. Задача: вставка до и после каждого вхождения</a></li>
+                    <li><a href="../doubly-linked-list/">3. Двусвязный список</a></li>
+                    <li><a href="../circular-list/">4. Кольцевой список</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../stack/">Стек</a>
+                  <ul>
+                    <li><a href="../stack/">5. Стек на связном списке и на массиве</a></li>
+                    <li><a href="../postfix/">6. Задача: перевод в постфиксную запись</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../queue/">Очередь</a>
+                  <ul>
+                    <li><a href="../queue/">7. Очередь на связном списке и на кольцевом массиве</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-tree/">Бинарные деревья</a>
+                  <ul>
+                    <li><a href="../binary-tree/">8. Устройство бинарного дерева</a></li>
+                    <li><a href="../tree-traversal/">9. Задача: обходы в глубину и в ширину</a></li>
+                    <li><a href="../balanced-tree/">10. Задача: построение идеально сбалансированного дерева</a></li>
+                    <li><a href="../expression-tree/">11. Задача: построение и вычисление дерева формулы</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="lecture-group" href="../binary-search-tree/">Деревья поиска и сбалансированные деревья</a>
+                  <ul>
+                    <li><a href="../binary-search-tree/">12. Бинарное дерево поиска</a></li>
+                    <li><a href="../avl-tree/">13. АВЛ-дерево</a></li>
+                    <li><a href="../2-3-tree/">14. 2–3-дерево</a></li>
+                    <li><a href="../2-3-4-tree/">15. 2–3–4-дерево</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </details>
+          <h2 id="node">Узел списка и указатель head</h2>
+          <p>Линейные односвязные списки.</p>
+          <div class="note">
+            <p><strong>Как читать обозначения.</strong> <code>Node</code> - узел, а <code>Node*</code> - указатель, в котором хранится адрес узла. <code>nullptr</code> означает, что указатель никуда не ведёт: у пустого списка <code>head == nullptr</code>, у последнего узла <code>next == nullptr</code>.</p>
+          </div>
+          <figure>
+            <a href="../images/singly-linked-list.svg"><img src="../images/singly-linked-list.svg" width="418" height="126" alt="Цепочка из четырёх узлов и указатель head." loading="lazy"></a>
+            <figcaption>Цепочка из четырёх узлов и указатель head.</figcaption>
+          </figure>
+          <p>Операции:</p>
+          <ol>
+            <li>Создать пустой список.</li>
+            <li>Добавить элемент: а) в начало списка, б) после заданного элемента.</li>
+            <li>Удаление: а) из начала, б) после зад. эл-та.</li>
+            <li>Очистка списка.</li>
+            <li>Проверка на пустоту.</li>
+          </ol>
+          <pre><code>struct Node {
+    int data;
+    Node* next;
+};</code></pre>
+          <figure>
+            <a href="../images/list-head-address.svg"><img src="../images/list-head-address.svg" width="308" height="163" alt="Три связанных узла и адрес, который хранит head." loading="lazy"></a>
+            <figcaption>Три связанных узла и адрес, который хранит head.</figcaption>
+          </figure>
+          <p><code>head</code> хранит указатель на 1-ый элемент списка. Элемент списка имеет тип <code>Node</code>, а <code>head</code> имеет тип - <code>Node* head</code>. Это означает, что в <code>head</code> выделилась память. Для инициализации мы пишем:</p>
+          <pre><code>head = new Node;</code></pre>
+          <p>Здесь <code>new Node</code> выделяет память для отдельного узла, а в <code>head</code> записывается его адрес. Поля узла заполняются после выделения.</p>
+          <figure>
+            <a href="../images/list-node-fields.svg"><img src="../images/list-node-fields.svg" width="230" height="129" alt="Поля data и next в выделенном узле." loading="lazy"></a>
+            <figcaption>Поля data и next в выделенном узле.</figcaption>
+          </figure>
+          <p>Как присвоить значение:</p>
+          <pre data-code-label="Черновик из конспекта"><code>(*head).data = 1;
+(*head).next = nullptr;
+
+(*head).next = new Node;
+(*head).next.data = 2;
+(*head).next.next = nullptr;</code></pre>
+          <figure>
+            <a href="../images/list-two-nodes.svg"><img src="../images/list-two-nodes.svg" width="240" height="113" alt="Заполнение полей двух узлов." loading="lazy"></a>
+            <figcaption>Заполнение полей двух узлов.</figcaption>
+          </figure>
+          <p><code>(*head).data</code> ~ <code>head-&gt;data</code></p>
+          <p>Поле <code>next</code> само является указателем. Для перехода по нему используется ещё одна стрелка: <code>head-&gt;next-&gt;data</code>. Эта запись показана в следующем фрагменте.</p>
+          <pre><code>Node* head;
+head = new Node;
+head-&gt;data = 1;
+head-&gt;next = nullptr;
+head-&gt;next = new Node;
+head-&gt;next-&gt;data = 2;
+head-&gt;next-&gt;next = nullptr;</code></pre>
+
+          <h2 id="init">Создание пустого списка</h2>
+          <p><code>head = nullptr</code> - обнуление данных.</p>
+          <p>Эта строка задаёт пустой список при инициализации. Если список уже содержит узлы, для их освобождения нужна очистка: присваивание <code>nullptr</code> память не освобождает.</p>
+          <pre><code>void init(Node*&amp; head)
+{
+    head = nullptr;
+}</code></pre>
+
+          <h2 id="add">Добавление в начало, после узла и в конец</h2>
+          <h3>Вставка элементов в начало списка</h3>
+          <p><code>Node*&amp; head</code> - ссылка на указатель вызывающего кода. В <code>addFront</code> сначала связываем новый узел с прежним первым (<code>p-&gt;next = head</code>), затем меняем сам указатель начала (<code>head = p</code>). Если передать <code>Node* head</code> по значению, последнее присваивание изменит только локальную копию указателя.</p>
+          <figure>
+            <a href="../images/list-add-front.svg"><img src="../images/list-add-front.svg" width="416" height="254" alt="Новый узел со значением 0 перед узлом 1." loading="lazy"></a>
+            <figcaption>Новый узел со значением 0 перед узлом 1.</figcaption>
+          </figure>
+          <pre><code>void addFront(Node*&amp; head, int elem)
+{
+    Node* p = new Node;
+    p-&gt;data = elem;
+    p-&gt;next = head;
+    head = p;
+}</code></pre>
+          <p>Пример:</p>
+          <pre data-code-label="Черновик из конспекта"><code>int main() {
+    Node *list1, *list2;
+    init(list1);
+    init(list2);
+    ...
+}</code></pre>
+          <pre><code>int main() {
+    Node* list1;
+    init(list1);
+    addFront(list1, 3);
+    addFront(list1, 2);
+}</code></pre>
+          <figure>
+            <a href="../images/list1-pointer.svg"><img src="../images/list1-pointer.svg" width="344" height="142" alt="list1, указатель p и адрес выделенного узла." loading="lazy"></a>
+            <figcaption>list1, указатель p и адрес выделенного узла.</figcaption>
+          </figure>
+          <h3>Добавление после заданного элемента</h3>
+          <figure>
+            <a href="../images/list-add-after.svg"><img src="../images/list-add-after.svg" width="366" height="207" alt="Узел 0 вставляется между узлами 2 и 3. На схеме отмечены шаги (1) и (2)." loading="lazy"></a>
+            <figcaption>Узел 0 вставляется между узлами 2 и 3. На схеме отмечены шаги (1) и (2).</figcaption>
+          </figure>
+          <pre><code>void addAfter(Node* pNode, int elem) {
+    Node* p = new Node;
+    p-&gt;data = elem;
+    p-&gt;next = pNode-&gt;next;
+    pNode-&gt;next = p;
+}</code></pre>
+          <h3>Пример: добавление элемента в конец списка</h3>
+          <figure>
+            <a href="../images/list-add-last.svg"><img src="../images/list-add-last.svg" width="382" height="202" alt="cur проходит список до последнего узла, p указывает на новый узел." loading="lazy"></a>
+            <figcaption>cur проходит список до последнего узла, p указывает на новый узел.</figcaption>
+          </figure>
+          <pre><code>void addLast(Node*&amp; head, int elem)
+{
+    Node* p = new Node;
+    p-&gt;data = elem;
+    p-&gt;next = nullptr;
+    Node* cur = head;
+    while (cur != nullptr &amp;&amp; cur-&gt;next != nullptr)
+        cur = cur-&gt;next;
+    if (cur != nullptr)
+        cur-&gt;next = p;
+    else head = p;
+}</code></pre>
+          <p>Не работает для заданного списка.</p>
+          <pre data-code-label="Черновик из конспекта"><code>Node* cur = head;
+while (cur != nullptr)
+while (cur-&gt;next != nullptr)
+while (cur-&gt;next-&gt;next != nullptr)</code></pre>
+
+          <h2 id="remove">Удаление, проверка и очистка</h2>
+          <p><code>removeFirst</code> предполагает непустой список, а <code>removeAfter</code> - что <code>pNode</code> существует и у него есть следующий узел.</p>
+          <h3>Удаление первого элемента</h3>
+          <figure>
+            <a href="../images/list-remove-first.svg"><img src="../images/list-remove-first.svg" width="338" height="254" alt="Снятие связи с первым узлом и перенос head на узел 2." loading="lazy"></a>
+            <figcaption>Снятие связи с первым узлом и перенос head на узел 2.</figcaption>
+          </figure>
+          <pre><code>void removeFirst(Node*&amp; head)
+{
+    Node* p = head;
+    head = head-&gt;next;
+    p-&gt;next = nullptr;
+    delete p;
+    p = nullptr;
+}</code></pre>
+          <h3>Удаление после заданного элемента</h3>
+          <figure>
+            <a href="../images/list-remove-after.svg"><img src="../images/list-remove-after.svg" width="338" height="254" alt="После удаления узла 3 указатель next узла 2 ведёт к узлу 4." loading="lazy"></a>
+            <figcaption>После удаления узла 3 указатель next узла 2 ведёт к узлу 4.</figcaption>
+          </figure>
+          <pre><code>void removeAfter(Node* pNode)
+{
+    Node* p = pNode-&gt;next;
+    pNode-&gt;next = p-&gt;next; // pNode-&gt;next-&gt;next
+    p-&gt;next = nullptr;
+    delete p;
+    p = nullptr;
+}</code></pre>
+          <h3>Проверка на пустоту и очистка</h3>
+          <p>При очистке вызывается функция <code>removeFirst</code> из примера выше. В рукописном фрагменте у вызова другой регистр первой буквы.</p>
+          <pre data-code-label="Черновик из конспекта"><code>bool isEmpty(Node* head)
+{
+    return head == nullptr;
+}
+
+void clear(Node*&amp; head)
+{
+    while (!isEmpty(head))
+        RemoveFirst(head);
+}</code></pre>
+
+          <h2 id="print">Вывод списка</h2>
+          <p>Вывод списка на экран:</p>
+          <pre><code>void print(Node* head)
+{
+    Node* cur = head;
+    while (cur != nullptr)
+    {
+        cout &lt;&lt; cur-&gt;data &lt;&lt; " ";
+        cur = cur-&gt;next;
+    }
+}</code></pre>
+          <p>Написать в обр. порядке:</p>
+          <pre><code>void printReverse(Node* head)
+{
+    if (head != nullptr)
+    {
+        printReverse(head-&gt;next);
+        cout &lt;&lt; head-&gt;data;
+    }
+}</code></pre>
+
+          <h2 id="abstract-list">Список как абстрактный тип данных</h2>
+          <p>АТД (абстрактный тип данных). Лин. односв. список:</p>
+          <ol>
+            <li>Конструктор (создание).</li>
+            <li>Очистка списка.</li>
+            <li>Деструктор.</li>
+            <li>Добавление элемента в порядке возрастания.</li>
+            <li>Удаление по значению.</li>
+          </ol>
+          <p>Односв. лин. список:</p>
+          <ol>
+            <li>Конструктор.</li>
+            <li>- ″ -</li>
+            <li>- ″ -</li>
+            <li>Добавление в начало.</li>
+            <li>Удаление из начала.</li>
+            <li>Добавление в конец.</li>
+            <li>Удаление с конца.</li>
+          </ol>
+          <figure>
+            <a href="../images/list-sentinel.svg"><img src="../images/list-sentinel.svg" width="338" height="132" alt="Список с дополнительным элементом перед первым узлом." loading="lazy"></a>
+            <figcaption>Список с дополнительным элементом перед первым узлом.</figcaption>
+          </figure>
+          <pre><code>head = new Node;
+head-&gt;next = nullptr;</code></pre>
+        </article>
+        <nav class="pager" aria-label="Соседние лекции">
+          <a href="../list-insertion/" rel="next">Задача: вставка до и после каждого вхождения →</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="wrap">
+        <p>Сайт создан студентами факультета ПММ ВГУ</p>
+      </div>
+    </footer>
+  </body>
+</html>
